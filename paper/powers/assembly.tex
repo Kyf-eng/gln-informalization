@@ -1,0 +1,148 @@
+\section{From geometric data to powers}\label{pw:assembly}
+
+We separate the purely algebraic construction of powers from three
+geometric issues. These are the production of products, vanishing in
+top degree, and a localized Lefschetz assertion. In particular none
+of these issues is subsumed by a dimension count on the free lattice.
+
+\subsection{Geometric requirements}
+Consider data $X=(E_X,A_X,N_X,d_X)$ consisting of a rational vector
+space, a toric algebra on it, a numerical functional and its dimension.
+For the algebras involved, suppose we have local ideals satisfying
+Definition~\ref{sg:null}(i),(ii), with the following two rules.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Homomorphisms of toric algebras carry global null classes to
+global null classes.
+\item For $D$ effective and $Q$ a polytope, if
+\begin{equation}\label{pw:span}
+ u(x)\in\sum_{P\leq Q-D} S(P)
+ \quad\text{whenever }\widehat x\leq Q ,
+\end{equation}
+where the sum ranges over polytopes, then $1$ vanishes on $\{D>0\}$.
+\end{enumerate}
+We will call the following list the geometric requirements.
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item\label{pw:reqprod}
+For any $X,Y$ in the collection there is a member $W$ with
+$E_W=E_X\oplus E_Y$, $d_W=d_X+d_Y$ and homomorphisms over the two
+inclusions. For polytopes $P,Q$ on the respective groups,
+\[
+ N_W(\pwC(P+Q))=N_X(\pwC P)N_Y(\pwC Q).
+\]
+\item\label{pw:reqtop}
+A homogeneous class of degree $d_X$ with zero $N_X$ is globally null
+for $A_X$.
+\item\label{pw:reqlef}
+For each family of blocks as above, on $A_X^+$ require
+\eqref{sg:L} with conclusion $N_X^+(\Theta[D]q\phi)=0$.
+Here $N_X^+$ denotes the functional $\chi^+$ formed from $\chi=N_X$,
+which need not be homogeneous.
+\end{enumerate}
+
+\begin{proposition}[Geometric criterion]\label{pw:powers}
+Suppose the requirements hold. Let $N$ be numerical of dimension $d$
+on a rational vector space $E$. Assume that, for every finite subset
+of $E$, some $X$ of dimension $d$ has a map $f:E_X\to E$ whose
+image contains that subset and for which $N\circ f$ on classes
+is a nonzero scalar multiple of $N_X$. Then $N$ has powers.
+\end{proposition}
+
+\begin{proof}
+Choose $X$ as in the statement. A rational linear section of $f$
+over its image, extended to $E$, supplies $g$ of
+Definition~\ref{sg:powers}. Take a product $W$ of $p$ copies of $X$,
+and denote the factor maps by $\iota_i$. By multiplicativity of the
+Chern character and its spanning property, requirement~\ref{pw:reqprod}
+gives
+\begin{equation}\label{pw:product}
+ N_W\Big(\prod_{i=1}^p\iota_i z_i\Big)=\prod_{i=1}^p N_X(z_i)
+\end{equation}
+for arbitrary classes. This follows by applying the spanning
+property in each variable separately.
+
+Adjoin one variable $t$ and $l$ pairs of variables $a_j,b_j$.
+Use one block per pair with $c_j=a_j+b_j$. Here letters denote
+variables when used in a rational function and lattice basis vectors
+when used in a valuation or divisor. The resulting group is
+$U=E_W\oplus\mathbb Z^{1+3l}$. Put
+\[
+ y_j=b_j-a_j,\qquad g_j=c_j-a_j,\qquad
+ L_j=\max(\widehat a_j,\widehat b_j,\widehat c_j).
+\]
+On the set where any one of the three entries in $L_j$ strictly
+dominates the other two, $1$ vanishes. Indeed apply~\eqref{pw:span}
+with $Q=L_j$ and $D$ the positive part of the difference of the
+selected entry and the maximum of the others. A unit indexed by
+$x$ with $\widehat x\leq Q$ must be one of the three corresponding
+units. The $E_W$-component is zero by separation, and the only
+integral points in a coordinate simplex are its vertices. All
+three units are in the space for $Q-D$, the third being a linear
+combination of the other two. This proves the generic line condition
+for $(y_j,g_j)$. Global nullity in part (b) of
+Definition~\ref{sg:powers} follows from requirement~\ref{pw:reqtop}
+and functoriality, first for the factor maps and then for the
+extension by blocks.
+
+Take as numerical kernel
+\[
+ \sgK=\ker\Big(z\longmapsto N_W^+\big(F_t\prod_j F_{a_j}\cdot z\big)\Big).
+\]
+It contains the global ideal. In requirement~\ref{pw:reqlef} take
+$\Theta=\prod_j F_{a_j}$, $D=P_t$, $D'=0$, $q=1$ and $\phi$
+globally null. The same requirement gives~\eqref{sg:L} for $\sgK$
+by adjoining $F_t\prod_j F_{a_j}$ to $\Theta$. The extra variable
+$t$ makes the argument valid even for $l=0$.
+
+The computation of the surviving degree uses one identity for a
+triple $a,b,c$ and its simplex $L$,
+\begin{equation}\label{pw:line}
+ (1-\pwC(-L))F_aF_{b-a}=F_aF_bF_c.
+\end{equation}
+In a product with $F_a$ we may replace a divisor by one agreeing
+on $\widehat a=0$. Indeed the positive and negative parts of the
+difference are each bounded by $n|\widehat a|$ for some integer $n$.
+Split each part $D$ as $(D\wedge nP_a)+(D\wedge nP_{-a})$ and
+use $F_a=F_{-a}$ on the first term and $F_a=[P_a]$ on the second.
+Thus $F_a F_{b-a}=F_a F_b$. In $[L]F_aF_b$ we can first replace
+$\widehat a$ and then $\widehat b$ by zero inside the maximum. The
+result is $F_c F_a F_b$. Make this replacement in the exponential
+and use $F_c^2=0$ to obtain~\eqref{pw:line}.
+
+If $N(fz)\ne0$, evaluate $\prod_i \iota_i z\prod_j F_{y_j}$ under
+the functional defining $\sgK$. By~\eqref{pw:line} all the block
+factors turn into the missing coordinate fibres. The full product
+of coordinate fibres disappears by~\eqref{pw:fibres}. By
+\eqref{pw:product} what remains is $N_X(z)^p\ne0$. This verifies
+part (c) and proves the proposition.
+\end{proof}
+
+\subsection{The last change of sign and steadiness}\label{pw:steady}
+There is a convention about valuations in the application worth
+specifying here. Geometric places correspond to the \emph{negatives}
+of the chain valuations. If the geometric functional is $N$, the
+chain convention uses $\widetilde N=N\circ(-\mathrm{id})$ on classes.
+The map sends $[D]$ to $[G\mapsto D(-G)]$. It is not multiplication by
+$(-1)^d$ on degree $d$. Powers pass from $N$ to $\widetilde N$ by
+replacing $f,g$ by $-f,-g$ in Definition~\ref{sg:powers}.
+
+Here is the exact boundedness consequence needed from the chain
+estimate. Suppose $d=2r$, $r\geq1$, and a distinguished collection
+of real-linear valuations has the following property. For every
+finite tuple $u_1,\ldots,u_d$ there is a constant $C$ such that,
+putting $m(G)=\sum_i|G(u_i)|$, one has
+\[
+ \widetilde N\left([D]\prod_{i=2}^{d}[Q_i]\right)\geq -C
+\]
+whenever $D$ is toric, the $Q_i$ are polytopes, and $D(G)\geq-m(G)$,
+$|Q_i(G)|\leq m(G)$ on the distinguished collection. This is the
+special case of the chain estimate with a tuple extended by zeros
+and error parameter one. Apply it with $D=-P_{tu_1}$,
+$0\leq t\leq1$, and $Q_i=P_{u_i}$. The inequalities hold by real
+linearity of these particular valuations. Positivity now gives
+\[
+ 0\leq \widetilde N(F_{tu_1}F_{u_2}\cdots F_{u_d})\leq C .
+\]
+This proves~\eqref{sg:steady} without assuming that every additive
+valuation is real-linear. Under the hypotheses of
+Proposition~\ref{pw:powers} the quantitative sign theorem therefore
+applies in the chain convention.

@@ -1,0 +1,323 @@
+\section{A one-sided prime estimate and Hecke zeros}\label{hk:start}
+
+We isolate a feature of the argument of \cite{gln} that is easy to
+miss in a formulation in terms of the explicit formula. Only
+\emph{upper} estimates are supplied by the geometry. Furthermore
+the test function is supplied along with the estimate. There is no
+bound for a prescribed function and no uniformity as its support
+shrinks. An upper estimate alone leaves a serious difficulty. A real
+zero of a Dedekind zeta function contributes a deficit to the prime
+count, precisely the sign still allowed. We will use positivity twice,
+first on the id\`ele class group and then on the individual elements of a
+finite Galois group.
+
+\subsection{The estimate in two forms}
+For a number field $K$ let $C_K=\mathbb A_K^\times/K^\times$,
+$\ell(u)=-\log|u|_{\mathbb A_K}$ and $q(u)=e^{\ell(u)}$.
+Use the normalized local absolute values, in particular the square of
+the ordinary modulus at a complex place. The product formula gives
+$\ell$ on the quotient. The kernel $C_K^1$ is compact, and $\ell$
+splits by a one-parameter subgroup at infinity. Haar measure is the
+product of probability on $C_K^1$ and Lebesgue measure in $\ell$.
+At a finite place $v$ choose a uniformizer and let $g_v$ be its id\`ele
+class, with all other components one. Thus $q(g_v)=Nv$.
+Write $\mathcal P_1(K)$ for the places with $Nv$ a rational prime.
+Different choices of uniformizer give the same character value away
+from the conductor.
+
+\begin{definition}\label{hk:W}
+Write $W(K)$ for the following assertion. For every continuous unitary
+character $\chi$ of $C_K$ and every $\epsilon>0$ there is a nonzero
+$f\geq 0$ in $C_c(C_K,\mathbb R)$ with
+\[
+ f(u)\ne0\quad\Longrightarrow\quad
+ |\chi(u)-1|<\epsilon,\qquad |\ell(u)|<\epsilon .
+\]
+For some $B,y\in\mathbb R$ and every $\ell(z)\geq y$ one has
+\begin{equation}\label{hk:upper}
+ P_f(z):=\sum_{v\in\mathcal P_1(K)}\log Nv\ f(g_vz^{-1})
+ \ \leq\ q(z)\int_{C_K}q(u)f(u)\,du+Bq(z)^{1/2}.
+\end{equation}
+\end{definition}
+
+\begin{lemma}[From a quotient flow to the prime estimate]\label{hk:fromflow}
+For each $\chi$ suppose there is a quotient flow $p:C_K\twoheadrightarrow Z$
+through which $\ell$ and $\chi$ factor, with compact kernel and
+normalized Haar measure as above. Write $q$ also on $Z$.
+Suppose that in every neighborhood of $1$ in $Z$ there is a continuous
+nonnegative compactly supported $\psi$, supported in that neighborhood,
+with
+\[
+ \int_Z q\psi=\int_Z\psi=m>0,
+ \qquad F(u)=\int_Z q(t)\psi(t)\psi(tu)\,dt,
+\]
+such that, as $\ell(x)\to+\infty$, uniformly in $x\in Z$,
+\[
+ \sum_{v\in\mathcal P_1(K)}\log Nv\ F(p(g_v)x^{-1})
+ \leq m^2q(x)+O\big(q(x)^{1/2}\big).
+\]
+Then $W(K)$ holds.
+\end{lemma}
+\begin{proof}
+Choose the neighborhood $V$ so small that $V^{-1}V$ meets both
+smallness requirements of Definition~\ref{hk:W} on the quotient.
+The support of $F$ lies in $(\operatorname{supp}\psi)^{-1}
+\operatorname{supp}\psi$, and continuity follows by dominated
+convergence. Changing variables $w=tu$ gives
+\[
+ \int_Z q(u)F(u)\,du
+ =\int_Z\psi(t)\,dt\int_Z q(w)\psi(w)\,dw=m^2 .
+\]
+The quotient map is proper and carries our Haar measure to the one
+specified on $Z$, since on the compact kernels of $\ell$ it pushes
+probability to probability. Take $f=F\circ p$ and $x=p(z)$.
+\end{proof}
+
+For the level version, let $U_N$ be the image in $C_K$ of the finite
+local units congruent to $1$ modulo $N\mathcal O_{K,v}$ at every finite
+place, with infinite component one. Every $\chi$ kills $U_N$ for some
+$N\geq 1$. Indeed these subgroups before passage to $C_K$ form a
+neighborhood basis in the product of the finite unit groups, and a
+sufficiently small arc of the circle contains no nontrivial subgroup.
+It therefore suffices to produce such a quotient with kernel contained
+in $U_N$ for each $N$. The direction of the containment is essential.
+
+\subsection{The positive remainder and its transform}
+Use the ordinary finite Hecke $L$-function with unramified local factor
+$(1-\chi(g_v)(Nv)^{-s})^{-1}$. We use the classical Hecke continuation
+and functional equation in the form of \cite{tate}. The only possible
+pole of the finite function occurs for $\chi=q^{i\tau}$, in which case
+$L(s,\chi)=\zeta_K(s-i\tau)$ with a simple pole at $1+i\tau$.
+For $\Re s>1$ put
+\[
+ D_\chi(s)=\sum_{v\in\mathcal P_1(K)}(\log Nv)\chi(g_v)(Nv)^{-s}.
+\]
+On $\Re s>1/2$ this has a meromorphic continuation satisfying
+\begin{equation}\label{hk:residue}
+ D_\chi(s)= -\frac{L'}{L}(s,\chi)+H_\chi(s),\qquad H_\chi\ \text{holomorphic}.
+\end{equation}
+Indeed the differences at the conductor are finite. The remaining
+terms at a rational prime $p$ have residue degree times power at least
+two. On $\Re s\geq\sigma>1/2$ their absolute sum is at most
+$[K:\mathbb Q](\log p)p^{-2\sigma}/(1-p^{-\sigma})$.
+In particular all poles are simple, with residue the negative of the
+signed order of $L$ (positive order at a zero).
+
+Fix a function furnished by $W(K)$ with $\epsilon<\log 2$.
+Increase $B$ to a nonnegative number so that \eqref{hk:upper} holds
+throughout $\ell(z)\geq0$. This is possible since on any bounded
+interval of $\ell(z)$ only finitely many primes can occur, and $f$ is
+bounded. Put
+\begin{align*}
+ M_\chi(s)&=\int_{C_K} q(u)^s\overline{\chi(u)} f(u)\,du,\qquad A=M_1(1),\\
+ S(z)&=Aq(z)+Bq(z)^{1/2}-P_f(z).
+\end{align*}
+Thus $M_\chi$ is entire, $A>0$, and $S\geq 0$ on the positive half.
+For a real $a$ write
+\[
+ J_{\chi,a}(s)=
+ \begin{cases}
+ (s-a-i\tau)^{-1}&\text{if }\chi=q^{i\tau},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Character orthogonality on $C_K^1$ and integration in the real
+variable identify $J_{\chi,a}$ with the transform of $q^a$ on the
+positive half when $\Re s>a$.
+
+\begin{lemma}\label{hk:transform}
+For $\Re s>1$ one has the absolutely convergent identity
+\begin{equation}\label{hk:trans}
+ \int_{\ell(z)\geq0}q(z)^{-s}\chi(z)S(z)\,dz
+ = A J_{\chi,1}(s)+B J_{\chi,1/2}(s)-M_\chi(s)D_\chi(s).
+\end{equation}
+The two potential polar terms at $1+i\tau$ when $\chi=q^{i\tau}$
+cancel.
+\end{lemma}
+\begin{proof}
+The prime sum vanishes for $\ell(z)\leq0$ since then
+$\ell(g_vz^{-1})\geq\log 2$. In each integral set $u=g_vz^{-1}$.
+This preserves Haar measure and gives exactly
+$(Nv)^{-s}\chi(g_v) M_\chi(s)$. Taking absolute values first gives
+the same calculation with $1$ in place of $\chi$ and $\Re s$ in
+place of $s$, which justifies the interchange. Finally
+$M_{q^{i\tau}}(1+i\tau)=A$, and the residue of $D_{q^{i\tau}}$
+there is $1$.
+\end{proof}
+
+\begin{lemma}[The real obstruction]\label{hk:landau}
+Let $1/2\leq b<1$. Assume $\zeta_K$ has no real zero in $(b,1)$.
+Then for every function $f$ as above and every bounded measurable
+$w$ the integral
+\[
+ I_w(s)=\int_{\ell(z)\geq0}q(z)^{-s}w(z)S(z)\,dz
+\]
+converges absolutely and is holomorphic for $\Re s>b$. If $W(K)$
+holds, no unitary Hecke $L$-function over $K$ has a zero in this
+half-plane.
+\end{lemma}
+\begin{proof}
+Apply \eqref{hk:trans} with the trivial character, keeping $f$ fixed
+even if it was chosen for another character. The right hand side is
+holomorphic at every real point $>b$, including $1$. Push the positive
+measure $S(z)\,dz$ on the half-group forward by $\ell$, obtaining
+$\nu$ on $[0,\infty)$. If the abscissa of convergence of its Laplace
+transform were $\alpha>b$, the transform would extend to a disc
+of radius $\delta>0$ about $\alpha$. At $a=\alpha+\delta/4$ the
+Taylor expansion would converge at $a-\delta/2$. Its value there is
+\[
+ \sum_{k\geq0}\frac{(\delta/2)^k}{k!}
+       \int_0^\infty t^k e^{-at}\,d\nu(t)
+ =\int_0^\infty e^{-(a-\delta/2)t}\,d\nu(t).
+\]
+Differentiation at $a$ uses convergence at a slightly smaller
+abscissa, and the equality uses monotone convergence. This contradicts
+the definition of $\alpha$. Bounded weights are now harmless by
+absolute domination, also locally after differentiation.
+
+Given a putative zero $\rho$ with $\Re\rho>b$, choose $f$ by $W(K)$
+with $\epsilon$ so small that
+$\Re(q(u)^\rho\overline{\chi(u)})>0$ wherever $f(u)\ne0$.
+This is possible by continuity in the two variables
+$(\ell(u),\chi(u))$ at $(0,1)$. Hence $\Re M_\chi(\rho)>0$.
+Equation \eqref{hk:trans} holds by meromorphic continuation on
+$\Re s>b$. Its left hand side is holomorphic at $\rho$ while the
+right hand side has residue $M_\chi(\rho)$ times the multiplicity of
+the zero. The possible pole of $J_{\chi,1}$ is a pole of $L$ and
+cannot be $\rho$. This is a contradiction.
+\end{proof}
+
+In particular $W(\mathbb Q)$ alone suffices for the rational case.
+Indeed for real $0<s<1$ the paired alternating series
+$\sum_{m\geq1}((2m-1)^{-s}-(2m)^{-s})$ is positive and equals
+$(1-2^{1-s})\zeta(s)$ by analytic continuation (the paired series
+converges locally normally in $\Re s>0$). The same shortcut is not
+available over an arbitrary number field.
+
+\subsection{Testing a single Frobenius value}
+Let $K'/K$ be cyclic of degree $m$, and let $g$ generate its Galois
+group. Use Artin reciprocity \cite{artin} with the convention that at
+unramified places a uniformizer maps to arithmetic Frobenius.
+Choose a faithful character of the cyclic group, denote its pullback
+to $C_K$ by $\chi$, and denote its value at $g$ by $\omega$. For
+$\Re s>1$ put
+\[
+ D_{K',K,g}(s)=m\!
+ \sum_{\substack{v\in\mathcal P_1(K)\text{ unramified in }K'\\
+                    \operatorname{Frob}_v=g}}
+         (\log Nv)(Nv)^{-s}.
+\]
+Up to an entire finite sum it is $\sum_{j=0}^{m-1}\omega^{-j}D_{\chi^j}$,
+so \eqref{hk:residue} gives a meromorphic continuation to $\Re s>1/2$
+with at most simple poles.
+
+\begin{lemma}[A boundary sign]\label{hk:sign}
+Suppose $W(K)$ and $1/2<\beta<1$, and assume $\zeta_K$ has no real
+zero in $(\beta,1)$. Then
+$\operatorname{Res}_{s=\beta}D_{K',K,g}(s)\leq0$.
+\end{lemma}
+\begin{proof}
+Choose $f$ for $\chi$ with $\epsilon$ small enough that $\chi=1$
+wherever $f\ne0$, using the finiteness of its image. Then all
+$M_{\chi^j}$ equal $M_1$. More importantly,
+\[
+ w(z)=\sum_{j=0}^{m-1}\omega^{-j}\chi(z)^j
+     =m\,\mathbf 1_{\{\chi(z)=\omega\}}\geq0 .
+\]
+For real $\sigma>\beta$, $I_w(\sigma)\geq0$ by
+Lemma~\ref{hk:landau}. Sum \eqref{hk:trans} with these coefficients.
+All $J$-terms are regular at $\beta$. Hence
+\[
+ 0\leq\lim_{\sigma\downarrow\beta}(\sigma-\beta)I_w(\sigma)
+ =-M_1(\beta)\operatorname{Res}_{s=\beta}D_{K',K,g}(s).
+\]
+The limit exists by the simple-pole assertion, and $M_1(\beta)>0$.
+No convergence at the endpoint has been used.
+\end{proof}
+
+\subsection{Descent through a finite normal closure}
+\begin{theorem}[One-sided criterion]\label{hk:criterion}
+Let $L/\mathbb Q$ be a finite Galois extension, $G$ its Galois
+group, and $F$ an intermediate field. Assume $W(F)$ and
+$W(L^{\langle g\rangle})$ for every $g\in G$.
+Then every unitary Hecke $L$-function over $F$ is zero-free in
+$\Re s>1/2$. After completion and exact removal of poles, all
+zeros are on $\Re s=1/2$.
+\end{theorem}
+\begin{proof}
+For a rational prime $p$ unramified in $L$ put
+\[
+ b_g(p)=\sum_{\substack{\mathfrak P\mid p\ \text{in }L\\
+             \operatorname{Frob}_{\mathfrak P/p}=g}}
+                  f(\mathfrak P/p),\qquad
+ B_g(s)=\sum_{p\ \mathrm{unramified}} b_g(p)(\log p)p^{-s}.
+\]
+The first sum runs over actual primes of $L$, so the Frobenius
+\emph{element} is defined. Write $K_g=L^{\langle g\rangle}$.
+Then $B_g$ agrees with $D_{L,K_g,g}$ up to finitely many prime
+terms. More generally, for every subgroup $H\leq G$,
+\begin{equation}\label{hk:sub}
+ \sum_{g\in H} B_g(s)=|H|D_{1,L^H}(s)+\text{an entire finite sum},
+\end{equation}
+where $D_{1,E}$ is the trivial-character series over $E$.
+
+Here is the counting argument for both assertions. If
+$v=\mathfrak P\cap L^H$, then the Frobenius at $\mathfrak P/p$
+belongs to $H$ exactly when $f(v/p)=1$. In fact the decomposition
+group at $\mathfrak P$ is cyclic generated by this Frobenius and its
+intersection with $H$ has index $f(v/p)$ in that group. When the
+index is one, the relative Frobenius equals the absolute one.
+For each such $v$,
+\[
+ \sum_{\mathfrak P\mid v} f(\mathfrak P/p)
+ =\sum_{\mathfrak P\mid v} f(\mathfrak P/v)=|H|,
+\]
+by unramifiedness. For $H=\langle g\rangle$ the relative Frobenius
+is the same for all $\mathfrak P$ above $v$, giving the individual
+assertion. This also proves \eqref{hk:sub} when $H$ is not normal.
+It follows that all the series in \eqref{hk:sub} have meromorphic
+continuation with at most simple poles on $\Re s>1/2$.
+
+If any intermediate Dedekind zeta function has a real zero in
+$(1/2,1)$, take the largest such $\beta$ over \emph{all} intermediate
+fields. This maximum exists by finiteness of the subgroups and
+isolatedness of zeros of each meromorphic function on a neighborhood
+of $[1/2,1]$. Lemma~\ref{hk:sign}, applied over $K_g$, shows that
+\emph{each} $B_g$ has nonpositive residue at $\beta$.
+Their sum has residue zero by \eqref{hk:sub} with $H=G$ and the
+rational calculation above. Thus every residue vanishes. Taking
+$H$ corresponding to a field attaining the maximum contradicts
+\eqref{hk:residue} and \eqref{hk:sub}.
+
+Apply Lemma~\ref{hk:landau} over $F$ with $b=1/2$.
+The archimedean gamma factors of a unitary character are regular and
+nonzero on this open right half-plane. In the norm-character case
+clear the two simple poles of the completion by multiplying by
+$(s-i\tau)(s-1-i\tau)$. The values at the cancelled poles are
+nonzero by exactness. The functional equation, or the equation for the
+contragredient character, excludes zeros on the reflected half-plane.
+\end{proof}
+
+\begin{corollary}\label{hk:root}
+If the quotient estimates of Lemma~\ref{hk:fromflow} are available over
+every number field, the Hecke assertion of Theorem~\ref{hk:criterion}
+holds over every number field. For the ordinary Riemann hypothesis it
+is enough to have those estimates over $\mathbb Q$ alone.
+\end{corollary}
+\begin{proof}
+Take a normal closure for the first statement. For the second, use
+the paired alternating series and Lemma~\ref{hk:landau}. At $s=0$ the
+finite zeta function is $-1/2$. On $\Re s\leq0$ its only zeros are the
+negative even integers by the functional equation and the poles of
+$\Gamma(s/2)$. Thus the conclusion has precisely the usual exceptions
+for the finite function. If a Hecke character is presented with an
+imprimitive modulus, the extra factors $1-\chi(g_v)(Nv)^{-s}$ have
+zeros only on $\Re s=0$ and do not change the open-strip conclusion.
+\end{proof}
+
+The choice of a largest real zero among intermediate fields is a
+reorganization of the residue argument in \cite{gln}, which instead
+maximizes over exceptional residues of Frobenius sums. Removing the
+finitely many ramified rational primes in advance avoids inertia
+multiplicities. Neither step invokes the holomorphy of a nonabelian
+Artin $L$-function.

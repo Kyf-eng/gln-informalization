@@ -1,0 +1,150 @@
+\section{How to add independent lines}\label{pw:start}
+
+In Definition~\ref{sg:powers} we asked for a test involving arbitrarily
+many factors and auxiliary lines. We now derive it from geometric
+statements about one object, binary products and families. The
+auxiliary coordinates must obey two incompatible-looking requirements.
+They must be free enough for their joint fibre to have degree one,
+and three of them at a time must obey a linear relation. We first
+compute in a free lattice. Taking the difference of two lattice sums
+will then impose each relation.
+
+\subsection{Euler functionals}
+Keep the notation of Section~\ref{sg:start}. In $\sgA(E)$ put
+$\pwC D=\exp[D]$. This is a polynomial for each $D$. Indeed, if
+$P=\max_{u\in S}\widehat u$, relation~\eqref{sg:relations} gives
+\[
+ [P]^{|S|}=\prod_{u\in S}[P-\widehat u]=0.
+\]
+Now write $D$ as a difference of two such polytopes. A finite set of
+elements of positive degree in $\sgA(E)$ generates a nilpotent
+ideal. This follows by collecting the finitely many divisor classes
+occurring in them. We shall use
+\begin{align}
+ \pwC(D+D')&=\pwC(D)\pwC(D'), \nonumber\\
+ \pwC(D\vee D')+\pwC(D\wedge D')&=\pwC(D)+\pwC(D').\label{pw:val}
+\end{align}
+For the second equality put $T=D\wedge D'$. The product of
+$\pwC(D-T)-1$ and $\pwC(D'-T)-1$ vanishes, since each factor is a
+multiple of the corresponding divisor class. Multiply out and use
+$D+D'=T+D\vee D'$.
+
+The elements $\pwC(P)$ with $P$ a polytope span the ring as a real
+vector space. They span a subalgebra, and polynomial interpolation in
+$\pwC(nP)$ shows that it contains $[P]$. The same assertion holds with
+$\pwC(\Delta+P)$ for fixed toric $\Delta$, by invertibility. In
+particular a linear functional $\chi$ is determined by $P\mapsto
+\chi(\pwC P)$. When $\chi=N$ is numerical of dimension $d$, this is
+$N([P]^d)/d!$, which we call the volume of $P$.
+
+\begin{lemma}[Extension from cuts]\label{pw:mcm}
+A real-valued function $v$ of polytope functions comes from a linear
+functional in this way if it is invariant under adding $\widehat u$
+and satisfies the following identity, with $M=P\vee Q$,
+\begin{equation}\label{pw:cut}
+ v(\Delta+2M)+v(\Delta+P+Q)
+ =v(\Delta+M+P)+v(\Delta+M+Q)
+\end{equation}
+for all polytopes $\Delta,P,Q$. It is enough to have the valuation
+identity of~\eqref{pw:val} whenever both arguments and their minimum
+are polytopes.
+\end{lemma}
+
+\begin{proof}
+For the last assertion apply that identity to $\Delta+M+P$ and
+$\Delta+M+Q$. Form the real monoid algebra with basis $\tau_P$,
+$\tau_P\tau_Q=\tau_{P+Q}$, extend $v$ linearly, and divide by the
+radical of $(a,b)\mapsto v(ab)$. This is an ideal and $v$ descends
+since the algebra is unital. The two hypotheses imply
+\[
+ \tau_{\widehat u}=1,\qquad
+ (\tau_M-\tau_P)(\tau_M-\tau_Q)=0
+\]
+by testing against every basis element. Each $\tau_P-1$ is nilpotent.
+Indeed, build $P$ by successive maxima with linear functions. In one
+step $Y=\tau_{P\vee\widehat u}-1$ satisfies $Y^2=Y(\tau_P-1)$.
+
+The finite logarithm $a(P)=\log\tau_P$ is thus additive and extends
+by subtraction to all toric functions. Suppose $D\wedge D'=0$.
+Take $H$ such that $H,H-D,H-D'$ are polytopes, for instance the sum
+of the two positive summands in chosen difference presentations of
+$D,D'$. The last displayed product for $H-D,H-D'$ gives
+$a(D)a(D')=0$, since the maximum is $H$ and each exponential
+difference is the logarithm difference times a unit. More generally
+\[
+ a(D)a(D')=a(D\wedge D')a(D\vee D')
+\]
+by subtracting the minimum. Iteration proves that $\prod a(D_i)$
+is divisible by $a(\bigwedge D_i)$, so the required support
+relations hold for effective divisors. This defines a homomorphism
+out of $\sgA(E)$, taking $\pwC P$ to $\tau_P$. Compose with $v$.
+\end{proof}
+
+This proof uses only two-piece cuts. In particular it does not
+require a triangulation by unimodular simplices compatible with all
+the lattices occurring below.
+
+\subsection{Summing over a lattice}
+Suppose $E$ is a rational vector space, $L=\mathbb Z^m$, and
+$\Lambda$ a polytope function on $\sgV_{E\oplus L}$. Take the convex
+hull $B$ of its vertices in $(E\otimes_{\mathbb Q}\mathbb R)\oplus
+\mathbb R^m$, working throughout in the finite-dimensional rational
+span of the vertices and the lattice. This hull depends only on
+$\Lambda$, by separation. For a lattice point $a$ in the projection
+of $B$ to $\mathbb R^m$, let $\Lambda_a$ be the support function of
+the section over $a$ in the first factor. Then
+\[
+ \Lambda_a(G)=\inf_{w\in\sgV_L}\big(\Lambda(G,w)-w(a)\big).
+\]
+Indeed the maximum defining the support function is a linear
+programme on the simplex of convex combinations of the vertices
+with prescribed projection. Its dual gives this formula, including
+boundary points. The constraint matrix and right side are rational,
+so the extreme feasible combinations are rational. Thus $\Lambda_a$
+is a polytope function for $E$ itself. We use the convention that
+an empty section contributes zero to any sum of Euler values.
+
+\begin{proposition}[Lattice sum]\label{pw:torus}
+Given a linear functional $\chi$ on $\sgA(E)$ there is a unique linear
+functional $\pwT_L\chi$ on $\sgA(E\oplus L)$ with
+\[
+ (\pwT_L\chi)(\pwC\Lambda)=\sum_{a\in L}\chi(\pwC\Lambda_a).
+\]
+With $e_1,\ldots,e_m$ the standard generators of $L$,
+\begin{equation}\label{pw:fibres}
+ (\pwT_L\chi)\Big(z\prod_{j=1}^m F_{e_j}\Big)=\chi(z)
+ \qquad(z\in\sgA(E)).
+\end{equation}
+Here and below we suppress the map from the first factor.
+\end{proposition}
+
+\begin{proof}
+The sum is finite. Translation reindexes the lattice and translates
+each section. To apply Lemma~\ref{pw:mcm}, suppose the minimum of
+two support functions $P,Q$ is a support function. Their polytopes
+$B_P,B_Q$ have convex union. Otherwise a point $x$ of its convex
+hull outside both admits linear functionals $u,v$ with
+$u(x)>P(u)$ and $v(x)>Q(v)$. Necessarily $Q(u)>P(u)$ and
+$P(v)>Q(v)$. On the segment from $u$ to $v$ there is a point $w$
+at which $P=Q$. Sublinearity of the minimum implies
+$w(x)>(P\wedge Q)(w)=(P\vee Q)(w)$, a contradiction. The
+intersection has support function $P\wedge Q$, by the defining
+half-spaces and the assumption.
+
+Sections now have convex union and commute with intersection and
+union. For two nonempty compact convex sets with convex union, the
+minimum of their support functions is the support function of the
+intersection. For a given functional join a maximizer on one to a
+maximizer on the other and take a point on the segment common to
+both sets. This proves the claim in every direction. Consequently
+\eqref{pw:val} applies section by section. This proves existence and
+uniqueness.
+
+For $z=\pwC P$, sum over the box $0\leq a_j\leq n_j$ with constant
+section $P$. Its support function is $P+\sum n_jP_{e_j}$, so
+\[
+ (\pwT_L\chi)\Big(z\prod_j(1+n_j F_{e_j})\Big)
+   =\chi(z)\prod_j(n_j+1).
+\]
+Compare the coefficients of $\prod_j n_j$ and use spanning.
+\end{proof}

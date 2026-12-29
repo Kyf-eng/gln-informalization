@@ -1,0 +1,192 @@
+\section{Generic members from powers}\label{sg:generic}
+
+For local vanishing data write $A=\sgA(U)/\sgJ(\sgV_U)$ and keep the
+same notation for classes and for $\sgK$ in the quotient. Let $\sgF$
+be the cone of classes $a$ for which some positive integral multiple
+is a polytope class. This is a cone over $\mathbb Q_{\geq0}$. Any
+finite set in it admits a common denominator. A member of a polytope
+function $P$ is a translate $P-\widehat u$ which is nonnegative
+generically. We need members subject to vanishing constraints.
+
+\begin{definition}\label{sg:rich}
+Call the data rich if for every $P=\max(\widehat a,\widehat b)$ a
+member $P-\widehat u$ can be chosen to meet simultaneously any finite
+list of requirements
+\[
+ [P]x=0\ \text{on } Z
+ \quad\Longrightarrow\quad
+ x=0\ \text{on } Z\cap\{P>\widehat u\},
+\]
+where $Z$ is basic and the left sides hold before the choice.
+\end{definition}
+
+\begin{lemma}[Moving several functions]\label{sg:members}
+In rich data, given finitely many polytope functions $P_i$ one can
+choose members $M_i$ so as to meet any finite list of requirements
+of the form
+\begin{equation}\label{sg:members-eq}
+ \Big(\prod_{i\in I}[P_i]\Big)x=0\ \text{on }Z
+ \quad\Longrightarrow\quad
+ x=0\ \text{on }Z\cap\bigcap_{i\in I}\{M_i>0\}.
+\end{equation}
+The indices in $I$ are distinct. Repeated functions may be assigned
+different indices.
+\end{lemma}
+\begin{proof}
+First extend the one-function assertion by induction on the number
+of vertices. Suppose $P=\max(Q,\widehat b)$. For each requirement
+$[P]x=0$ on $Z$, one has $[Q]x=0$ on $Z\cap\{Q>\widehat b\}$.
+Choose $a$ simultaneously by induction for these smaller sets.
+Then $x=0$ on
+$W=Z\cap\{Q>\widehat b\}\cap\{Q>\widehat a\}$.
+Off $W$ in $Z$ one has generically
+$P=P'=\max(\widehat a,\widehat b)$ since $\widehat a\leq Q$.
+Consequently $[P']x=0$ on $Z$. Move $P'$ by Definition~\ref{sg:rich}
+using all these constraints. If the chosen element is $u$, then
+$\widehat u\leq P'\leq P$ generically, and $Z\cap\{P>\widehat u\}$
+is covered, up to a negligible set, by $W$ and
+$Z\cap\{P'>\widehat u\}$. This proves the induction, starting with
+a single vertex where the translate can be zero.
+For several functions first move one index, retaining the other
+factors in $x$, then restrict $Z$ accordingly and continue.
+\end{proof}
+
+\begin{lemma}[An extended vanishing rule]\label{sg:extL}
+In rich data let $D$ be effective and $\Omega,\Omega-D$ polytope
+functions. If $[\Omega]\phi=0$ globally and
+$[\Omega-D]q=0$ on $\{D>0\}$, then $[D]q\phi\in\sgK$.
+\end{lemma}
+\begin{proof}
+Choose members $\Omega-\widehat b$ and $\Omega-D-\widehat a$
+so that $\phi$ vanishes where the first is strictly positive, and $q$
+vanishes where $D$ and the second are both strictly positive.
+Put $P=P_{b-a}$, $D_0=\min(D,P)$. Off the first vanishing set
+$\widehat b=\Omega$ generically, whence $P=\Omega-\widehat a\ge D$.
+It follows that $[P]\phi=[\Omega]\phi=0$ and $[D_0]\phi=[D]\phi$.
+On $0<D_0<P$ we have $0<D<P\leq\Omega-\widehat a$, so $q$ vanishes
+there. Apply \eqref{sg:L} with $D_0$, $P-D_0$ and $\Theta=1$.
+\end{proof}
+
+\subsection{Copies carrying independent auxiliary fibres}
+
+Fix $T=F_a F_{u_2}\cdots F_{u_d}$ with $N(T)>0$, and set
+$R=F_{u_2}\cdots F_{u_d}$. A copy of $N$ in $A$ is a map $f:E\to U$
+such that $f\xi=0$ in $A$ whenever $\xi\in\sgA^d(E)$ has $N(\xi)=0$.
+In particular, if $p=fT/N(T)$, then
+\begin{equation}\label{sg:copy}
+ f\xi=N(\xi)p\quad(\xi\in\sgA^d(E)).
+\end{equation}
+Say that $x$ pins $v\in U$ if $x=0$ on $\{\widehat v\ne0\}$. The
+elements pinned by $x$ form a subgroup. A multiple of $x$ pins all
+of them. The class $F_v$ pins $v$ since we can use either $P_v$ or
+$P_{-v}$ for it. If $(y,b)$ is a line, $F_y$ also pins $b$. Indeed
+$G(b)>0$ implies $G(y)>0$, while $G(b)<0$ implies $G(y)=0$ and
+$P_y$ vanishes there, all assertions being generic.
+
+For a copy, $p$ pins all of $f(E)$. In fact
+$h(v)=N(F_v R)$ is nonnegative, even and subadditive by
+$P_{v+w}\le P_v+P_w$. If $h(v)>0$, use \eqref{sg:copy} for $F_vR$.
+If $h(v)=0$, then $h(v+a)\ge h(a)>0$, and subtract the two pinned
+elements. Thus $p$ vanishes on the nonzero locus of any toric divisor
+from this copy, since it uses finitely many coordinates. In particular
+$p$ times any such divisor class is zero.
+
+\begin{proposition}\label{sg:richcopies}
+Under the hypotheses on $N$ in Theorem~\ref{sg:sign}, for each $p\ge1$
+and $c\ge1$ there are rich data, $p$ copies $f_i$ and $c$ auxiliary
+elements $z_j$ with
+\begin{equation}\label{sg:nonzero}
+ \Big(\prod_{i=1}^p f_iT\Big)\prod_{j=1}^c F_{z_j}
+       \notin\sgK,\qquad t F_{z_j}\in\sgF\quad(t\geq0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We describe the generic construction in detail. It avoids any need to
+choose an algebraic variety carrying infinitely many independent
+parameters.
+
+\emph{Finite realizations.}
+Start with $p+c$ copies of $E$, their direct sum denoted by $B$.
+Enlarge $B$ to a group $U$ by adjoining free pairs $y_j,b_j$ in
+successive stages. At each stage, for every element of the group
+already constructed, adjoin a pair labelled by that element. Pass to
+the union after countably many stages. With $j$ ranging over the set
+of pairs, each label $\lambda_j$ involves only earlier stages and
+each $u\in U$ occurs as a label infinitely often.
+
+For each finite set $t$ of indices we first arrange data
+$(\sgJ_t,\sgK_t)$ on $U$ in which all $p+c$ inclusions $\iota_i$ are
+copies, all pairs are lines, and pairs outside $t$ have both
+coordinates generically zero. Require also
+\begin{equation}\label{sg:finite}
+ X\prod_{j\in t}F_{y_j}\notin\sgK_t,\qquad
+ X=\prod_{i=1}^{p+c}\iota_i T .
+\end{equation}
+To do this, apply Definition~\ref{sg:powers} to $p+c$ factors and
+$|t|$ lines as the finite subset of $E$ increases under inclusion.
+Map $U$ to each resulting group by the given maps on the summands
+preceded by $g$, by the designated lines on $t$, and by zero on
+the remaining pairs. A class vanishes on $Z$ if eventually its image
+vanishes on the preimage of $Z$ under restriction of valuations.
+Define membership in $\sgK_t$ by the analogous eventual test.
+These definitions preserve (i)--(iii) of Definition~\ref{sg:null}:
+each use has finitely many premises and the preimages of basic sets
+are basic. Every individual divisor polynomial is fixed by $fg$
+once the finite set contains all its vertices. Parts (b) and (c) of
+Definition~\ref{sg:powers} now give the copy assertion and
+\eqref{sg:finite}.
+
+\emph{Imposing the labels.}
+Put $\Theta_0=\prod_{i=p+1}^{p+c}\iota_i R$ and
+$\Theta_s=\Theta_0\prod_{j\in s}F_{y_j-\lambda_j}$. Define new data by
+\begin{align*}
+ x\in\sgJ(Z)&\iff
+   \text{for some finite }s,\ \Theta_s x\in\sgJ_t(Z)
+                     \text{ for every finite }t,\\
+ x\in\sgK&\iff \Theta_s x\in\sgK_s
+                     \text{ for all sufficiently large finite }s .
+\end{align*}
+The first condition persists under enlarging $s$ by the ideal
+property. The second is a diagonal condition. In (iii) take $s$
+large enough for both hypotheses, then $t=s$ and replace $\Theta$
+by $\Theta_s\Theta$. This proves (iii) for the new data. The other
+rules follow immediately from finite unions of witnesses. All pairs
+are still lines, and $G(y_j)=G(\lambda_j)$ generically by the
+pinning property, using $s=\{j\}$.
+
+For richness take $P=\max(\widehat a',\widehat b')$ and a finite
+list $[P]x=0$ on $Z$. Choose a common witness $s$ and a fresh $j$
+labelled by $b'-a'$. Set $u=a'+b_j$. The line relation and label
+condition give $\widehat u\leq P$ generically, with strict inequality
+only where $G(b_j)<0$. In each of the finite systems indexed by $t$,
+on the latter set $G(y_j)=0$ generically by the line relation, even
+though the label has not yet been imposed. There
+\[
+ P_{y_j-\lambda_j}=\max(0,\widehat a'-\widehat b')
+                 =P-\widehat b'.
+\]
+Thus $\Theta_{s\cup\{j\}}x$ vanishes in the $t$-system on
+$Z\cap\{G(b_j)<0\}$ for every $t$. This proves richness.
+
+\emph{Survival of the product.}
+In the $t$-system $X$ pins all base coordinates and the inactive
+pairs. In order of increasing stage one may replace $F_{y_j-\lambda_j}$
+by $F_{y_j}$ in $X\prod_{j\in t}F_{y_j-\lambda_j}$ modulo the global
+ideal. Indeed all the coordinates of $\lambda_j$ are pinned by
+$X$ times the preceding fibres, so the two functions agree wherever
+that product has not vanished. Each new fibre then pins both coordinates
+of its line. By \eqref{sg:finite} the product is outside $\sgK_t$ for
+every $t$. Taking $f_i=\iota_i$ for $i\le p$ and
+$z_j=\iota_{p+j}a$ gives the first assertion of \eqref{sg:nonzero}.
+The first $p$ maps remain copies by the definition of $\sgJ$.
+
+Finally $h(ta)=t h(a)$ for $t\geq0$. Indeed integer homogeneity is
+exact. The difference between $m h(ta)$ and
+$\lfloor mt\rfloor h(a)$ is bounded in absolute value by
+$h((mt-\lfloor mt\rfloor)a)$ by subadditivity and evenness. Use
+\eqref{sg:steady} and divide by $m$. Thus the class
+$(tF_a-F_{ta})R$ has degree zero under $N$. In each of the last
+$c$ copies, multiplication by $\Theta_0$ already inserts $R$.
+Consequently $tF_{z_j}=F_{\iota_{p+j}(ta)}$ in the new quotient.
+This is a polytope class, as required.
+\end{proof}

@@ -1,0 +1,15 @@
+GLn Informalization Project, open draft v0.1
+
+Mathematical source
+Anonymous contributors, constantterm/gln, Lean 4 development.
+https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451
+The upstream repository carries the Apache License, Version 2.0.
+
+This independent exposition reorganizes selected proofs in English,
+changes notation and supplies alternative arguments where indicated.
+The upstream Lean sources and proof objects are not bundled.
+The mathematical results reconstructed here are credited to the
+anonymous contributors. No affiliation or endorsement is implied.
+
+OpenAI Codex assisted with the reconstruction, typesetting and source
+comparisons. The draft is open to correction and independent review.

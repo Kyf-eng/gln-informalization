@@ -1,0 +1,176 @@
+\section{A quantitative middle-dimensional sign theorem}\label{sg:start}
+
+The higher rank argument needs a sign for the square of a divisor
+polynomial $x$ in middle degree. In a smooth complex projective
+situation the Hodge--Riemann bilinear relations would suggest this
+sign on the primitive subspace. There are two obstacles here.
+The ring in use has a presentation by piecewise linear functions,
+and the equation $Hx=0$ may hold only up to terms of small degree.
+An estimate for the distance to a primitive subspace in a fixed
+finite-dimensional space would lose control as the ring varies.
+
+We give the argument of the \emph{HodgeSign} part of \cite{gln}
+in abstract form. Its geometric input is a family of powers with a
+localized vanishing property. The proof first amplifies a failure of
+the primitive sign on one copy into an impossible relation on a high
+power. It then changes the polarization on a larger ring to make an
+approximately primitive class exactly primitive. The price of this
+change is quadratic in a weighted sum of the errors. We give the
+constants to make their independence of the ambient group and of
+the number of summands explicit.
+
+\subsection{Divisors and numerical functionals}
+Let $E$ be an abelian group written additively. A valuation in this
+section means an element $G$ of $\sgV_E=\operatorname{Hom}(E,\mathbb R)$.
+Write $\widehat u(G)=G(u)$. A polytope function is a nonempty finite
+maximum of the $\widehat u$. A toric divisor is a difference of two
+polytope functions. Such functions are closed under addition, minimum,
+maximum and positive part. For instance to take the maximum of two
+differences, first put them over a common subtrahend. Write
+$H\triangleright D$ when both $H+D$ and $H-D$ are polytope functions.
+Effectivity means pointwise nonnegativity. Write $\sgs D=\{D\ne 0\}$.
+
+Let $\sgA(E)$ be the commutative real algebra on symbols $[D]$ of
+degree one indexed by toric divisors, with relations
+\begin{equation}\label{sg:relations}
+ [D+D']=[D]+[D'],\qquad [\widehat u]=0,\qquad
+ \prod_i[D_i]=0\quad\text{if }\bigcap_i\sgs D_i=\varnothing .
+\end{equation}
+In the last relation it suffices to use effective divisors since a
+divisor is the difference of its two parts. In particular, putting
+$P_u=\max(\widehat u,0)$ and $F_u=[P_u]$ gives $F_u=F_{-u}$ and
+$F_u^2=0$. For any nonempty finite family, with $T=\min_i D_i$,
+\begin{equation}\label{sg:min}
+ \prod_i([D_i]-[T])=0 .
+\end{equation}
+An additive map $f:E\to U$ induces a homomorphism of graded algebras
+by pulling functions back along $G\mapsto G\circ f$. We also denote it
+by $f$. The relations do not identify arbitrary additive valuations on
+a real vector space with real-linear ones.
+
+A numerical functional of dimension $d$ is a real linear map
+$N:\sgA(E)\to\mathbb R$ supported in degree $d$, satisfying
+\begin{equation}\label{sg:pos}
+ N\Big([D]\prod_i[L_i]\Big)\geq0
+ \quad(D\geq0,\quad L_i\text{ polytope functions}).
+\end{equation}
+Products of polytope classes have nonnegative degree in positive
+dimension since each can be translated by a linear function to become
+effective. The same argument proves monotonicity in each polytope
+factor for pointwise order. If $H$ is a polytope function and
+$H\triangleright u_i$, then
+\begin{equation}\label{sg:bound}
+ \left|N\Big(B\prod_{i=1}^m[u_i]\Big)\right|\leq N(B[H]^m),
+\end{equation}
+where $B$ is $1$ or an effective divisor class, possibly multiplied
+by polytope classes. Indeed average the nonnegative products
+$N(B\prod_i[H+\epsilon_i u_i])$ over independent signs. The
+unweighted average is $N(B[H]^m)$ and the average weighted by
+$\prod_i\epsilon_i$ is the expression inside the absolute value.
+
+\subsection{The precise input from geometry}
+
+We specify the vanishing rules, since they determine how much of a
+Lefschetz theorem is used. Basic sets in $\sgV_U$ are the whole space
+and sets $\{D>0\}$ for effective toric $D$. They are stable under
+finite intersections and unions. In particular strict inequalities
+between toric functions and their non-equality sets are basic.
+
+\begin{definition}[Local vanishing data]\label{sg:null}
+For every basic set $Z$ give an ideal $\sgJ(Z)$ of $\sgA(U)$.
+Give also a real vector subspace $\sgK$ containing $\sgJ(\sgV_U)$.
+Write $x=0$ on $Z$ for membership in $\sgJ(Z)$, and work modulo the
+global ideal $\sgJ(\sgV_U)$ in class identities. Require the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every class vanishes on the empty set. Vanishing restricts to
+smaller basic sets and glues over finite unions.
+\item If $x=0$ on $Z\cap\sgs D$, then $[D]x=0$ on $Z$.
+\item For a product $\Theta$ of fibres $F_u$ (possibly empty), and
+effective $D,D'$ with $D+D'=P_v$, require
+\begin{equation}\label{sg:L}
+ \left.
+ \begin{aligned}
+ \Theta F_v\phi&=0\quad\text{globally},\\
+ \Theta q&=0\quad\text{on }\sgs D\cap\sgs D'
+ \end{aligned}\right\}
+ \quad\Longrightarrow\quad \Theta[D]q\phi\in\sgK .
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+A condition on valuations holds \emph{generically} if its failure set
+is contained in a basic set on which $1$ vanishes. Thus generically
+valid inclusions suffice in restricting vanishing. By (ii), two toric
+functions agreeing generically on $Z$ have equal classes on $Z$.
+More generally, equality away from a basic set on which $x$ vanishes
+suffices for equality after multiplication by $x$. We will use this
+convention only for finite combinations of basic conditions.
+The subspace $\sgK$ is used for numerical vanishing and is never
+presumed to be an ideal.
+
+In the source, local ideals are first specified on effective functions,
+with monotonicity in the function, gluing for sums and restriction of
+products using minima. These rules give the ideal on $\{D>0\}$ without
+ambiguity. In fact if $D,D'\geq0$ and $\{D>0\}\subset\{D'>0\}$, then
+$D\leq mD'$ for some integer $m$. To see this, restrict to the
+finitely generated subgroup containing all vertices involved. Its
+real dual is a finite-dimensional vector space, and every homomorphism
+to $\mathbb R$ extends since $\mathbb R$ is divisible. On each cone of
+a common finite polyhedral subdivision both functions are linear.
+Take the maximum of the ratios on a finite set of generators where
+$D'>0$. The remaining generators have $D=0$ as well. Monotonicity and
+gluing $m$ copies now suffice. The whole space is distinguished by
+the zero valuation. Rule (ii) for arbitrary toric functions follows
+from its effective case by taking positive and negative parts.
+
+\begin{definition}[Powers]\label{sg:powers}
+Given $N$ of dimension $d$, require that for every finite subset of $E$
+there are an abelian group $E_0$ and maps
+$E\xrightarrow{g}E_0\xrightarrow{f}E$ whose composite fixes that
+subset, with the following property. For all $p\geq1$ and $l\geq0$
+there exist a group $U$ with the data of Definition~\ref{sg:null},
+maps $f_i:E_0\to U$ for $1\leq i\leq p$ and $l$ pairs $(y_j,b_j)$ in
+$U$ such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The maximum of $0,G(y_j),G(b_j)$ occurs at least twice
+generically, for each $j$.
+\item If $\xi\in\sgA^d(E_0)$ and $N(f\xi)=0$, then $f_i\xi=0$
+globally for every $i$.
+\item For $\xi\in\sgA^d(E_0)$ with $N(f\xi)\ne0$,
+\[
+ \prod_{i=1}^p f_i\xi\ \prod_{j=1}^l F_{y_j}\ \notin\sgK .
+\]
+\end{enumerate}
+All group maps in this definition are additive. The pair in (a)
+will be called a line.
+\end{definition}
+
+\begin{theorem}[Quantitative sign]\label{sg:sign}
+Suppose $E$ is a real vector space, $d=2r$ with $r\geq1$, and $N$
+has powers. Assume also that
+\begin{equation}\label{sg:steady}
+ t\longmapsto N(F_{tu}F_{v_2}\cdots F_{v_d})
+ \quad\text{is bounded on }[0,1]\text{ for each fixed tuple}.
+\end{equation}
+Let $H$ be a polytope function and let $x$ be in the real span of
+products of $r$ classes of divisors dominated by $H$. Suppose
+\begin{equation}\label{sg:defect}
+ [H]x=\sum_{j\in J}\alpha_j[D_j]\prod_{i=1}^r[u_{ji}],
+ \qquad D_j\geq0,\quad H\triangleright D_j,\quad
+ H\triangleright u_{ji},
+\end{equation}
+where $J$ is finite and the coefficients are real. Then
+\begin{equation}\label{sg:result}
+ (-1)^rN(x^2)\ \geq\
+ -C_r\left(\sum_j|\alpha_j|\sqrt{N([D_j][H]^{2r-1})}\right)^2,
+\end{equation}
+with a constant depending only on $r$.
+\end{theorem}
+
+In particular an exactly primitive class satisfies the expected sign.
+The theorem does not impose nondegeneracy of the middle pairing.
+The rest of this chapter proves it. The first step extracts generic
+members and actual real multiples of auxiliary fibres from powers.
+The second step shows why a precise ratio of two forces a square to
+vanish. The last two steps construct this ratio from a negative
+primitive class and correct a small error in primitivity.

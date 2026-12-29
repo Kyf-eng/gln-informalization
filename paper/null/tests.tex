@@ -1,0 +1,339 @@
+\section{What a vanishing class tests}\label{nu:start}
+
+We next construct the ideals used in Proposition~\ref{pw:powers}.
+A numerical functional alone cannot test vanishing after passing to a
+power or cutting out a locus. For these purposes we use simultaneous
+annihilation of Euler polynomials. An important choice is to admit
+complexes as tests. The cone of multiplication by a section restricts
+a test to the zero set of the section even if multiplication has a
+kernel. Its Euler polynomial is still the correct difference.
+
+We use the conventional calculus of graded modules, complexes,
+triangles and Verdier quotients. We specify the localization and the
+finiteness condition, as neither is the usual finite generation
+condition for coherent sheaves. The coefficient algebra need not be
+commutative. In particular the length below may take nonintegral
+values.
+
+\subsection{Coefficients and homogeneous coordinates}
+An admissible coefficient ring $R$ is a rational algebra equipped
+with a function $\ell$ on left modules, invariant under isomorphism,
+with values in $[0,\infty]$, zero on zero and additive on short exact
+sequences. It has the following continuity properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\ell M$ is the supremum of the lengths of its finitely
+generated submodules.
+\item $\ell(\prod_{n\geq0}M_n)\leq\sum_n\ell M_n$.
+\item If submodules $N_n$ of $M$ decrease to zero, then
+$\ell M=\sup_n\ell(M/N_n)$.
+\item For a tower $f_n:M_{n+1}\to M_n$ one has
+\[
+ \ell(\lim\nolimits^1 M_n)\leq\sum_n\ell(\operatorname{coker} f_n),
+\]
+where $\lim^1$ is the cokernel of
+$(m_n)\mapsto(m_n-f_n m_{n+1})$ on the product.
+\end{enumerate}
+Only additivity and some elementary continuity will be needed at
+first. The tower axioms enter the construction of slicings.
+Zero length does not imply that a module is zero. Modules of length
+zero form a Serre subcategory, closed under filtered unions by (i).
+They are also closed under direct sums and filtered direct limits.
+For the latter assertion present the limit as a quotient of the sum.
+
+Let $B$ be an algebra graded by an abelian group $G$ with a chosen
+degree $h$ and central homogeneous coordinates
+$x_0,\ldots,x_m$ of that degree, $m\geq1$. A homogeneous family
+is \emph{base point free} if the two-sided ideal it generates contains
+a power of each $x_i$. We shall work with coordinates such that for
+each $a\in G$ some degree $a+nh$ has a finite base point free family
+of central elements. Call a central homogeneous element a form. An
+element with a specified degree is understood as a pair, so even the
+zero element has a specified degree.
+
+\subsection{The finite part of a localized category}
+Use complexes $M$ of graded left $B$-modules with a commuting
+left $R$-action. The twist $M(a)$ has piece $M(a)_g=M_{g+a}$.
+For a nonempty subset $I\subset\{0,\ldots,m\}$ put
+$x_I=\prod_{i\in I}x_i$. Define $\nuC M$ by the unaugmented
+\v Cech complex
+\[
+ \bigoplus_i M[x_i^{-1}]
+ \longrightarrow \bigoplus_{i<j} M[(x_ix_j)^{-1}]
+ \longrightarrow\cdots\longrightarrow M[x_{\{0,\ldots,m\}}^{-1}],
+\]
+with the first term in degree zero, taking total complexes with
+the usual signs. This construction uses only localization at
+central elements. It makes sense for unbounded complexes, since
+the number of columns is finite. Let
+\[
+ \nuH^j_a(M)=H^j((\nuC M)_a),\qquad
+ l^j_a(M)=\ell(\nuH^j_a(M)).
+\]
+We say that $M$ is saturated if $M\to\nuC M$ is a quasi-isomorphism.
+Localization at any $x_i$ makes the augmentation a homotopy
+equivalence by inserting that index in the alternating complex.
+Applying this to the columns of a second copy of $\nuC$ shows that
+$\nuC M$ is saturated and the augmentation induces isomorphisms on
+all hypercohomology groups. More generally the augmentation for a
+finite central base point free family $y$ is a quasi-isomorphism
+after inverting each $x_i$. Indeed a power of each $x_i$ lies in
+the ideal of the $y$'s, and the same holds with arbitrary positive
+powers of the $y$'s by expanding a sufficiently high power. On
+localization, a Koszul complex on these powers contracts as a
+complex of abelian groups by a linear combination of exterior
+contractions. This uses only that the $y$'s are central, even if the
+coefficients of the linear combination are not. The augmented
+\v Cech complex is the filtered colimit of these Koszul complexes,
+with the transition on a subset the product of its entries.
+
+Let $\nuD_R$ be the homotopy category divided by the full subcategory
+on which all $l^j_a$ vanish. This is a thick triangulated subcategory
+by exactness, and each $\nuH^j_a$ descends with values in modules
+modulo modules of length zero. In particular $l^j_a$ and the length
+of the image of an induced map are well defined after localization.
+These statements follow directly from the long exact sequence
+and the universal property of the quotient. Write
+$\nuD_R^{\mathrm f}$ for the full subcategory where all $l^j_a$ are
+finite and for each $a$ only finitely many are nonzero. This
+condition is preserved by twists, shifts, summands and cones.
+In this category set
+\[
+ P_M(a)=\sum_j(-1)^jl^j_a(M).
+\]
+It is additive in triangles. In particular if $y$ is a form of
+degree $b$, then for $M/y=\nuBnd(M\xrightarrow{y}M(b))$,
+\begin{equation}\label{nu:delta}
+ P_{M/y}(a)=P_M(a+b)-P_M(a)=:\delta_b P_M(a).
+\end{equation}
+
+\begin{lemma}[Control by the first twists]\label{nu:control}
+For fixed $a$ there is a positive integer $c$, independent of $M$
+and $R$, such that
+\begin{equation}\label{nu:controlineq}
+ l^j_a(M)\leq c\sum_{i=0}^m\ \sum_{|k|\leq c} l^{j+k}_{ih}(M).
+\end{equation}
+Thus finiteness and detection of the zero object can both be
+tested in these $m+1$ twists.
+\end{lemma}
+
+\begin{proof}
+Call a family of numbers indexed by $j$ controlled if it satisfies
+such a bound. Sums, fixed shifts of $j$ and passage to smaller
+nonnegative numbers preserve control. The Koszul complex on all
+$x_i$ has zero total object in $\nuD_R$, since at each coordinate
+one generator becomes a unit. Its extreme terms are single copies
+of $M$ and $M((m+1)h)$ up to shift. Filtering by the intermediate
+terms and twisting expresses the length at either end as at most
+a finite sum of shifted lengths at the other positions. Induction
+in both directions proves control at all multiples of $h$.
+
+Choose a common $N\geq1$ such that each $x_i^N$ lies in the ideal
+generated by central sections of degree $-a+nh$ for a fixed $n$.
+In degree $a+th$, multiplication by $x_i^N$ on cohomology factors
+through a finite sum of groups in degree $(t+n)h$. Indeed write the
+ideal membership with homogeneous coefficients, putting the central
+generators on the right. Hence its image length is controlled for
+every fixed integer $t$.
+
+We explain how to pass from ranks of maps to lengths of modules.
+Form $M_0=M$ and $M_{i+1}=M_i/x_i^{2^iN}$ for $0\leq i\leq m$.
+By induction, on $M_i$ all the maps $x_k^{2^iN}$ have controlled
+image lengths at $a+th$ for each $t$. For the induction step, the
+cohomology of a cone is an extension of a kernel by a cokernel.
+On these two pieces the preceding bound descends by naturality.
+For a filtered map $u$ acting successively on three such groups,
+the rank of $u^2$ is bounded by the rank of the first map on
+the quotient plus the rank of the second on the submodule. This
+follows by restricting the second map to the first image. It proves
+the assertion with the doubled exponent, allowing the indicated
+shifts of twist and cohomological degree.
+
+Finally $M_{m+1}=0$. In the triangle defining $M_{i+1}$, the length
+of the source at any twist $a+th$ is at most the rank of the map
+plus the length of the preceding group of the cone. Descending in
+$i$ proves the lemma.
+\end{proof}
+
+\begin{proposition}[Action by derivatives]\label{nu:poly}
+Write $T_bP(a)=P(a+b)$. On the Euler functions of finite objects,
+each $T_b-1$ is nilpotent, with exponent independent of the object
+and the coefficient ring. Hence
+\[
+ \partial_b=\log T_b=\sum_{k\geq1}
+     \frac{(-1)^{k+1}}{k}(T_b-1)^k
+\]
+is defined, $\partial_{a+b}=\partial_a+\partial_b$, and
+$T_b=\exp\partial_b$. In particular $P_M$ on any finitely generated
+subgroup, or on any of its cosets, is a polynomial in integral
+coordinates.
+\end{proposition}
+
+\begin{proof}
+For a base point free list of $s$ forms of degree $b$ the iterated
+cone vanishes after localizing at each coordinate, by the Koszul
+argument above. Hence $(T_b-1)^s P_M=0$. Apply this to $b+nh$
+and to $nh$ and use $T_b=T_{b+nh}T_{nh}^{-1}$. All translations
+commute, and finite collections of commuting unipotents admit the
+ordinary finite logarithm calculus. The polynomial assertion follows
+by evaluating $\exp(\sum n_i\partial_{b_i})P_M$ at a fixed point.
+The operator $\delta_b=T_b-1$ is $\partial_b$ times a commuting
+invertible operator, since $(e^X-1)/X$ has constant term one.
+\end{proof}
+
+\subsection{Nilpotent sections}
+A form $y$ is nilpotent on $M$ if the map to the appropriate twist
+given by some power of $y$ is zero in $\nuD_R$. In a triangle,
+nilpotence on both outside objects implies nilpotence on the middle,
+with exponent the sum of the two exponents. In fact the first power
+that kills the quotient factors the map through the twisted first
+term, and one may then apply the power killing this term. This
+observation also applies after shifts and twists. The form $y$
+kills $M/y$ by the elementary cone homotopy. If a base point free
+family acts nilpotently, the object is zero. To see this, take
+powers that kill the object and form their Koszul complex. The object
+is a summand up to shifts and twists of the iterated cone of these
+zero maps, while the cone itself is zero.
+
+A useful relative version is the following. If $y_i$ form a base
+point free family and $zy_i$ act nilpotently for all $i$, then
+$z$ acts nilpotently. Choose $N$ such that $z^Ny_i^N$ kills $M$
+for all $i$. Multiplication by $z^N$ on $M$ factors through a
+twist of the first cone $M/y_1^N$ by exactness of $\nuHom$.
+For a precise iteration let $K_i$ be the successive cones starting
+at $K_0=M$. Given any map $K_i\to M(a)$, postcomposing with $z^N$
+annihilates its precomposition with $y_{i+1}^N$ (with domain
+twisted back). Thus the composite factors through a twist of
+$K_{i+1}$. Starting with the identity, the product of $s$ such
+maps factors through a twist of $K_s=0$.
+
+\begin{definition}[Null tests]\label{nu:tests}
+For a family $Z$ of forms, let $\nuN_B(Z)$ consist of the real
+polynomials in symbols $X_a$ ($a\in G$) for which
+\[
+ p(\partial)P_M=0
+\]
+for every admissible $R$ and every $M\in\nuD_R^{\mathrm f}$ on
+which the members of $Z$ act nilpotently. Use $Z=\varnothing$
+for the global condition. Since the operators commute, this is
+an ideal.
+\end{definition}
+
+Here are two immediate consequences.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $p\in\nuN_B(Z\cup\{y\})$ for $y$ of degree $a$, then
+$X_a p\in\nuN_B(Z)$. Indeed, the cone $M/y$ is a test for the
+first assertion whenever $M$ tests the second. Apply
+\eqref{nu:delta} and invert the unit relating $\delta_a$ to
+$\partial_a$.
+\item If $y_1,\ldots,y_s$ are base point free then
+$\prod_i X_{\deg y_i}\in\nuN_B(\varnothing)$. Apply (a) to the
+constant polynomial $1$, starting with all the $y_i$ imposed.
+\end{enumerate}
+
+\begin{lemma}[Change of coordinates]\label{nu:push}
+Let $\alpha:G\to G'$ and $B\to B'$ be compatible graded maps taking
+the coordinates to a central base point free family. If $p$ passes
+the tests with no imposed forms, the polynomial obtained by replacing
+$X_a$ with $X_{\alpha(a)}$ passes those for $B'$. The same holds
+with imposed forms if their images are central and imposed.
+\end{lemma}
+
+\begin{proof}
+For a test $M'$ and any $c\in G'$ first take $\nuC' M'$ and then
+retain the pieces in degrees $c+\alpha(a)$, indexed by $a$ with
+possible repetitions. This is a complex over $B$. Its hypercohomology
+in degree $a$ is the hypercohomology of $M'$ in degree $c+\alpha(a)$.
+Indeed localization commutes with this reindexing when the
+denominators are the images of the coordinates. In every column
+of $\nuC'$ these images are base point free on the localized
+ring, so the second \v Cech augmentation is a quasi-isomorphism
+by the Koszul argument. Consequently this construction preserves
+zero objects in the localizations and is a triangulated functor,
+by exactness of localization and of taking graded pieces. For
+shifts in the image of $\alpha$ it respects twists and multiplication
+by the specified forms. It therefore also preserves the required
+nilpotence. The Euler function is $a\mapsto P_{M'}(c+\alpha(a))$.
+The logarithms of translations commute with this substitution.
+Evaluate the original test at $a=0$ and vary $c$.
+\end{proof}
+
+\subsection{Why products of equations require a slicing}
+For gluing one needs
+\begin{equation}\label{nu:glue}
+ \nuN_B(\{y\})\cap\nuN_B(\{z\})\subseteq \nuN_B(\{yz\}).
+\end{equation}
+The usual proof on a category of finite modules separates the kernel
+and image of a power of $y$. Here the kernel of a map of complexes
+in an arbitrary presentation may fail the finiteness condition.
+The proof uses a family of hearts in the localized category. We
+record exactly what it needs from the stability construction.
+
+A slicing consists of pairs $(\nuD_{\le t},\nuD_{>t})$, for real $t$,
+each the appropriate Hom-orthogonal of the other, with
+$\nuHom(\nuD_{\le t},\nuD_{>t})=0$. The lower parts are increasing,
+$[1]$ translates the index by $-\pi$, and every object $X$ fits in
+a triangle
+\[
+ X_{\le t}\longrightarrow X\longrightarrow X_{>t}
+   \longrightarrow X_{\le t}[1]
+\]
+with the indicated bounds. Every object must be bounded above
+and below for this slicing. We write $(a,b]$ for the intersection
+of the bounds $>a$ and $\leq b$. By the heart theorem for
+$t$-structures \cite[Th.~1.3.6]{bbd}, $(a,a+\pi]$ is abelian, with short exact sequences
+given by triangles. Here the axioms of a $t$-structure follow
+directly from orthogonality, the cut triangles and the shift
+convention. A functor moves the bounds by at most $\epsilon$ if
+it takes $\leq t$ into $\leq t+\epsilon$ and $>t$ into $>t-\epsilon$.
+
+\begin{hypothesis}[Small motion]\label{nu:slow}
+For any finite set of degrees there is a slicing of
+$\nuD_R^{\mathrm f}$ on which the corresponding twists move
+the bounds by at most $\pi/8$.
+\end{hypothesis}
+
+\begin{lemma}[D\'evissage]\label{nu:dev}
+Under Hypothesis~\ref{nu:slow}, inclusion~\eqref{nu:glue} holds.
+\end{lemma}
+
+\begin{proof}
+Fix a test $M$ with $(yz)^n$ zero on it, and write $Y=y^n$,
+$Z=z^n$, with degrees $a,b$. Take the slicing for $a,b,a+b$, and
+put $\epsilon=\pi/8$. If $YZ$ vanishes on an object $X$ it vanishes
+on both sides of every cut $A\to X\to B$ at $t$. Indeed
+\[
+ \nuHom(A,B(a+b)[-1])=0
+\]
+since $A\leq t$ and $B(a+b)[-1]>t+\pi-\epsilon$.
+The two exact Hom sequences and naturality of multiplication then
+give the assertion on $A$ and $B$. Finitely many cuts reduce us,
+by additivity of Euler polynomials, to $X\in(t-\epsilon,t]$.
+
+Take the heart $(t-\pi/2,t+\pi/2]$. Both $X$ and $F=X(a)$ lie
+in it. Factor $Y:X\to F$ in this heart as
+\[
+ K\longrightarrow X\xrightarrow{p} I,\qquad
+ I\xrightarrow{i} F\longrightarrow C ,
+\]
+where the rows are short exact and $Y=ip$. In particular
+$K\leq t+\pi/2$, $C>t-\pi/2$. By rotating the triangles,
+$I>t-2\epsilon$ using $C[-1],F$ and $I\leq t$ using $X,K[1]$.
+Consequently
+\[
+ \nuHom(K,I(a)[-1])=
+ \nuHom(K[1],F(b))=
+ \nuHom(I,C(b)[-1])=0.
+\]
+For the first equality the target is $>t+\pi-3\epsilon$.
+For the second the source is $\leq t-\pi/2$ and the target is
+$>t-3\epsilon$. For the third the target is $>t+\pi/2-\epsilon$.
+The first equality implies $Y_K=0$ because its composite with
+$K(a)\to X(a)$ is zero. In $0=i(b)Z_I p$ the second and third
+equalities allow cancellation of $p$ and then $i(b)$, giving $Z_I=0$.
+Thus each $P_X$ is a sum of two Euler polynomials on which the
+individual hypotheses apply.
+\end{proof}
+
+In particular the gluing argument does not require the pullback
+of an exact triangle to be exact in any one fixed heart. The
+slicing is allowed to depend on $n$.

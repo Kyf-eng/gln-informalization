@@ -1,0 +1,221 @@
+\section{Exact filtrations and the equation of a line}\label{pw:exact}
+
+Let $S(P)$ be a system of submodules of a fixed module, indexed by
+polytope functions on $\sgV_E$. Say that $S$ is \emph{exact from}
+$\Delta$ if it is monotone and, writing $S_\Delta(P)=S(\Delta+P)$,
+\begin{align*}
+ S_\Delta(P\vee Q)&=S_\Delta(P)+S_\Delta(Q),\\
+ S_\Delta(P\wedge Q)&=S_\Delta(P)\cap S_\Delta(Q)
+\end{align*}
+when $P,Q$ and $P\wedge Q$ are polytopes. This property persists
+after increasing $\Delta$ by a polytope summand. A toric algebra $A$
+is a rational algebra, possibly noncommutative, with a multiplicative
+map $u:E\to Z(A)^\times$ and a filtration by rational subspaces
+$S(P)$ exact from some $\Delta$, satisfying
+\[
+ u(a)\in S(\widehat a),\qquad S(P)S(Q)\subseteq S(P+Q).
+\]
+These imply $u(a)S(P)=S(P+\widehat a)$. A homomorphism over $f:E\to E'$
+preserves units and filtration, taking $S(P)$ into the filtration
+piece for the pullback of $P$ along $\sgV_{E'}\to\sgV_E$.
+
+\subsection{Gluing along a hyperplane}
+Here $E$ may be any abelian group. We give the local argument
+because it will also justify exactness of complexes used to test
+vanishing. We can absorb $\Delta$ into $S$ for the duration of the
+argument. Denote $P_\phi$ and $P_{-\phi}$ by $B_+$ and $B_-$.
+
+\begin{lemma}[Segment test]\label{pw:segs}
+A monotone $S$ is exact from zero if for every polytope $R$ and
+every $\phi$ it satisfies
+\begin{align}
+ S(R+B_+)\cap S(R+B_-)&=S(R),\label{pw:meet}\\
+ S(R+B_+)+S(R+B_-)&=S(R+B_++B_-).\label{pw:join}
+\end{align}
+Already \eqref{pw:meet} implies $\bigcap_i S(Q_i)\subseteq S(P)$
+when finitely many polytopes satisfy $\min_i Q_i\leq P$.
+\end{lemma}
+
+\begin{proof}
+For a cone $C=\{G:G(a)\leq0,\ a\in T\}$ with $T$ finite set
+$B_C=\sum_{a\in T}P_a$. Write $x\in S_C(P)$ if $x\in S(Q)$ for a
+polytope $Q\leq P$ on $C$. Equivalently
+\[
+ x\in S(P+nB_C)\quad\text{for all sufficiently large integers }n.
+\]
+Indeed $B_C$ vanishes precisely on $C$, so $(Q-P)^+\leq nB_C$
+by the polyhedral estimate of Section~\ref{sg:start}. If a
+hyperplane $G(\phi)=0$ cuts $C$ into two closed parts and $x$ is
+in both local spaces, choose the same $n$ for both. Apply
+\eqref{pw:meet} to $R=P+nB_C$ and $n\phi$ to obtain $x\in S_C(P)$.
+Iterating over the finite list of all comparisons between the
+vertices of the $Q_i$ and $P$, the desired containment follows.
+On each final cone a particular $Q_i$ is at most $P$, since their
+order is fixed there. This proves also the intersection assertion.
+
+For the sum assertion put $M=P\wedge Q$ and assume it is a polytope.
+The system $T(R)=S(P+R)+S(Q+R)$ satisfies \eqref{pw:meet}. In
+fact write $x=a_++b_+=a_-+b_-$ with
+$a_\pm\in S(P+R+B_\pm)$ and $b_\pm\in S(Q+R+B_\pm)$. Then
+$a_+-a_-=b_--b_+$ lies in $S(M+R+B_++B_-)$ by the intersection
+assertion. By \eqref{pw:join} it is $u_++u_-$ with
+$u_\pm\in S(M+R+B_\pm)$. Now $a_+-u_+=a_-+u_-$ and
+$b_++u_+=b_--u_-$ lie in $S(P+R)$ and $S(Q+R)$ respectively.
+
+Take $x\in S(P\vee Q)$. On a cone $C$ where $P\geq Q$ one has
+$P\vee Q\leq P+nB_C$ for large $n$, hence $x\in T_C(0)$. The
+other order gives the same conclusion. Gluing for $T$ yields
+$x\in T(0)$.
+\end{proof}
+
+\begin{lemma}[Filtered Koszul complex]\label{pw:koszul}
+Suppose $S$ is exact from $\Delta$, and a representation $u$ of $E$
+acts with $u(a)S(P)\subseteq S(P+\widehat a)$. Let
+$\widehat a_i\leq L_i$ be a finite list of linear functions bounded
+by polytopes, with equality for at least one $i$ at every valuation.
+For every polytope $P$ the cochain complex with summands
+\[
+ S\left(\Delta+P+\sum_{i\in I}L_i\right)
+ \quad\text{in degree }|I|,
+ \qquad d=\sum_i u(a_i)e_i\wedge -
+\]
+is acyclic. Here $e_i$ are the standard exterior generators of a
+free module with one basis vector for each index.
+\end{lemma}
+
+\begin{proof}
+Denote the direct sum of all its terms by $T(P)$. This is itself
+exact from zero, and its differential preserves each $T(P)$.
+On a cone $C$ where one of the $L_i$ equals $\widehat a_i$,
+contraction in the $i$th variable followed by $u(-a_i)$ preserves
+$T_C(P)$, since it increases the index bound by only
+$L_i-\widehat a_i$, which vanishes on $C$. It contracts the
+complex. The finite arrangement of vertex comparisons gives enough
+such cones, including all common faces.
+
+To undo a cut, assume acyclicity on its two parts and their common
+wall. If a cycle $x\in T_C(P)$ is $da=db$ on the two parts, then
+$a-b=dy$ on the wall. For large common $n$ take $R=P+nB_C$ and
+replace $\phi$ by $n\phi$ as in the preceding proof. We have
+$a\in T(R+B_+)$, $b\in T(R+B_-)$ and $y\in T(R+B_++B_-)$.
+Write $y=y_++y_-$ by the sum assertion. Then
+$a-dy_+=b+dy_-$ lies in $T(R)$ and has differential $x$. Induct
+on the number of cuts, retaining the wall at each step.
+\end{proof}
+
+\subsection{Imposing independent equations}\label{pw:blocks}
+Return to a rational vector space $E$. Start with finitely many
+variables $X_i$ and a family of disjoint nonempty subsets $I_b$
+of their indices. Adjoin $Y_b=\sum_{i\in I_b}X_i$. For the moment
+let $L$ be the free lattice on \emph{all} the symbols $X_i,Y_b$,
+write $e_j$ for its basis, and introduce free Laurent monomials
+$t^a$ indexed by $L$. Put
+\[
+ U_b=I_b\sqcup\{Y_b\},\quad
+ L_b=\max_{j\in U_b}\widehat e_j,\quad
+ r_b=t^{e_{Y_b}}-\sum_{i\in I_b}t^{e_i}.
+\]
+The index $i$ in $e_i$ refers to $X_i$. We use $L_b$ for the
+simplex function and $L$ for the lattice.
+
+Let $M$ be a module over a rational algebra and $S(P)$ an exact
+filtration from $\Delta$. In $M\otimes_{\mathbb Q}\mathbb Q[L]$
+take the pieces
+\[
+ T(\Lambda)=\bigoplus_a S(\Lambda_a)t^a.
+\]
+Empty slices give zero summands. Denote by $T_J$ their images
+modulo the sum of the images of the $r_b$ for $b\in J$, and put
+$\Delta_J=\Delta+\sum_{b\in J}L_b$. Write $\ell$ for an
+isomorphism-invariant nonnegative length on modules, additive on
+short exact sequences, allowing infinite values.
+
+\begin{proposition}[Filtered equations]\label{pw:fe}
+The filtration $T_J$ is exact from $\Delta_J$. Suppose
+$\ell(S(\Delta+P))=\chi(\pwC(\Delta+P))$ is finite for every polytope
+$P$. For every polytope $\Lambda$ one has
+\begin{equation}\label{pw:count}
+ \ell(T_J(\Delta_J+\Lambda))=
+ (\pwT_L\chi)\Big(\pwC(\Delta_J+\Lambda)
+ \prod_{b\in J}(1-\pwC(-L_b))\Big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $J=\varnothing$ exactness follows slice by slice from the
+convex-union argument used in Proposition~\ref{pw:torus}. Indeed
+adding $\Delta$ adds it to each nonempty slice and leaves the
+projection unchanged. The length formula follows by adding the
+lengths of the summands.
+
+Assume both assertions for $J$ and take a new block $b\notin J$.
+In the quotient for $J$, multiplication by $r_b$ is injective.
+For example identify the quotient coefficient ring by substitution
+as a localization of the polynomial ring in the other variables,
+including the still free $Y_b$, and tensor the injection over
+$\mathbb Q$ with $M$. For $P=\Delta_J+Q$ with $Q$ a polytope,
+we need the stronger statement
+\begin{equation}\label{pw:strict}
+ r_b f\in T_J(P+L_b)\quad\Longleftrightarrow\quad f\in T_J(P).
+\end{equation}
+Multiplication by $t^a$ translates the bound by $\widehat a$.
+This follows directly from the section formula, and proves the
+reverse implication.
+
+Fix $j\in U_b$, put $D_j=L_b-\widehat e_j$, and let $f_{\geq c}$
+retain exponents with $j$th coordinate at least $c$. This operation
+is well defined modulo the earlier relations and preserves all
+bounds, since none of those relations uses $j$. Choose $h$ above
+the support of $f$ in this coordinate. We prove by descent that
+\[
+ f_{\geq c}\in T_J(P+(h-c)D_j),\qquad c\leq h.
+\]
+It is true for $c=h$. Writing $r_b=\sum_{i\in U_b}\epsilon_i t^{e_i}$
+with $\epsilon_i=\pm1$, use
+\[
+ \epsilon_j f_{\geq c-1} =
+ t^{-e_j}(r_bf)_{\geq c}
+ -\sum_{i\ne j}\epsilon_i t^{e_i-e_j} f_{\geq c}.
+\]
+The first term has bound $P+D_j$, and
+$\widehat e_i-\widehat e_j\leq D_j$ gives the new bound on the
+others. Thus $f\in T_J(P+n_jD_j)$ for some $n_j\geq0$ for each
+$j$. Since $\min_j n_j D_j=0$, the intersection part of
+Lemma~\ref{pw:segs} at $\Delta_J$ proves~\eqref{pw:strict}.
+
+In particular, setting $J'=J\cup\{b\}$, we have exact sequences
+\[
+ 0\longrightarrow T_J(P)\xrightarrow{r_b}T_J(P+L_b)
+ \longrightarrow T_{J'}(P+L_b)\longrightarrow0 .
+\]
+Taking lengths gives the additional factor $1-\pwC(-L_b)$ in
+\eqref{pw:count}. Sums commute with taking images. To check
+intersections take representatives $x,y$ in the two old pieces
+with bounds $\Delta_{J'}+Q_1,\Delta_{J'}+Q_2$, assuming the minimum
+of the $Q_i$ is a polytope. If $x-y=r_bf$, strictness at
+$\Delta_J+(Q_1\vee Q_2)$ and the sum assertion give
+$f=f_1+f_2$ with $f_i\in T_J(\Delta_J+Q_i)$. Then
+$x-r_b f_1=y+r_b f_2$ represents their common image and belongs
+to the required intersection by the induction hypothesis.
+\end{proof}
+
+For $J$ the whole set of blocks the quotient embeds by substitution
+in $M\otimes_{\mathbb Q}\mathbb Q(X_i)$. In fact the coefficient
+ring is obtained by inverting the $X_i$ and the sums
+$\sum_{i\in I_b} X_i$ in the polynomial ring in the $X_i$.
+Write $w(a)$ for the resulting Laurent monomial. For $M=A$ a toric
+algebra the filtration just constructed makes
+$A\otimes_{\mathbb Q}\mathbb Q(X_i)$ a toric algebra over $E\oplus L$.
+Its units are $u(x)\otimes w(a)$ for $(x,a)\in E\oplus L$.
+To see multiplicativity, a section of bound $\Lambda$ is a sum
+of $x\otimes w(a)$ with $x\in S(P)$ and $P+\widehat a\leq\Lambda$.
+For such terms add the bounds and use multiplicativity in $A$.
+The same argument applies to a filtered action on a module.
+The inclusion $A\to A\otimes\mathbb Q(X_i)$ respects both the
+filtration and the units. We denote this new algebra by $A^+$ and
+the functional on the right of~\eqref{pw:count}, acting on a general
+class instead of $\pwC(\Delta_J+\Lambda)$, by $\chi^+$.
+
+One reason to keep the shift in this construction is that the
+multiplicative filtration need only be exact after the shift.
+Subsequent uses of a Hilbert function must respect this bound.

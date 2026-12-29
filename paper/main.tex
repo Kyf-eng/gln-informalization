@@ -1,0 +1,92 @@
+\input{preamble.tex}
+\hypersetup{pdftitle={Reading the Grand Riemann Hypothesis in Lean | I. A sign inequality and Hecke zeros},pdfauthor={GLn Informalization Project},pdfsubject={Open research draft v0.1, based on constantterm/gln at 9924a353b78b}}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\small\sffamily\bfseries\color{ink}GL\textit{n} \enspace / \enspace INFORMALIZATION}
+\hfill{\small\sffamily\color{wine}OPEN DRAFT \quad v0.1}\par
+\noindent{\color{ink}\rule{\linewidth}{.8pt}}
+\vspace{16mm}
+
+{\fontsize{27}{32}\selectfont\bfseries\color{ink}\noindent
+Reading the Grand\\Riemann Hypothesis\\in Lean\par}
+\vspace{6mm}
+{\Large\noindent A quantitative Hodge inequality\\and a criterion for Hecke zeros\par}
+\vspace{12mm}
+{\color{ink}\large
+\[
+ (-1)^rN(x^2)\ \geq\
+ -C_r\left(\sum_j|\alpha_j|\sqrt{N([D_j][H]^{2r-1})}\right)^2
+\]}\par
+\vspace{6mm}
+\noindent How can a sign survive an error in primitivity? What can a
+one-sided count of primes say about a zero that makes the count
+\emph{smaller}? These notes reconstruct two arguments from the
+anonymous Lean development \texttt{constantterm/gln}.
+\par\vfill
+\noindent{\color{wine}\sffamily\bfseries Scope of this release}\par\smallskip
+\noindent Both arguments have explicit inputs. The geometric realization
+of those inputs and the full proof of the Grand Riemann Hypothesis
+remain outside this draft. Independent review is invited.
+\par\medskip
+\noindent{\color{ink}\rule{\linewidth}{.5pt}}\\[2pt]
+{\footnotesize\sffamily\noindent 29 December 2026 \enspace / \enspace AI-assisted reconstruction
+\hfill Source \texttt{9924a353b78b}}
+\end{titlepage}
+\setcounter{page}{2}
+\chapter*{A guide for reviewers}
+\markboth{A guide for reviewers}{}
+The target in \cite{gln} joins two long lists of assertions. Here we
+study two parts of the mathematics leading to it. The first three
+chapters form one argument. The last can be read independently.
+
+\paragraph{A sign with an error term.}
+Start with Theorem~\ref{sg:sign}. The input called \emph{powers}
+allows many copies of the same finite collection of classes to be
+tested at once. In Section~\ref{sg:primitive} a putative violation
+of the sign is amplified across copies. Section~\ref{sg:correction}
+corrects a defect in the primitive equation. A useful test for a
+reader is to split a single error into many equal parts and check
+that the bound stays unchanged.
+
+\paragraph{Where the geometry enters.}
+Proposition~\ref{pw:powers} reduces the powers condition to precise
+geometric requirements and a finite realization hypothesis.
+Chapter~\ref{ch:null} studies the local ideals that enter this
+criterion. Constructing compatible products of arithmetic models,
+proving top-degree vanishing and establishing the localized
+Lefschetz rule remain open tasks for this exposition. The use of
+auxiliary complexes also requires the slicing input of Hypothesis~\ref{nu:slow} in
+Chapter~\ref{ch:null}.
+
+\paragraph{An analytic test.}
+Theorem~\ref{hk:criterion} uses estimates over intermediate fields.
+Try following a possible real zero through the Fourier projection in
+Lemma~\ref{hk:sign}. The missing step upstream is to construct
+the prime estimates in Lemma~\ref{hk:fromflow}.
+
+\paragraph{Provenance.}
+Credit for the original mathematics belongs to the anonymous
+contributors to \cite{gln}. Shunia \cite[Sections 1.3 and 6]{shunia}
+gives a complementary account of the path to the zero exclusion.
+We expand selected intermediate arguments, including a convex
+separation proof of Lemma~\ref{sg:monomial}. These AI-assisted
+notes have not been independently refereed. The formal checks
+described in \cite{avs} concern the Lean development. The present
+arguments must be checked separately.
+\tableofcontents
+\mainmatter
+\chapter{A quantitative Hodge sign}\label{ch:sign}
+\modulefile{sign.tex}
+\chapter{Products and independent lines}\label{ch:powers}
+\modulefile{powers.tex}
+\chapter{Local vanishing and Hilbert tests}\label{ch:null}
+\modulefile{null.tex}
+\chapter{A one-sided route to Hecke zeros}\label{ch:hecke}
+\modulefile{hecke.tex}
+\backmatter
+\begin{thebibliography}{99}
+\input{refs.tex}
+\end{thebibliography}
+\end{document}

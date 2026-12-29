@@ -1,0 +1,110 @@
+\section{A multiplicative obstruction}\label{sg:strings}
+The parameter in the next construction is additive under products.
+The point of the construction is that a local Lefschetz identity
+detects the single value $2$ of this parameter. All class identities
+in this section are taken in the quotient $A$ of rich data.
+
+\begin{definition}[Strings]\label{sg:string}
+A string of ratio $\rho$ on $\xi\in A$ consists of a polytope function
+$H$, finitely many effective toric divisors $Y_j$ with
+$\sum_j Y_j=H$ generically, and classes $\psi_j$ satisfying
+\begin{equation}\label{sg:stringeq}
+ [H]\xi=0,\qquad [H]\psi_j=\xi\ \text{on }\sgs Y_j,\qquad
+ \sum_j[Y_j]\psi_j=\rho\xi .
+\end{equation}
+\end{definition}
+
+Strings of ratios $\rho,\rho'$ on $\xi,\xi'$ give a string of ratio
+$\rho+\rho'$ on $\xi\xi'$. Use the sum of the two polytope functions
+and the concatenation of the divisors, with classes $\psi_j\xi'$ and
+$\xi\psi_j'$. All extra terms from the other polytope vanish by the
+first identity in \eqref{sg:stringeq}.
+
+\begin{lemma}[Ratio two]\label{sg:ratio}
+If $\xi$ admits a string of ratio $2$, then for every $v\in U$,
+$F_v\xi^2\in\sgK$.
+\end{lemma}
+\begin{proof}
+Set $D=P_v$, $D'=P_{-v}$, $Q=\max(H,D')$, $B=Q-H$. Split
+$\min(D',\sum_jY_j)$ as a sum of toric divisors $T_j$ with
+$0\leq T_j\leq Y_j$ by taking successively the minimum of $Y_j$
+and the remainder of $D'$. Then
+\[
+ \sum_j[T_j]=[D]-[B],\qquad
+ [D][T_j]=0,\qquad [B]([T_j]-[Y_j])=0 .
+\]
+Indeed $[D']=[D]$, $D$ is disjoint from $D'$, and wherever $B>0$
+all the available $Y_j$ are used up, generically. Let
+$R=\sum_j[T_j]\psi_j$. Local vanishing gives
+\begin{align*}
+ [D]R&=0,\\
+ ([Q]+[D])R
+ &=\sum_j[T_j]\xi+[B]\sum_j[Y_j]\psi_j
+   =([D]+[B])\xi .
+\end{align*}
+Here the last equality is precisely where the ratio $2$ enters.
+Thus $([Q]+[D])(\xi-R)=0$. On $\{D>0\}$ one has $D'=0$ and
+$H\geq0$ generically, so $[Q]\xi=[H]\xi=0$ there. Apply
+Lemma~\ref{sg:extL} with $\Omega=Q+D$, $\phi=\xi-R$, $q=\xi$.
+Since $[D]R=0$, the conclusion is $[D]\xi^2\in\sgK$.
+\end{proof}
+
+\subsection{An algebraic criterion for constructing a string}
+We suppress brackets for elements of the ring. For an integer $k\ge1$
+and a finite list of rows $L_{ai}\in\sgF$, $1\le i\le k$, define
+$P_a(t)=\prod_i(L_{ai}-t)$ and $M_a=P_a(0)$.
+Suppose $H-\sum_{a,i} L_{ai}\in\sgF$, and
+\begin{align}
+ H\xi&=0,\qquad \rho\xi=\sum_a c_a M_a+H\gamma,
+                      \label{sg:seed1}\\
+ L_{a1}L_{b1}&=0\quad\text{for all }a,b,\qquad
+ M_a\big((1-\rho)\xi+c_aP_a(H)\big)=0 .\label{sg:seed2}
+\end{align}
+The first-column condition includes $a=b$.
+
+\begin{lemma}\label{sg:seed}
+Conditions \eqref{sg:seed1}--\eqref{sg:seed2} give a string of
+ratio $\rho$ on $\xi$.
+\end{lemma}
+\begin{proof}
+Multiply all the $L_{ai}$ and $H$ by a common positive integer $m$,
+and divide $c_a$ by $m^k$ and $\gamma$ by $m$. Thus we may choose
+polytope representatives $\mathcal L_{ai}$ for the entries, and
+$\mathcal H$ for $H$ equal to their sum plus a polytope function.
+Write $P_a(t)=M_a-tQ_a(t)$ and let
+$\psi_a=\gamma+c_aQ_a(H)$. Then
+\[
+ M_a(H\psi_a-\xi)=0
+\]
+by \eqref{sg:seed1}, $M_aM_b=0$, and \eqref{sg:seed2}.
+By Lemma~\ref{sg:members} choose members of the entries so that
+$H\psi_a=\xi$ where all members of row $a$ are strictly positive,
+and no two different first-column members are simultaneously
+strictly positive generically.
+
+Let $\mathcal E_a$ be the pointwise minimum of the chosen members
+in row $a$, with class $E_a$. It is generically nonnegative.
+The remainder $\mathcal B=\mathcal H-\sum_a\mathcal E_a$ is a
+polytope function. Indeed in each row the original sum minus the
+minimum is a maximum of polytope functions, since removing one
+translated summand leaves a sum of the others plus a linear function.
+The disjointness and \eqref{sg:min} give
+\[
+ E_a E_b=0\ (a\ne b),\qquad P_a(E_a)=0 .
+\]
+Consequently $M_a=E_a Q_a(E_a)$. The difference
+$M_a-E_aQ_a(H)$ is divisible by $E_a(H-E_a)$, which equals
+$E_a[\mathcal B]$ by disjointness. It follows that
+\[
+ \rho\xi-\sum_a E_a\psi_a
+ =[\mathcal B]\gamma+\sum_a c_a\big(M_a-E_a Q_a(H)\big)
+ =[\mathcal B]\psi_0
+\]
+for some $\psi_0$. Multiplying by $H$ and using the local identities
+for $\psi_a$ gives $[\mathcal B](H\psi_0-\xi)=0$. Choose a member
+$\mathcal B-\widehat u$ so that $H\psi_0=\xi$ where it is positive.
+Use this member and the $\mathcal E_a$ as the pieces of
+$\mathcal H-\widehat u$, replacing each by its positive part.
+This does not affect the generic sum or the classes. These pieces
+and the $\psi$'s give \eqref{sg:stringeq}.
+\end{proof}

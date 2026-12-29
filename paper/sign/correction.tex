@@ -1,0 +1,214 @@
+\section{Correcting the defect of primitivity}\label{sg:correction}
+
+First suppose the $u_{ji}=L_{ji}$ of \eqref{sg:defect} are polytope
+functions. Put
+\[
+ C_j=[D_j]\prod_{i=1}^r[L_{ji}],\qquad
+ \delta_j=N([D_j][H]^{2r-1}),\qquad h=N([H]^{2r}).
+\]
+By \eqref{sg:bound}, $0\le\delta_j\le h$. Fix a finite set $S_0$
+of divisor classes dominated by $H$, including $0,[H]$, all factors
+of the $C_j$ and all factors of a chosen expansion of $x$.
+Then $|N(C_j m)|\le\delta_j$ for every product $m$ of $r-1$
+members of $S_0$, by \eqref{sg:bound} with $B=[D_j]$. If $h=0$,
+\eqref{sg:bound} gives $N(x^2)=0$ by expansion. Otherwise there
+exists a product $T$ of $2r$ fibres with $N(T)>0$ as used in
+Proposition~\ref{sg:richcopies}. Indeed $H=\max_{u\in I}\widehat u$
+is bounded above by $\sum_{u\in I}P_u$. Apply monotonicity to its
+top power and expand.
+
+\subsection{Constructing the exceptional divisors}
+
+Take a copy in a rich system as in Proposition~\ref{sg:richcopies},
+with normalized top element $p$ as in \eqref{sg:copy}. Suppress the
+copy map and, when no confusion is possible, the brackets for classes.
+Choose two of its auxiliary fibres $y_0,y_1$. We first produce classes
+$e_b$ indexed by $b=(s,j)\in\{0,1\}\times J$. Write
+$P_j(t)=(D_j-t)\prod_i(L_{ji}-t)$ as a polynomial in the ring.
+We claim
+\begin{align}
+ e_b e_{b'}&=0\ (b\ne b'),\qquad e_b y_s=0,\qquad
+ e_b m=0\quad(m\in S_0^r),\label{sg:ex1}\\
+ e_b P_j(e_b)&=y_s C_j,\qquad
+ H+\sum_{j\in I}(y_s-e_{sj})\in\sgF\quad(I\subset J).
+ \label{sg:ex2}
+\end{align}
+Here powers of sets denote sets of products.
+
+For each $b=(s,j)$ move the $r$ polytopes $L_{ji}$ by
+Lemma~\ref{sg:members}, using distinct indices even for the two
+values of $s$. Let $A_b$ be the minimum of $D_j$ and the resulting
+$r$ members. For every $m\in S_0^r$ the class
+$(\prod_i L_{ji})m$ is a multiple of $p$, hence vanishes on
+$\sgs D_j$ by pinning. We can therefore require that $m$ vanish
+on $\sgs A_b$. Also the product of any two rows of $r$ factors
+is a multiple of $p$. Using both sets of indices simultaneously
+on $\sgs D_j$, with $x=1$ in \eqref{sg:members-eq}, we may require
+that the $A_b$ have pairwise disjoint nonzero loci generically.
+The $A_b$ are generically nonnegative, $H-A_b$ is a polytope
+function (a maximum of polytopes), and $P_j([A_b])=0$ by
+\eqref{sg:min}.
+
+For each $s$, choose members $\Phi_{sj}$ of a polytope representing
+$y_s$ with pairwise disjoint nonzero loci generically, and with $y_s$
+vanishing on each such locus. These are precisely the two applications
+of \eqref{sg:members-eq} to $y_s^2=0$, using two indices and one
+index, respectively. Set $e_b=[\min(A_b,\Phi_{sj})]$. This proves
+\eqref{sg:ex1}. Also
+$([A_b]-e_b)(y_s-e_b)=0$ by \eqref{sg:min}. Thus
+\[
+ (y_s-e_b)P_j(e_b)=(y_s-e_b)P_j([A_b])=0,\qquad
+ y_sP_j(e_b)=y_sP_j(0).
+\]
+This gives the first identity of \eqref{sg:ex2}. For the second,
+the required class is represented generically by
+\[
+ H+\sum_{j\in I}(\Phi_{sj}-A_{sj})^+
+ =\max\big(\{H\}\cup\{H-A_{sj}+\Phi_{sj}:j\in I\}\big).
+\]
+The equality uses disjointness for fixed $s$. The right side is a
+polytope function. This proves the claim.
+
+\subsection{Keeping control of the top coefficient}
+
+Set $n_0=|J|+1$, $Y_s=n_0 y_s$,
+\[
+ \bar H=H+Y_0+Y_1,\quad \bar p=pY_0Y_1,\quad
+ S=\{v+aY_0+bY_1:v\in S_0,\ |a|,|b|\le1\}.
+\]
+We will use only systems with $\bar p\ne0$. The enlarged span is
+finite-dimensional. The span of $S_0$ satisfies \eqref{sg:piece} by
+\eqref{sg:copy}, pinning and domination. Applying the square-zero
+extension twice yields \eqref{sg:piece} on $\operatorname{span} S$
+in dimension $d'=2r+2$ with polarization $\bar H$ and
+\[
+ \bar H^{d'}=\bar h\bar p,\qquad \bar h=(2r+2)(2r+1)h.
+\]
+For $b=(s,j)$ put $Z_b=y_sC_j$, $\eta_b=r\delta_j/n_0$.
+Then
+\begin{equation}\label{sg:eb}
+ e_b S^{r+1}=0,\quad e_b Z_b=0,\quad
+ Z_b S^r\subset [-\eta_b,\eta_b]\bar p,\quad
+ \sum_b\eta_b\le\bar h .
+\end{equation}
+For the first assertion at most one of the other fibre can occur,
+leaving $r$ old factors. For the degree estimate in the third, exactly
+one occurrence of $Y_{1-s}$ can contribute. Terms with no such
+occurrence have $2r+1$ old factors and vanish. There are at most $r$
+terms, each bounded by $\delta_j/n_0$ relative to $\bar p$.
+The last assertion follows from $\delta_j\le h$.
+
+We record a bound in which the number of exceptional divisors does not
+occur. Keeping $b$ fixed, write $e=e_b$ and
+$P_j(t)=\prod_{i=0}^r(B_i-t)$, with $B_i\in S_0$. Then
+\begin{equation}\label{sg:ebbound}
+ e(S\cup\{e\})^{2r+1}
+ \subset [-2^{2r+1}\eta_b,2^{2r+1}\eta_b]\bar p .
+\end{equation}
+In a monomial keep the first $e$. For each further occurrence write
+$e=B_i-(B_i-e)$, choosing an index not yet used for a factor of
+the form $B_i-e$ in that term. Once all $r+1$ such factors occur the
+product with the first $e$ is $Z_b$ by \eqref{sg:ex2}. Further $e$'s
+then kill it. If fewer than $r+1$ such factors occur at the end there
+are at least $r+1$ factors from $S$ and the term vanishes.
+Thus every surviving term is bounded by \eqref{sg:eb}, and there are
+at most $2^{2r+1}$.
+
+Put
+\[
+ M=d'4^{d'-1}+3,\qquad H_*=M\bar H-\sum_b e_b,\qquad
+ V_*=\operatorname{span}\big(S\cup\{e_b\}_b\big).
+\]
+We verify \eqref{sg:piece} for $(V_*,H_*,\bar p,d')$. Top products
+are controlled by \eqref{sg:ebbound} and pairwise orthogonality,
+and $\bar p e_b=0$ by \eqref{sg:eb}. Also
+$2\bar H-\sum_{b\in I}e_b$ is free for every subset $I$ by
+\eqref{sg:ex2}, applied once for each $s$ and supplemented by unused
+copies of $y_s$. In particular $H_*-\bar H$ is free, as are
+$H_*+e_b$ and $2H_*-e_b$ (for the latter add
+$2(H_*-\bar H)$ to $2\bar H-e_b$). This supplies all the bounded
+directions and $H_*$ is free.
+Finally the difference $H_*^{d'}-(M\bar H)^{d'}$ equals the sum over
+$b$ of the differences $(M\bar H-e_b)^{d'}-(M\bar H)^{d'}$.
+Telescope each difference, taking out one $-e_b$. The absolute
+coefficient sum of the remaining products in $S\cup\{e_b\}$ is at
+most $d'(2M)^{d'-1}$. By \eqref{sg:ebbound} the total change of
+coefficient relative to $\bar p$ is bounded by
+\[
+ d'(4M)^{d'-1}\sum_b\eta_b < M^{d'}\bar h .
+\]
+This gives strict positivity.
+
+\subsection{Exact correction and optimization}
+
+Set $X=x(Y_1-Y_0)$. Then
+\[
+ X^2=-2N(x^2)\bar p,\quad
+ \bar H X=\sum_b\lambda_b Z_b,\qquad
+ \lambda_{1j}=n_0\alpha_j,\quad \lambda_{0j}=-n_0\alpha_j .
+\]
+For $e=e_b$ telescope $P_j(e)-P_j(M\bar H)=(M\bar H-e)W_b$.
+The polynomial $W_b$ is a sum of degree $r$ monomials in
+$S\cup\{e\}$ with absolute coefficient sum at most
+$B_r=(r+1)(M+2)^r$. Indeed there are $r+1$ successive replacements,
+leaving $r$ factors each of coefficient sum at most $M+2$.
+Since $eP_j(M\bar H)=0$, this gives
+\[
+ H_* e_b W_b=Z_b,\qquad
+ X_*=X-M\sum_b\lambda_b e_b W_b\in V_*^{r+1},
+ \qquad H_*X_*=0.
+\]
+Here $e_bX=0$ by \eqref{sg:eb}. Only diagonal terms remain in the
+change of square, so \eqref{sg:ebbound} gives
+\begin{align*}
+ X_*^2&=(-2N(x^2)+a)\bar p,\qquad
+ |a|\leq K_r\sum_b\lambda_b^2\eta_b
+         =2 K_r r n_0\sum_j\alpha_j^2\delta_j,\\
+ K_r&=(M B_r)^2 2^{2r+1}.
+\end{align*}
+
+All these calculations may be performed simultaneously for every
+copy in every rich system given by Proposition~\ref{sg:richcopies}.
+For each $m$ take $m$ copies, with $4m+1$ auxiliary fibres, four
+per copy and one last fibre $F_z$. Two per copy serve as $y_0,y_1$
+and the remaining two as $w,y$ in the amplification. In the product
+algebra take the common span of the tuples from $S_0$, the two
+scaled fibres and the $e_b$. The identities in
+\eqref{sg:ex1}--\eqref{sg:ebbound} hold there with \emph{common}
+coefficients: the expansions reduce every top product by fixed
+algebraic identities to old degrees and the normalized top element.
+The common span thus satisfies \eqref{sg:piece}, and the same
+$a$ works in the product algebra. Every $\bar p$ and all the
+products required for amplification are nonzero by
+\eqref{sg:nonzero}. If
+\[
+ (-1)^r N(x^2)<-K_r r n_0\sum_j\alpha_j^2\delta_j ,
+\]
+then $(-1)^{r+1}(-2N(x^2)+a)<0$. Corollary~\ref{sg:amplify}
+contradicts \eqref{sg:nonzero}, as the surviving product differs
+from that in the corollary only by a nonzero scalar.
+
+We have proved the estimate with loss
+$K_r r (|J|+1)\sum_j w_j^2$, where $w_j=|\alpha_j|\sqrt{\delta_j}$.
+For $\epsilon>0$ replace term $j$ by $m_j=\lfloor
+w_j/\epsilon\rfloor+1$ identical terms each with coefficient
+$\alpha_j/m_j$. The factor after $K_r r$ is now bounded by
+\[
+ \Big(1+\sum_jm_j\Big)\sum_j\frac{w_j^2}{m_j}
+ \ \leq\ \Big(\epsilon+\sum_j(w_j+\epsilon)\Big)\sum_jw_j .
+\]
+Let $\epsilon\downarrow0$. This also covers terms of degree zero.
+
+Finally for general $u_{ji}$ replace $H$ by $2H$ and expand
+$[u_{ji}]=[H+u_{ji}]-[H]$. Both new factors are polytope classes
+dominated by $2H$ as $H\pm u_{ji}$ are polytope functions.
+The coefficients acquire a factor $2$, the number of terms per row
+a factor $2^r$, and the degrees $\delta_j$ a factor $2^{2r-1}$.
+This proves Theorem~\ref{sg:sign} with
+\[
+ C_r=K_r r\left(2^{r+1}\sqrt{2^{2r-1}}\right)^2 .
+\]
+The constant has deliberately not been optimized. The fact that the
+weighted sum is squared \emph{after} summing permits refinements of a
+divisor presentation without a loss proportional to its length.
+\hfill$\square$
