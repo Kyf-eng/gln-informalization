@@ -6,10 +6,10 @@
 
 | Task | What you can contribute / 可以交什么 | Threads / 讨论 |
 |---|---|---|
-| [W01 · Square-zero operator / 平方为零的算子](W01.md) | A dimension argument, then a proof with real ranks / 有限维证明或抽象秩版本 | [W01](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+W01+in%3Atitle) |
-| [W02 · Sum of errors / 误差求和](W02.md) | A uniform bound using W01 as an input / 用 W01 的结论写一段不等式证明 | [W02](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+W02+in%3Atitle) |
-| [W03 · Ultralimits / 超极限](W03.md) | A lemma on representatives, independent of W01–02 / 证明极限与代表元无关 | [W03](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+W03+in%3Atitle) |
-| [W04 · The rank factor / 带秩因子的估计](W04.md) | Take a section or one of its three parts / 补写 W02 依赖的一节，可分三段合写 | [W04](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+W04+in%3Atitle) |
+| [W01 · Square-zero operator / 平方为零的算子](W01.md) | A dimension argument, then a proof with real ranks / 有限维证明或抽象秩版本 | [#13](https://github.com/Kyf-eng/gln-informalization/issues/13) |
+| [W02 · Sum of errors / 误差求和](W02.md) | A uniform bound using W01 as an input / 用 W01 的结论写一段不等式证明 | [#14](https://github.com/Kyf-eng/gln-informalization/issues/14) |
+| [W03 · Ultralimits / 超极限](W03.md) | A lemma on representatives, independent of W01–02 / 证明极限与代表元无关 | [#15](https://github.com/Kyf-eng/gln-informalization/issues/15) |
+| [W04 · The rank factor / 带秩因子的估计](W04.md) | Take a section or one of its three parts / 补写 W02 依赖的一节，可分三段合写 | [#16](https://github.com/Kyf-eng/gln-informalization/issues/16) |
 
 ## How the pieces fit / 为什么要写这几段
 
@@ -21,11 +21,11 @@ W01 把相邻两项之间的误差拆开，W02 用 W04 要证明的单点估计�
 
 ## Hand off one step / 怎么交稿
 
-1. Check the linked threads. If one is active, reply there. Otherwise use **Start a thread** on the task page. Mention the part you want to try. An unfinished attempt leaves the question open for others.
+1. Reply in the issue linked in the table. Mention which part you want to try, or post your first calculation directly. You can pick up a draft where someone else stopped.
 2. Post the argument or the first obstacle. Name your assumptions, the source and what you checked yourself. Mention any substantial AI assistance. Partial proofs are welcome. No build, Git commands or model subscription is required.
 3. A second reader can check the proof and its match to the source. Record corrections and any remaining inputs in the same thread. A draft can reach the paper once those checks are recorded, with a link to the contribution and the contributor's preferred credit. See [contribution and licensing details](../CONTRIBUTING.md).
 
-先看有没有同题讨论。可以直接跟帖，或从题目页发起讨论。留下你证明的部分、用到的条件、还缺的一步、AI 协助情况和希望使用的署名。也可以接着别人的证明写，或独立检查它能否用于原文。认领不排他。未完成的稿件仍欢迎接力。
+点击表格最右列的编号，就能直接在对应的 Issue 里交稿。留下你证明的部分、用到的条件、还缺的一步、AI 协助情况和希望使用的署名。也可以接着别人的证明写，或独立检查它能否用于原文。认领不排他。未完成的稿件仍欢迎接力。
 
 > W01 · 我先写有限维版。下面是我的推导……用到的条件是……我还没核对实值秩版本。希望下一位检查……我使用了……，亲自核对了……
 

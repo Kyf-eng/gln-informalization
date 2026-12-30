@@ -2,7 +2,7 @@
 
 **[简体中文](README.zh-CN.md) · [Write a proof with us](writing/README.md) · [8-page note](output/pdf/four-steps.pdf) · [258-page draft](output/pdf/GLn-v0.2.pdf) · [Review](review/README.md) · [Lean sources](index/README.md)**
 
-We are turning selected parts of the anonymous `constantterm/gln` Lean development into mathematical papers. **Help write the next section.** If you know linear algebra, start with [a square-zero operator and two subspaces](writing/W01.md). A proof in an issue comment is welcome, in Chinese or English. For a longer project, [write the section on the rank factor](writing/W04.md) or [propose a missing step](CONTRIBUTING.md#write-a-new-argument).
+We are turning selected parts of the anonymous `constantterm/gln` Lean development into mathematical papers. **Help write the next section.** If you know linear algebra, start with [a square-zero operator and two subspaces](writing/W01.md). Post your proof in [#13](https://github.com/Kyf-eng/gln-informalization/issues/13) in Chinese or English. For a longer project, [write the section on the rank factor](writing/W04.md) or [propose a missing step](CONTRIBUTING.md#write-a-new-argument).
 
 ## What is in v0.2
 

@@ -14,11 +14,11 @@ $$
 
 怎样证明 $I_d(A,B)\le I_d(0,A)+I_d(0,B)$？这里 $A,B$ 可以互不包含。
 
-这道题是后面控制一串误差的第一步。在 [W01](writing/W01.md) 交一段推导，另一位读者就能接着处理实值秩情形，或把这个估计用于 [W02](writing/W02.md)。熟悉超滤子的读者可以直接写 [W03](writing/W03.md)。
+这道题是后面控制一串误差的第一步。读完 [W01 题面](writing/W01.md)，把推导贴到 [Issue #13](https://github.com/Kyf-eng/gln-informalization/issues/13)，另一位读者就能接着处理实值秩情形，或把这个估计用于 [W02](writing/W02.md)。熟悉超滤子的读者可以直接写 [W03](writing/W03.md)。
 
 ## 你可以怎么参加
 
-- **写一段。** 看[共写任务](writing/README.md)，在同题 Issue 下留言。可以发一条等式、一段证明或一个明确的卡点。无需安装 Lean，也无需通读整本书。
+- **写一段。** 看[共写任务](writing/README.md)，在对应的 Issue 下留言。可以发一条等式、一段证明或一个明确的卡点。无需安装 Lean，也无需通读整本书。
 - **接一段。** 帮另一位贡献者找出隐含假设，把中文稿整理成英文 LaTeX，或沿着固定版本的 Lean 源码核对量词和适用范围。可提交小型 PR。
 - **负责一节。** [W04](writing/W04.md) 需要解释 W02 中的误差为何随环境空间的秩一起变小，可以分三段合写。也可以从[源码索引](index/README.md)找到缺少的输入，在[新任务](https://github.com/Kyf-eng/gln-informalization/issues/new?template=writing.md)里贴出声明、前提和下游用途。
 - **复核现稿。** 看[12 个复核问题](review/README.md)。比如[第 9 题](https://github.com/Kyf-eng/gln-informalization/issues/9)问，统一缩放后，两种表示能否同时满足原引理的系数约束？
