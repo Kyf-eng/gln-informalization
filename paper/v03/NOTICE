@@ -1,0 +1,42 @@
+GLn Informalization Project, open draft v0.2
+
+Mathematical source
+Anonymous contributors, constantterm/gln, Lean 4 development.
+https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451
+The upstream repository carries the Apache License, Version 2.0.
+
+This independent exposition reorganizes selected proofs in English,
+changes notation and supplies alternative arguments where indicated.
+The upstream Lean sources and proof objects are not bundled.
+The mathematical results reconstructed here are credited to the
+anonymous contributors. No affiliation or endorsement is implied.
+
+OpenAI Codex assisted with the reconstruction, typesetting and source
+comparisons. The draft is open to correction and independent review.
+
+Changes in v0.2
+The book adds the discussion of two v0.1 reviews, a conditional
+deduction for partial Euler products and a four-step variation on
+the source perturbation. The short note shares that argument.
+J. M. Shunia gives a five-step version in Proposition 9.5 of
+https://hexagonmath.org/pdf/2612.11294v1
+
+Chapter 5 credits mathematical observations posted by @itzikgolo.
+Both comments disclosed assistance from ChatGPT.
+https://github.com/Kyf-eng/gln-informalization/issues/3#issuecomment-8202081612
+https://github.com/Kyf-eng/gln-informalization/issues/4#issuecomment-8202080428
+
+Local v0.3 candidate, 30 December 2026
+
+The v0.2 notice above is retained for attribution. This separate local
+paper adapts the project's unpublished standard-function chapter and
+the public v0.2 draft at 908fef56a17157a1b1a22891505a4787992245bb.
+It revises the deduction for completions, gives inversion formulas and
+error estimates, and studies the conditions at two auxiliary primes.
+The cited literature supplies the classical inputs and antecedents.
+
+OpenAI Codex drafted and checked this candidate with additional
+AI-assisted mathematical review. No human referee report, new Lean
+verification or endorsement by the original authors is represented.
+The candidate is distributed within this workspace under Apache-2.0.
+See LICENSE alongside this file.

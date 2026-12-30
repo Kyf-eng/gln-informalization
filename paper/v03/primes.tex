@@ -1,0 +1,130 @@
+% Separate strengthening using the intermediate results of v0.2.
+\section{A weaker input at the auxiliary primes}\label{sec:primes}
+
+We now reopen the argument before Theorem 7.2.11 of \cite{v02}.
+How much of \eqref{eq:ram} does the construction of the two periods
+need for an actual unitary cuspidal representation?
+
+\paragraph{The geometric input used here.}
+We spell out the implication we take from \cite{v02}, so that it can
+also be treated as an explicit hypothesis. Fix \(r\ge2\) and set
+\(G=\GL_r(\A)\), \(v(g)=\nu(\det g)\), \(g^\vee=g^{-t}\).
+Write \(\rho(u)\) for the central element with infinite components
+\(e^{u/(rd)} I_r\) and finite components \(1\). Thus \(v(\rho(u))=e^u\).
+For a rapidly decreasing cuspidal function \(b\) invariant by \(\rho\)
+and a Schwartz--Bruhat test \(\Phi\) on \(M_r(\A)\), set
+\[
+ Z_{\Phi,b}(w)=\int_{\R} e^{wu}\int_{[\gamma]}
+   \sum_{Y\in M_r(K)}\Phi(Y\rho(u)\gamma)\,b(\gamma)\,d\gamma\,du ,
+ \qquad [\gamma]=\GL_r(K)\backslash\ker v .
+\]
+The inner integral is taken first. Use reduced representatives and
+the same Haar normalizations in both periods. In this section use the
+entrywise Fourier pairing given by the linear form \(\ell\) of
+\cite[(7.1.12)]{v02}, with self-dual measure. It differs from the
+trace pairing by a scalar in \(K^\times\), which preserves the global
+measure and permutes the rational summation variables.
+
+\begin{hypothesis}[Period exclusion]\label{hyp:X}
+Let \((r-1)/2<\Re s<r/2\) and let \(m\ge1\) be an integer.
+No pair of such periods, possibly equal, can have the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For each period and every square Schwartz--Bruhat test \(\Phi\),
+\(Z_{\Phi,b}^{(j)}(s)=0\) for \(0\le j<m\), with \(b'\) in place
+of \(b\) for the second period. Each satisfies the seminorm estimates
+(7.1.19) and the closed-family face condition (7.1.11) of \cite{v02}.
+\item There are tests \(\Psi,\Psi'\) admissible for the same two
+distinct rational primes in the sense of \cite[Def.~7.1.5]{v02}.
+For \(W(g)=Z_{\Psi(g\,\cdot),b}^{(m)}(s)\) and its primed counterpart,
+\(W(1)\ne0\) and \(W'(g^\vee)=v(g)^{2\Re s}\overline{W(g)}\).
+\end{enumerate}
+\end{hypothesis}
+
+To obtain Hypothesis~\ref{hyp:X} from \(\cN(K,r)\) we use the
+\emph{proof} of \cite[Prop.~12.2.1, pp.~251--252]{v02}, taking its
+geometric and series results as inputs. Proposition 7.2.6 there
+assumes \eqref{eq:ram} and produces tests for every sufficiently
+large pair of primes. We retain the properties of the analytic data
+for just one chosen pair. Indeed rapid decrease on reduced
+representatives supplies all height moments. Choose a common multiple
+of the field level, both test levels and those two primes. Definition
+7.1.6 and Proposition 11.1.11 use that fixed pair. In the latter
+one can always choose one of the two primes different from the leg
+prime. The additional prime for the local geometric calculation in
+Proposition 12.2.1 is chosen independently. The series and chart
+inputs then give the pairing of Proposition 7.1.14, excluded by
+Theorem 6.1.16. The theorem below takes period exclusion itself as
+its hypothesis. It can thus be read without accepting this use of
+the geometric argument.
+
+\begin{theorem}[A necessary local condition for an exceptional zero]
+\label{thm:resonance}
+Assume Hypothesis~\ref{hyp:X}. Let \(\pi\) be unitary cuspidal of
+rank \(r\ge2\). If \(\Lambda_\pi(t)=0\) and \(\Re t>1/2\), then
+\(\Re t<1\) and for all but finitely many rational primes \(p\),
+\begin{equation}\label{eq:res}
+  \text{some }v\mid p\text{ has }
+       q_v^{\,1-t}\in\{\alpha_{v,1}^{-1},\ldots,\alpha_{v,r}^{-1}\}.
+\end{equation}
+Put \(h=\lfloor r/2\rfloor\) and
+\(c_K=\liminf_{p\to\infty}\#\{v:v\mid p\}\), so \(1\le c_K\le d\).
+There are at most \(c_K h\) distinct such \(t\), and each satisfies
+\(\Re t\ge 1/2+1/(2h)\). For \(2\le r\le4\) there are none.
+\end{theorem}
+
+\begin{proof}
+The assertion \(\Re t<1\) follows from absolute convergence and
+\cite[Thm.~(1.3)]{JS}. Suppose infinitely many rational primes
+avoid \eqref{eq:res} at \emph{all} places above them.
+Use \(f\) as in \S\ref{sec:v02}, without assuming \eqref{eq:ram}.
+If \(f(\rho(u)g)=e^{iau} f(g)\), replace \(f\) by \(v^{-ia}f\).
+This replaces \((\alpha,t)\) by \((q_v^{ia}\alpha,t+ia)\),
+preserving \eqref{eq:res}. Choose a right translate nonzero at \(1\),
+enlarging \(S\) by the finite places where the translating component
+lies outside \(K_v\).
+Rapid decrease is preserved. Write \(a_0=(r-1)/2\), \(z=a_0+t\)
+and \(s=r-z=a_0+1-t\). Use the notation
+\[
+ \cL^S(w)=H_\pi^S(w-a_0),\qquad
+ D_v(w,\alpha)=\prod_i(1-\alpha_{v,i}q_v^{a_0-w}) .
+\]
+Here \(\pi,t\) now denote the translated data. By \eqref{eq:half}
+the order \(m=m_{\cL^S}(z)\) is the positive order of the completed
+zero for \emph{every} such \(S\). We check the analytic steps of
+\cite[\S\S7.2.1--7.2.4]{v02} at the required arguments.
+
+\smallskip\noindent\emph{Common vanishing.}
+Let \(\cT_F(w)f(g)\) be the entire continuation of
+\(\int_G v(x)^w F(x)f(gx)\,dx\) from \(\Re w>r\), as given by the
+split kernel (7.2.5) of \cite{v02}. Lemma 7.2.1 uses rapid decrease
+and cuspidality, and gives (7.1.19) and \(\cT_F(w)f(1)=Z_{F,f}(w)\).
+For \(F\) ordinary outside \(T\supset S\), i.e. with integral-matrix
+indicators there, (7.2.8) gives
+\[
+ \cT_F(w)f(g)=\cL^T(w) B_T(F,w)f(g),\qquad
+ B_T(F,w)f(g)=\int_{G(T)}v(x)^w F(x)f(gx)\,dx ,
+\]
+initially on \(\Re w>r\), where \(G(T)\) imposes \(x_v\in K_v\)
+off \(T\) at finite places. The factorization there only uses the
+spherical Hecke equations and absolute convergence. In fact the
+standard product, grouped by place, is absolutely convergent and nonzero on
+\(\Re w>a_0+1\) by \S\ref{sec:inputs}. Its entire continuation here
+also follows from the classical theorem and entire local inverses.
+
+For arbitrary \(F\), one cannot assume \(B_T\) entire. Instead take
+the Whittaker coefficient in \(g\) as in Proposition 7.2.4.
+Lemmas 7.2.2--7.2.3 give injectivity on bounded continuous cusp
+functions and absolute local domination of the resulting integral
+for \(\Re w>r/2\), using two neighbouring real exponents.
+Since \(\cL^T=\cL^S\prod_{v\in T\setminus S}D_v\), this coefficient
+vanishes to order at least \(m\) at \(z\). The derivatives of the
+operator remain bounded continuous cusp functions by the split kernel.
+They therefore vanish for orders \(<m\). By Fourier duality (7.2.7)
+this gives the required common vanishing at \(s\) for \(b=f^\vee\),
+where \(f^\vee(g)=f(g^\vee)\).
+Do the same with \(f_*(g)=\overline{f(g^\vee)}\) to obtain \(b'=f_*^\vee\).
+The equality \(\{\overline{\alpha_{v,i}^{-1}}\}_i=\{\alpha_{v,i}\}_i\)
+is a multiset identity by unitarity. No individual root has been
+assumed to have modulus one.
+
+\input{cuts.tex}

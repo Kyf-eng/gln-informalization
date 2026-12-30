@@ -1,0 +1,164 @@
+% GLn Informalization Project. Local candidate, Apache-2.0.
+\section{Reading the omitted factors from a divisor}\label{sec:read}
+
+Write \(Jz=1-\bar z\) and \(m_F(z)=\ord_z F\) for a nonzero meromorphic
+function, with poles counted negatively. Our datum is the \emph{signed}
+divisor of a partial function \(H\), before any poles have been cleared.
+We impose no condition on the location of the zeros of its completion.
+
+\begin{theorem}[Recovery by reflection and translation]\label{thm:recovery}
+Suppose \(H=\Lambda E\) on \(\C\), where \(m_\Lambda(Jz)=m_\Lambda(z)\)
+and
+\begin{equation}\label{eq:missing}
+ E(s)=\prod_{\mu\in M}\Gamma_\R(s+\mu)^{-1}
+       \prod_{p}P_p(p^{-s}),\qquad
+ \Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2).
+\end{equation}
+Here \(M\) is a finite multiset of complex numbers, \(p\) runs through
+rational primes, and \(P_p\in\C[T]\) has constant term \(1\), with
+almost all \(P_p=1\). Assume every zero of \(E\) lies in \(\Re s<1/2\).
+Then \(m_H\) determines \(m_\Lambda\), each \(P_p\), and \(M\).
+
+More precisely, put \(h=m_H\), \(e(z)=(h(z)-h(Jz))_+\), where
+\(a_+=\max(a,0)\). Then
+\begin{align}
+ m_\Lambda(z)&=\min\{h(z),h(Jz)\},\qquad m_E(z)=e(z),\label{eq:min}\\
+ b_p(z)&:=\ord_{s=z}P_p(p^{-s})
+       =\lim_{\substack{k\to+\infty\\ k\in\Z}}
+          e\left(z+\frac{2\pi i k}{\log p}\right),\label{eq:period}\\
+ g(z)&:=e(z)-\sum_p b_p(z),\qquad
+ \mult_M(-z)=g(z)-g(z+2).\label{eq:gamma}
+\end{align}
+The sequence in \eqref{eq:period} is eventually constant for each \(p,z\).
+Its limit is the minimum over \emph{any} \(B+1\) distinct integer indices
+if \(B\ge |M|+\sum_{\ell\ne p}\deg P_\ell\) is an integer.
+\end{theorem}
+
+\begin{proof}
+The two integers \(h(z)\) and \(h(Jz)\) have the common summand
+\(m_\Lambda(z)\). Their remaining summands are nonnegative and at least
+one is zero, even on the line fixed by \(J\). This proves \eqref{eq:min},
+including at a pole that a local zero partly or fully cancels.
+
+Fix \(p,z\) and put \(z_k=z+2\pi i k/\log p\).
+The contribution from \(p\) is constant on this progression.
+A root \(a\) of \(P_\ell\), \(\ell\ne p\), can give
+\(\ell^{-z_k}=a\) at most once. Two hits would force a nonzero integer
+multiple of \(\log\ell/\log p\) to be integral, contrary to unique
+factorization. Each reciprocal gamma factor has zeros at the points
+\(-\mu-2j\), \(j\ge0\), of a single horizontal ray, so it can also meet
+the progression at most once. All extra contributions are nonnegative.
+This proves the limit and the finite minimum. Since \(s\mapsto p^{-s}\)
+is onto \(\C^\times\) with nonzero derivative, \(b_p\) reads off every
+nonzero root with its multiplicity. The constant term fixes the polynomial.
+
+After subtraction, the simple poles of \(\Gamma_\R\) give
+\(g(z)=\sum_{j\ge0}\mult_M(-z-2j)\). Subtracting the tail gives
+\eqref{eq:gamma}, including when several progressions overlap.
+\end{proof}
+
+\paragraph{Number of samples.}
+If at most \(L\ge0\) samples of \(e\) can be corrupted arbitrarily,
+with \(L\) integral, take the \((L+1)\)-st smallest value at
+\(B+2L+1\) distinct integer indices. At most \(L\)
+values fall below the target and at least \(L+1\) equal it.
+This sample count is sharp for fixed indices and access only to
+these values. For distinct \(k_1,\ldots,k_{B+2L}\) take \(z=0\),
+\(\Lambda=1\), \(M=\varnothing\), \(P_p=1\), and distinct primes
+\(\ell_j\ne p\) for \(1\le j\le B\).
+Set \(P_{\ell_j}(T)=1-\ell_j^{z_{k_j}}T\), with
+\(z_k=2\pi i k/\log p\), and all other polynomials equal to one.
+This gives \(B\) ones followed by \(2L\) zeros and \(b_p(0)=0\).
+Taking \(H=E=1-p^{-s}\) instead gives all ones and \(b_p(0)=1\).
+Both lists can yield the same observations after changing \(L\)
+entries in each, including the noiseless case \(L=0\).
+
+\begin{corollary}[From divisors to functions]\label{cor:unique}
+Suppose also that \(H\) has finitely many poles, becomes entire of order at
+most one after clearing them, and tends to \(1\) uniformly as \(\Re s\to+\infty\).
+Then its signed divisor determines \(H\) and \(\Lambda\). If
+\begin{equation}\label{eq:self}
+ \Lambda(s)=W C^{1/2-s}\overline{\Lambda(1-\bar s)},\qquad
+ C>0,\quad W\ne0,
+\end{equation}
+it also determines \(C,W\).
+\end{corollary}
+\begin{proof}
+For large real \(X\), apply Hadamard factorization centred at \(X\) to
+\(H\) after clearing its poles. Pair the arguments \(s\) and \(2X-s\).
+The linear exponentials cancel, and restoring the poles gives
+\begin{equation}\label{eq:had}
+ \frac{H(s)H(2X-s)}{H(X)^2}
+ =\prod_{\rho:\,h(\rho)\ne0}
+    \left(1-\frac{(s-X)^2}{(\rho-X)^2}\right)^{h(\rho)} .
+\end{equation}
+Indeed, a zero at \(\rho\) contributes the product of genus-one factors
+at \(u=(s-X)/(\rho-X)\) and \(-u\), namely \(1-u^2\).
+Each polar polynomial factor gives the same expression in the denominator.
+For fixed \(X\), the sum of \(|h(\rho)|\,|\rho-X|^{-2}\) converges by the
+order bound, giving local uniform convergence off the poles of the product.
+Take the full product first and then let \(X\to+\infty\).
+The left side tends to \(H(s)\) locally uniformly off its poles.
+Now divide by the recovered \(E\) meromorphically. The quotient of
+\(\Lambda(s)\) by \(\overline{\Lambda(1-\bar s)}\) has logarithmic
+derivative \(-\log C\), and its value at \(1/2\) after continuation is \(W\).
+\end{proof}
+
+\begin{theorem}[Finitely many unknown orders]\label{thm:errors}
+Under the hypotheses of Corollary~\ref{cor:unique}, assume also
+\(H(\sigma)=1+O(e^{-c\sigma})\) for some \(c>0\) on the positive
+real axis as \(\sigma\to\infty\). A divisor \(d_0\) agreeing with
+\(m_H\) outside an unknown finite set determines \(H\) and the
+entire discrepancy \(d_0-m_H\). In particular, the zeros with
+multiplicity of an entire function \(QH\), for any unknown monic
+polynomial \(Q\), determine both \(Q\) and \(H\).
+\end{theorem}
+\begin{proof}
+Let \(R(s)=\prod_a(s-a)^{d_0(a)-m_H(a)}\), a rational function
+with numerator and denominator monic. Write \(k\in\Z\) for their
+degree difference and \(F=RH\). We recover \(F\) without knowing
+\(R\) or \(k\). Denote the product on the right of \eqref{eq:had},
+with \(d_0\) in place of \(h\), by \(U_X(s)\). Multiplication by the
+finite correction gives
+\[
+ U_X(s)=F(s)\frac{F(2X-s)}{F(X)^2}
+       =F(s)(2/X)^k(1+o(1))
+\]
+locally uniformly off the poles, since \(R(w)\sim w^k\) at infinity.
+Take a real \(s_0\) beyond the real support of \(d_0\), possible by
+the normalization of \(H\). Thus
+\begin{equation}\label{eq:retrieve}
+ k=-\lim_{X\to\infty}\frac{\log|U_X(s_0)|}{\log X},
+ \qquad F(s)=\lim_{X\to\infty}(X/2)^k U_X(s).
+\end{equation}
+Finally \(F(\sigma)-R(\sigma)=O(\sigma^k e^{-c\sigma})\).
+The Laurent coefficients of \(R\) at infinity can be read successively
+from \(F(\sigma)\) by subtracting the terms already found, dividing
+by the next power of \(\sigma\), and taking a limit. They determine
+\(R\) uniquely, since a nonzero rational function has a leading power
+at infinity. For \(R=Q\) one stops at the constant term. Now
+\(H=F/R\) and \(d_0-m_H=m_R\).
+\end{proof}
+
+These assertions concern exact data. The finite sample bound for
+one local order does not turn the global inverse problem into a
+finite computation.
+
+The rate at infinity matters in Theorem~\ref{thm:errors}. For
+\(E=1\) the two reflected functions
+\[
+ H_1(s)=1,\qquad H_2(s)=\frac{s(s-1)}{(s+1)(s-2)}
+\]
+both tend uniformly to one on the right. Yet
+\(s(s-1)H_1(s)=(s+1)(s-2)H_2(s)\). Bare convergence does not
+distinguish the two monic multipliers.
+
+\begin{remark}[Sharpness of the separation]\label{rem:sharp}
+Take \(H(s)=1-p^{1/2-s}\). The factorization
+\((\Lambda,E)=(1,H)\) satisfies a closed left half-plane condition on
+the zeros of \(E\), but the minimum in \eqref{eq:min} retains all its
+zeros. In fact \((H,1)\) is another factorization, with
+\(H(s)=-p^{1/2-s}\overline{H(1-\bar s)}\).
+This is a counterexample for the abstract hypotheses with weak separation.
+We make no automorphy assertion about this example.
+\end{remark}

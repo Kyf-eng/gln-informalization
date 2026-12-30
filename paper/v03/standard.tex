@@ -1,0 +1,142 @@
+% Local research candidate. Original mathematical source: the anonymous
+% contributors to constantterm/gln (9924a353b78b). See NOTICE.
+% Adapted and extended by the GLn Informalization Project, Apache-2.0.
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=23mm,
+ headheight=15pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,xcolor,microtype,fancyhdr}
+\usepackage[unicode,colorlinks=true,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{153958}
+\definecolor{wine}{HTML}{853820}
+\hypersetup{linkcolor=ink,citecolor=wine,urlcolor=ink,
+ pdftitle={Recovering standard L-functions from zeros of partial Euler products},
+ pdfauthor={GLn Informalization Project},
+ pdfsubject={Divisors, missing factors and a conditional zero theorem. Local candidate v0.3}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Standard \(L\)-functions from partial Euler products}
+\fancyhead[R]{\small\sffamily\color{ink}Local candidate v0.3\qquad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{ink}GL\textit{n} \enspace / \enspace INFORMALIZATION}
+\hfill{\small\sffamily\color{wine}LOCAL CANDIDATE \quad v0.3}\par
+\noindent{\color{ink}\rule{\linewidth}{.75pt}}
+\vspace{5mm}
+
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}\noindent
+Recovering standard \(L\)-functions\\from zeros of partial Euler products\par}
+\medskip
+\noindent{\sffamily GLn Informalization Project \hfill 30 December 2026}\par
+\bigskip
+
+\noindent\textbf{Abstract.}
+Zeros of a partial standard Euler product on and to the right of
+the critical line determine the full completion of a unitary
+isobaric sum over a number field. It suffices to know them in
+intervals \([V+T/8,V+T]\) with \(V\ge0,\ T\to\infty\) and
+\(\log\log(3+V)=o(T)\). Errors in ordinate and squared horizontal
+distance may total \(o(T)\), counting unmatched entries at unit cost.
+For \(V=0\) and exact positions a single weight recovers the
+logarithmic coefficients up to \(T/(64\log(2T))\) with uniform
+absolute error \(O(T^{-5})\).
+With the entire signed divisor one can also
+recover the deleted factors grouped by rational prime. The proof
+uses reflection, a finite minimum along vertical progressions and
+a difference along horizontal rays.
+These results use classical inputs alone.
+
+We deduce a critical-line theorem from the conditional partial-product
+assertion of \cite{v02}. A common real norm twist \(x\) puts the
+zeros on \(\Re s=1/2-x\). Each copy of the norm character
+\(\nu^{-i\tau}\) before twisting contributes a simple pole at both
+\(-x+i\tau\) and \(1-x+i\tau\), with no cancellation. Under a separate
+period exclusion hypothesis from its proof, we dispense with the
+unramified Ramanujan assumption through rank four over any number
+field and through rank six over \(\Q\). We use the symmetric square
+and a pairing of even and odd exterior powers.
+
+\medskip
+\noindent\textbf{The basic identity.}
+If \(H\) denotes the partial product before clearing poles and
+\(\Lambda\) the full meromorphic completion, then
+\[
+ \ord_z\Lambda=\min\big\{\ord_z H,\ \ord_{1-\bar z}H\big\}.
+\]
+The sign matters. For \(H(s)=(1-p^{-s})\zeta(s)\), a zero at
+\(0\) and a pole at \(1\) give order \(-1\) for the completion at
+each point.
+
+\medskip
+\noindent\textbf{Background.}
+Farmer, Pitale, Ryan and Schmidt \cite[Prop.~2.1]{FPRS} compare two
+Euler products agreeing away from finitely many primes. They use reflection
+and the distinct imaginary periods of local factors to prove uniqueness
+under their hypotheses. We use that principle to give pointwise inversion
+formulas from \emph{one signed divisor}. We allow arbitrary complex gamma
+shifts subject to separation and expand complex gamma factors into real
+ones. Booker's multiplicity-one theorem for \(L\)-data
+\cite[Thm.~1.6]{Booker} and Li's linear lower bound for divisors
+of nontrivial Dirichlet series \cite[Cor.~2.3]{Li} already give
+uniqueness results under sparse discrepancies. Our one-sided formula
+also handles matched zeros whose positions have changed.
+
+\medskip
+\noindent\textbf{Scope.}
+The mathematical project is due to the anonymous contributors of
+\cite{gln}. This AI-assisted paper gives a separate argument in classical
+automorphic notation. We take the specified implications of the open
+draft \cite{v02} as inputs where indicated. We do not construct its
+numerical data on chains or its rank-one estimates. We make no claim of
+a Lean verification, a general theorem for pairs, or an unconditional
+proof of the Grand Riemann Hypothesis.
+
+\medskip
+\noindent\textbf{Guide.}
+Theorems~\ref{thm:recovery} and~\ref{thm:errors} treat abstract
+divisors. Theorem~\ref{thm:one} gives the one-sided formula.
+Theorem~\ref{thm:transfer} proves the conditional implication, with
+inputs detailed in \S\ref{sec:v02}. Theorem~\ref{thm:resonance}
+and Corollary~\ref{cor:r6} examine the two auxiliary primes.
+Corollary~\ref{cor:middle} returns to the inverse problem.
+Examples in \S\ref{sec:examples} test the limits of the conclusions.
+\clearpage
+
+\input{recovery.tex}
+\input{automorphic.tex}
+\input{oneside.tex}
+\input{transfer.tex}
+\input{primes.tex}
+\input{examples.tex}
+\input{sources.tex}
+\end{document}

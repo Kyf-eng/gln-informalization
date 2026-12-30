@@ -4,6 +4,11 @@
 
 We are turning selected parts of the anonymous `constantterm/gln` Lean development into mathematical papers. **Help write the next section.** If you know linear algebra, start with [a square-zero operator and two subspaces](writing/W01.md). Post your proof in [#13](https://github.com/Kyf-eng/gln-informalization/issues/13) in Chinese or English. For a longer project, [write the section on the rank factor](writing/W04.md) or [propose a missing step](CONTRIBUTING.md#write-a-new-argument).
 
+## v0.3 candidate (open for review)
+
+[18-page note: Recovering standard L-functions from zeros of partial Euler products](output/pdf/GLn-v0.3-candidate.pdf) · [Sources, scope and checks](paper/v03/README.md)
+
+This separate pre-release examines recovery from one-sided zero data (Theorem 6) and completion of a conditional partial-product zero theorem (Theorem 8). The fixed-prime extension has its own period-exclusion hypothesis. The v0.2 book and its collaboration tasks remain available. No complete proof of GRH, independent human review, or new Lean verification is claimed.
 ## What is in v0.2
 
 Can an isotropic class pair nontrivially with a second class that satisfies a weaker condition? One argument in the anonymous [`constantterm/gln` proof](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) excludes this by changing the polarization twelve times. [J. M. Shunia, Proposition 9.5](https://hexagonmath.org/pdf/2612.11294v1#page=30) uses five equal steps. **v0.2 proposes four unequal steps** for this one orthogonality test.

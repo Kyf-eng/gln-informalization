@@ -1,0 +1,143 @@
+% Continuation of the proof of the auxiliary-prime theorem.
+\smallskip\noindent\emph{Two tests.}
+Choose \(F\) ordinary outside \(S\), supported on a small compact
+neighbourhood of the identity in the exceptional and infinite variables,
+with \(B_S(F,z)f(1)\ne0\). A nonnegative bump works by continuity.
+Prescribe \(F_*\) to be ordinary there off \(S\) and on \(G(S)\) set
+\[
+ F_*(x)=v(x)^{-z-\bar z}\overline{F(x^\vee)} .
+\]
+This extends by zero in the exceptional variables across singular matrices.
+Substitution \(x\mapsto x^\vee\) gives
+\(B_S(F_*,z)f_*(g^\vee)=\overline{B_S(F,z)f(g)}\).
+Only these narrow tests require the \(B_S\) integral to be entire.
+
+Choose two of the primes avoiding \eqref{eq:res} outside the fixed
+exceptional sets for \(F,F_*\) and their Fourier transforms.
+Let \(V\) consist of \emph{all} places over both primes.
+The two commuting cuts of \cite[Lemma 7.2.5]{v02} replace \(F\) by
+\(F_V\) with both supports invertible at \(V\). The multiplier at \(z\) is
+\begin{equation}\label{eq:cut}
+ Q(z)=\prod_{v\in V}D_v(z,\alpha)D_v(r-z,\alpha^{-1})
+  =\prod_{v\in V}\prod_i
+        (1-\alpha_{v,i}q_v^{-t})(1-\alpha_{v,i}^{-1}q_v^{t-1}).
+\end{equation}
+The first factors are nonzero by \eqref{eq:half}, the second by the
+choice of primes. The latter need not follow from \eqref{eq:half}
+alone. The cuts use finite translates and Fourier covariance in
+(7.2.14), so require no bound on the roots.
+
+Put \(c=((-1)^m(\cL^S)^{(m)}(z)Q(z))^{-1}\) and prescribe the
+Fourier transforms of \(\Psi,\Psi'\) to be \(cF_V,c(F_*)_V\),
+respectively. Invertibility on compact archimedean support of the
+transforms gives the remaining inequality of Definition 7.1.5.
+Equations (7.2.6)--(7.2.8) give
+\[
+ \cT_\Psi(w)b(h)
+    = c Q(r-w)\cL^S(r-w) B_S(F,r-w)f(h^\vee).
+\]
+Taking \(m\) derivatives at \(s\) cancels the normalizing constant.
+Translation of the test gives
+\(W(g)=v(g)^{-s}B_S(F,z)f((g^{-1})^\vee)\), since all lower
+derivatives vanish. The primed formula and the substitution above
+give \(W'(g^\vee)=v(g)^{s+\bar s}\overline{W(g)}\), and \(W(1)\ne0\).
+
+\smallskip\noindent\emph{Face balance.}
+We check the use of (7.2.1) in \cite[\S7.2.4]{v02} rather than invoke
+its Theorem 7.2.10 under changed assumptions. For each closed pair of
+rectangular families enlarge the exceptional set to \(T\) using the
+common finite level. The constant-term identities, tail estimates and
+separation of the logarithm through (7.2.21) use only rapid decrease,
+cuspidality and the stated family bounds. In the proof of the shifted
+identity (7.2.22), the exchange of sections (Lemma 7.2.8) and the
+factorization (7.2.8) are first used far to the right. Both sides
+continue as entire functions by the same estimates and the entireness
+of the partial function.
+
+On the left of (7.2.22) the varying cusp function is a square-test
+operator applied to \(b\), so vanishes to order at least \(m\) at
+\(s\). Division by \((w-s)^m\) preserves the uniform rapid bounds on
+a smaller disk by Cauchy's formula. On the right the extracted
+product at \(s+1\) has standard argument \(s+1-a_0=2-t\).
+It is nonzero since \(\Re(2-t)>1\). Differentiation now gives (7.2.23)
+for all orders \(<m\). For localization the common level gives right
+invariance under the standard compact groups off \(T\). At \(T\) and
+infinity a matrix \(Y\) near \(P=(I_r\mid0)\) has a continuous lift
+\(k\) near one with \(Pk^\vee=Y\), obtained by appending the last
+standard row and taking inverse transpose. The remaining stabilizer
+acts by the positive scalar \(|d_0|_\A^{-r}\) for last diagonal entry
+\(d_0\). Thus if the derivative were nonzero at one, division by
+that value would give positive real part on a small neighbourhood
+in these coordinates. A nonnegative bump there, positive at \(P\),
+contradicts the zero average in (7.2.23). For the other
+face Fourier inversion exchanges the two halves, and the dual common
+vanishing at \(r-s=z\) gives the same argument at standard shift
+\(z+1-a_0=1+t\), also to the right of one. This applies to both
+periods and both families in (7.1.11). It proves the face condition.
+Hypothesis~\ref{hyp:X} now contradicts the two tests, proving
+\eqref{eq:res}.
+
+\smallskip\noindent\emph{Counting.}
+Take any finite list of distinct exceptional points. At a common
+sufficiently large rational prime with \(c_K\) places above it,
+all satisfy \eqref{eq:res}. For two
+distinct points \(t,t'\), equality \(q_v^{t-t'}=1\) can occur over at
+most one rational prime, by the irrationality of ratios of logarithms
+of distinct primes. Avoid these finitely many collisions. At each
+\(v\), unitarity pairs the moduli \(>1\) with their reciprocals, so
+at most \(h\) dual roots can be prescribed. This bounds the size of
+every finite list by \(c_K h\), without bounding zero multiplicities.
+
+\smallskip\noindent\emph{Distance from the line.}
+Fix \(t\) and let \(\beta=1-\Re t>0\). Write \(e_j(v)\) for the
+elementary symmetric functions of the dual roots. Unitarity gives
+\(|e_{r-j}(v)|=|e_j(v)|\). At a place satisfying \eqref{eq:res},
+evaluate the inverse polynomial at \(q_v^{t-1}\). For large \(q_v\),
+\[
+ \tfrac12\le 1-q_v^{-r\beta}
+ \le 2\sum_{j=1}^h |e_j(v)|q_v^{-j\beta}.
+\]
+For every real \(a>1\), self Rankin--Selberg convergence gives
+\begin{equation}\label{eq:rs}
+ \sum_{v\ {\rm unramified}} |e_j(v)|^2 q_v^{-ja}<\infty .
+\end{equation}
+Indeed the unramified coefficient at \(\mathfrak p_v^j\) for the
+dual times its contragredient is a sum of squared absolute Schur
+polynomials. The partition \((1^j)\) gives the indicated term
+\cite[(2.7), (3.2)]{TZ}. A unitary norm twist leaves the squares
+unchanged.
+
+If \(\beta>(h-1)/(2h)\), choose \(1<a<2\beta+1/h\).
+Squaring the preceding inequality and using \(ja<1+2j\beta\)
+in \eqref{eq:rs} shows that the sum of \(q_v^{-1}\) over places
+satisfying \eqref{eq:res} is finite. Yet the rational primes splitting
+completely in a normal closure \(L\) of \(K\) have a divergent sum
+of reciprocals. In fact as \(\sigma\downarrow1\),
+\[
+ \log\zeta_L(\sigma)=[L:\Q]\sum_{p\ {\rm split\ in}\ L}p^{-\sigma}+O_L(1),
+\]
+since prime powers of exponent at least two, primes of residue degree
+at least two and ramified primes give bounded contributions.
+The simple pole gives the assertion. Each large split \(p\) supplies
+at least one such \(v\) of norm \(p\), a contradiction. Thus
+\(\Re t\ge 1/2+1/(2h)\), which already rules out ranks two and three.
+
+For rank four fix \(0<\epsilon<\beta\).
+By \cite[Def.~3.6, Props.~3.7 and 6.3]{Kim}, outside a density-zero
+set of places one has \(\max_i|\alpha_{v,i}^{-1}|\le q_v^\epsilon\).
+Equation \eqref{eq:res} would put at least one place of norm \(p\)
+over each sufficiently large split \(p\) in the exceptional set.
+The same logarithm gives it positive lower Dirichlet density, a
+contradiction.
+\end{proof}
+
+\paragraph{Why the second cut needs attention.}
+At a single place take the formal pair of roots
+\((q_v^\beta,q_v^{-\beta})\) with \(0<\beta<1/2\).
+They satisfy both \eqref{eq:half} and the unitary multiset symmetry.
+At \(t=1-\beta\) the first product in \eqref{eq:cut} is nonzero
+and the dual product is zero. This explains the different uses of
+the bounds in \S\S\ref{sec:transfer} and~\ref{sec:primes}.
+These local data do not give a global cuspidal example.
+
+\input{obstruction.tex}

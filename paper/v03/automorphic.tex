@@ -1,0 +1,193 @@
+% Standard notation adapted from the local standard chapter, with a new
+% divisor argument. GLn Informalization Project, Apache-2.0.
+\section{The standard completion over a number field}\label{sec:classical}
+
+Let \(K\) have degree \(d\), adeles \(\A\), and absolute discriminant
+\(D_K\). Normalize \(\nu=|\cdot|_\A\) by
+\(|\varpi_v|_v=q_v^{-1}\) at finite places and the square of the usual
+modulus at complex places. Write \(\pi[u]=\pi\otimes(\nu^u\circ\det)\).
+A unitary sum \(A=\boxplus_j\pi_j\) means a finite multiset of unitary
+cuspidal automorphic representations of \(\GL_{r_j}(\A)\), with
+\(r_j>0\). Write \(n=\sum_j r_j\), take duals and twists term by term,
+and multiply their standard factors. The empty sum has \(n=0\) and
+all products equal to \(1\).
+
+\subsection{Classical inputs and conventions}\label{sec:inputs}
+At finite places and at infinity write
+\[
+ L_v(s,A)=P_{A,v}(q_v^{-s})^{-1},\quad
+ P_{A,v}(T)=\prod_{j=1}^{n_v}(1-\alpha_{v,j}T),\quad
+ G_A(s)=\prod_{\mu\in M_A}\Gamma_\R(s+\mu).
+\]
+Here \(n_v\le n\), zero parameters are omitted, and \(n_v=n\) at
+spherical places. We use
+\(\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s)
+=\Gamma_\R(s)\Gamma_\R(s+1)\), so \(|M_A|=nd\). The completed
+function in this paper has no conductor power in its definition. Put
+\begin{equation}\label{eq:notation}
+ L_f(s,A)=\prod_{v\text{ finite}}L_v(s,A),\qquad
+ \Lambda_A=G_A L_f(\cdot,A),\qquad
+ H_A^S(s)=\prod_{v\text{ finite},\,v\notin S} L_v(s,A)
+\end{equation}
+for a finite set \(S\) of finite places. The notation for a product
+extends to its meromorphic continuation.
+
+Here are the classical results we use, stated in our normalization.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:local}
+The local standard bounds, also at the ramified places, are
+\begin{equation}\label{eq:half}
+ |\alpha_{v,j}|<q_v^{1/2},\qquad \Re\mu>-1/2 .
+\end{equation}
+See \cite[\S2.1, especially (2.4)]{TZ} and
+\cite[\S3, before Lemma 3.1]{MS}. In the latter description the real
+twists of the unitary discrete-series blocks are strictly between
+\(-1/2\) and \(1/2\). This bounds the centres of segments.
+For example, a block with real twist \(a\), unitary unramified
+character \(\chi\) and monodromy block of size \(m+1\) contributes
+\(1-\chi(\varpi_v)q_v^{-(s+a+m/2)}\) to the inverse factor,
+since only the monodromy kernel contributes. A ramified irreducible
+Weil part contributes no inertia invariants. At infinity the shifts
+before expanding \(\Gamma_\C\) are \(u+e\) for a real character of
+parity \(e\), and \(u+|k|/2\) for a complex character of angular
+weight \(k\) or its two-dimensional real induction (\(k\ne0\) in
+the latter case), with \(|\Re u|<1/2\). See \cite{Knapp,Hen}.
+Rank one follows directly from unitarity.
+\item\label{it:global}
+The standard finite Euler product, grouped by finite place, converges
+absolutely for \(\Re s>1\) \cite[\S2.1]{TZ}. By Tate and Godement--Jacquet
+\cite{Tate,GJ}, for a single constituent \(\Lambda_\pi\) is entire
+except when \(\pi=\nu^{-i\tau}\), \(\tau\in\R\). Then it has exactly
+two simple poles at \(i\tau,1+i\tau\). On each fixed vertical strip it
+is polynomially bounded away from the poles. For \(r\ge2\) one may
+also use \cite[\S2.5, Thm.~2.1]{Cog} with the trivial character on
+\(\GL_1\). If the central character is normalized to be trivial on the
+positive real split centre in a reference, an imaginary norm twist
+restores the general unitary case by vertical translation.
+\item\label{it:fe}
+With the trace character with infinite part
+\(\exp(2\pi i\operatorname{Tr}_{K_\infty/\R}(\cdot))\) and self-dual
+measures, the functional equation and local
+constant formulas \cite{Tate,GJ,Del} give
+\begin{align}
+ \Lambda_A(s)&=W_A C_A^{1/2-s}\Lambda_{A^\vee}(1-s),&
+ |W_A|&=1,\label{eq:fe}\\
+ C_A&=D_K^{\,n}\prod_{v\text{ finite}}q_v^{a_v(A)},&
+ C_{A^\vee}&=C_A.\label{eq:conductor}
+\end{align}
+Here \(a_v\) is the standard local conductor exponent, additive in
+direct sums. For the usual Weil--Deligne dictionary it is
+\(a(r)+\dim V^{I_v}-\dim(\ker N)^{I_v}\) on \(V=(r,N)\).
+For clarity, if the local different is \(\mathfrak p_v^{d_v}\),
+the trace character is trivial on \(\mathfrak p_v^{-d_v}\) and on
+no larger fractional ideal. Changing from a character of conductor
+\(\cO_v\) thus adds \(n d_v\) to the exponent of \(q_v^{1/2-s}\).
+Multiplication gives \(D_K^n\). Almost all local epsilon factors are
+identically one. The phase \(W_A\) includes the archimedean constants
+\(i^e\) for real characters, \(i^{|k|+1}\) for real inductions and
+\(i^{|k|}\) for complex characters
+\cite[(1.5), (3.6)--(3.7), (4.6)--(4.7)]{Knapp}.
+Under local duality the finite Weil--Deligne representation is
+dualized, including \(N\mapsto-{}^tN\). At infinity \(u\mapsto-u\),
+real parity is unchanged and \(k\mapsto-k\), with equivalent real
+inductions for the two signs. Inverting individual finite roots is
+justified at spherical places. For instance the monodromy block
+above retains \(q_v^{-m/2}\) even in the dual.
+For unitary data \(\pi^\vee\simeq\bar\pi\), and standard factors
+commute with conjugation at the conjugate variable. Thus
+\(\Lambda_{A^\vee}(s)=\overline{\Lambda_A(\bar s)}\), giving
+\eqref{eq:self}. In particular the symmetry is about \(1-\bar s\)
+for a single function, even for non-self-dual \(A\).
+\end{enumerate}
+
+\paragraph{Absolute convergence by place.}
+For later use let \(\alpha_i(v)\) and \(\gamma_j(v)\) come from two
+unitary cuspidal representations. Omit the ramified places. At real
+\(\sigma>1\), absolute convergence of the self Rankin--Selberg
+series \cite[(2.6)--(2.7), p.~6]{TZ} gives
+\[
+ \sum_v\sum_{m\ge1}\frac{|\sum_i\alpha_i(v)^m|^2}{m q_v^{m\sigma}}<\infty ,
+\]
+where the sum runs over the indicated places and positive integers.
+Indeed these are the nonnegative logarithmic terms of the local
+products with the dual. Exponentiating gives nonnegative power
+series, so finite products are bounded by the full unramified
+Dirichlet series. Cauchy--Schwarz with the analogous sum for
+\(\gamma\) gives absolute convergence of the logarithm for the pair,
+and with the trivial character for the standard function. The roots
+at each place are summed before taking absolute values. The bounds
+give local uniform convergence and nonvanishing.
+
+\subsection{Poles, growth and recovery}\label{sec:growth}
+Let \(T_A\) list every real \(\tau\) for which a summand is
+\(\nu^{-i\tau}\), once for each occurrence. Surjectivity of \(\nu\)
+gives uniqueness for each such summand. Put
+\begin{equation}\label{eq:polar}
+ D_A(s)=\prod_{\tau\in T_A}(s-i\tau),\quad
+ Q_A(s)=D_A(s-1),\quad B_A=D_A Q_A,\quad \Xi_A=B_A\Lambda_A .
+\end{equation}
+Thus \(T_{A^\vee}=-T_A\) and \(B_{A^\vee}(1-s)=B_A(s)\).
+The function \(\Xi_A=\prod_j\Xi_{\pi_j}\) is entire. It satisfies
+\eqref{eq:fe} with \(\Xi\) in both places. The extra normalization
+\(C_A^{s/2}\Xi_A(s)\) instead has constant multiplier \(W_A\)
+in the equation with the dual.
+
+\begin{proposition}\label{prop:apply}
+For any unitary \(A\) and finite \(S\), Theorems~\ref{thm:recovery}
+and~\ref{thm:errors} and Corollary~\ref{cor:unique} apply to
+\(H_A^S,\Lambda_A\), with
+\(M=M_A\) and
+\begin{equation}\label{eq:group}
+ P_p(T)=\prod_{\substack{v\in S\\v\mid p}}P_{A,v}(T^{f_v}),
+ \qquad q_v=p^{f_v}.
+\end{equation}
+One may use \(B=n(d+\sum_{v\in S}f_v)\) in the finite minimum.
+The functions \(\Xi_A\) and \(Q_A H_A^S\), and each fixed translate
+of either, satisfy for every \(\delta>0\)
+\begin{equation}\label{eq:order}
+ |F(s)|\le K_{F,\delta}\exp(|s|^{1+\delta})\qquad(s\in\C).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set \(E_A^S=G_A^{-1}\prod_{v\in S}P_{A,v}(q_v^{-s})\).
+The identity \(H_A^S=\Lambda_A E_A^S\) holds first far to the
+right and then meromorphically everywhere. A finite local inverse
+factor can vanish only at real part \(\log|\alpha_{v,j}|/\log q_v\).
+A reciprocal gamma factor can vanish only at \(-\mu-2j\), \(j\ge0\).
+By \eqref{eq:half} these points are strictly to the left of the line.
+The original local factors are consequently holomorphic and nonzero
+on the closed right half-plane. Formula \eqref{eq:group} gives the
+claimed degree bound.
+
+Write \(R=|s|\). On \(\Re s\ge2\) the finite products are uniformly
+bounded, and \(H_A^S(s)\to1\) uniformly as \(\Re s\to+\infty\).
+Indeed \eqref{eq:half} bounds the absolute logarithmic series by a
+constant times \(\sum_v q_v^{1/2-\Re s}\) there. This is
+\(O_{K,n}(2^{-\Re s})\) after factoring out \(2^{2-\Re s}\) and
+summing \(q_v^{-3/2}\). Exponentiating gives
+\(H_A^S(s)=1+O_{K,n}(2^{-\Re s})\).
+For the gamma factors
+use \(|\Gamma(z)|\le\Gamma(\Re z)\) when \(\Re z>0\) and real
+Stirling. This gives \(\log^+|\Xi_A(s)|\ll_A(1+R)\log(2+R)\).
+Apply the equation for the dual on \(\Re s\le-1\), and use the strip
+bound on \([-1,2]\), treating disks around the cancelled poles by
+holomorphy. The reciprocal gamma function obeys the same logarithmic
+bound globally. In its Weierstrass product the initial terms through
+\(2R+2\) cost \(O((1+R)\log(2+R))\) by the harmonic sum, and the
+tail costs \(O(R^2\sum_{j>2R+2}j^{-2})\).
+The finite inverse polynomials cost \(O(1+R)\) in the logarithm.
+
+The finite function \(Q_AH_A^S\) is entire. Indeed each norm summand
+has its right pole cleared by \(Q_A\), and at its left pole at least
+one reciprocal gamma factor vanishes. Equivalently,
+\begin{equation}\label{eq:clear}
+ Q_A H_A^S=\Xi_A\, E_A^S/D_A,\qquad E_A^S/D_A\ \text{entire}.
+\end{equation}
+Outside a disk containing all roots of \(D_A\), this gives the same
+logarithmic bound. A fixed translation preserves the estimate.
+As \((1+R)\log(2+R)=o(R^{1+\delta})\), a constant on a compact disk
+suffices in \eqref{eq:order}. This proves all remaining hypotheses
+of the inverse results. If the clearing polynomial has more roots
+than the actual poles, division by the extra polynomial preserves
+the growth bound outside a fixed disk.
+\end{proof}

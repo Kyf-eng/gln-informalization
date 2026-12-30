@@ -1,0 +1,84 @@
+% Boundary cases and the limits of scalar reconstruction.
+\section{Examples and limits of the conclusion}\label{sec:examples}
+
+\paragraph{The trivial character.}
+For \(K=\Q\), \(A=\mathbf1\), \(S=\{p\}\),
+\[
+ H(s)=(1-p^{-s})\zeta(s),\quad
+ \Lambda(s)=\Gamma_\R(s)\zeta(s),\quad
+ \Xi(s)=s(s-1)\Lambda(s).
+\]
+Since \(\zeta(0)=-1/2\), \(h(0)=1\), whereas \(h(1)=-1\).
+Thus \(m_\Lambda(0)=-1\) and \(e(0)=2\). The zero of the omitted
+polynomial and the zero of the reciprocal gamma factor coincide.
+At \(2\pi i k/\log p\) with \(k\ne0\) only the former contributes to
+\(e\). This is why the minimum in \eqref{eq:period} can be smaller than
+the first sample. With \(S\) empty, \(h(0)=0\) still hides the left pole.
+
+\paragraph{Norm powers and multiplicities.}
+Put \(u=s-i\tau\). The value of \(\nu^{-i\tau}\) on a uniformizer
+is \(q_v^{i\tau}\). For a field of signature \((r_1,r_2)\),
+\[
+ \Lambda_{\nu^{-i\tau}}(s)
+    =\Gamma_\R(u)^{r_1}\Gamma_\C(u)^{r_2}\zeta_K(u),\qquad
+ C=D_K,\qquad W=D_K^{i\tau}.
+\]
+Indeed the zeta multiplier is \(D_K^{1/2-u}\). Hence
+\(h(i\tau)=r_1+r_2+|S|-1\) and \(h(1+i\tau)=-1\).
+Two copies, both twisted by \(x\), have polar polynomial
+\((s+x-i\tau)^2(s+x-1-i\tau)^2\), conductor \(D_K^2\) and
+multiplier \(D_K^{2i\tau}(D_K^2)^{1/2-(s+x)}\).
+The dual uses \(-x,-\tau\). A zero of the single completion of
+order \(a\) becomes a zero of order \(2a\) after translation.
+Thus even when the set of zeros and poles stays the same, its
+multiplicity data matter.
+
+\paragraph{Two places above one rational prime.}
+Take \(K=\Q(i)\). Its ring of integers is Euclidean and
+\(\chi((a))=(a/|a|)^4\) is well defined on fractional ideals,
+since all units have fourth power one. Take the unramified finite
+characters with these uniformizer values and the infinite character
+\(z\mapsto(z/|z|)^{-4}\). Their product is trivial on \(K^\times\).
+Conjugation of ideals takes \(\chi\) to \(\chi^{-1}\), so deleting
+both places over \(5\) gives identical functions \(H\) for these two
+characters. Their gamma factor is \(\Gamma_\C(s+2)\).
+Yet the values at \((2+i)\) and \((2-i)\) are interchanged,
+\[
+ \frac{(2\pm i)^4}{25}=\frac{-7\pm24i}{25},
+ \qquad P_5(T)=1+\frac{14}{25}T+T^2 .
+\]
+Even knowing \(H\) itself therefore cannot assign these values to the
+labelled places. The recovered gamma shifts likewise do not specify
+the sign of the angular weight.
+
+\paragraph{A check on the coefficient and its sign.}
+Take the elementary model
+\(F(s)=\prod_{\pm}(1-p^{1/2\pm a+i\tau-s})\), where
+\(0<a<1/2\). The two vertical progressions have common ordinates
+\(\tau+\ell h\), \(h=2\pi/\log p\). Whenever \(T\log p>16k\),
+\[
+ \sum_{\ell\in\Z} W_k\big((\tau+\ell h-V\mp ia)/T\big)=T/h .
+\]
+Indeed, as a periodic function of \(\tau\) its Fourier coefficients
+are obtained by integrating over the whole real axis and translating
+the contour. The constant term is \(T/h\) and every other frequency
+is outside the Fourier support after rescaling. For \(m=p^j\),
+\(j\ge1\), the exponential in \eqref{eq:window} is constant on each
+progression. With the right zero counted twice, the expression
+\emph{before truncating in height} gives exactly
+\[
+ -\frac{2}{j}p^{j/2+ij\tau}\cosh(ja\log p),
+\]
+the coefficient of \(p^{-js}\) in \(\log F\).
+This tests the formula on an exponential polynomial without any
+automorphy assumption.
+
+\paragraph{Why the real twist is common.}
+Take a nontrivial zero \(\rho\) of \(\zeta\) and the mixed list
+\(\mathbf1\boxplus\nu^{-\rho}\) over \(\Q\). The second meromorphic
+completion is the zeta completion at \(s-\rho\). It has a simple pole
+at \(s=\rho\) which lowers the order of the first factor's zero by one
+in the product. Multiplying the individually cleared completions
+retains the full zero order there. The no-cancellation argument of
+Theorem~\ref{thm:transfer} thus needs its common placement of the two
+pole lines. No simplicity assumption on \(\rho\) is needed.

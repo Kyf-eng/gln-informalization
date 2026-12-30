@@ -1,0 +1,153 @@
+% Arithmetic consequence of the exact root condition. Apache-2.0.
+\clearpage
+\subsection{Fixed powers of the norm among the Satake parameters}\label{sec:fixed}
+
+There is a stronger restriction when specified roots occur at
+almost every \emph{place}. The next proposition uses only classical
+inputs. The first part isolates poles in the symmetric square even
+though one further parameter of modulus greater than one is unknown.
+
+\begin{proposition}\label{prop:fixed}
+Let \(\Sigma\) be unitary cuspidal on \(\GL_r(\A_K)\) and put
+\(h=\lfloor r/2\rfloor\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(h\ge2\), there are no fixed \(w_1,\ldots,w_{h-1}\in\C\)
+of positive real parts for which the multiset
+\((q_v^{w_i})_{1\le i<h}\) is contained in the Satake multiset
+at all but finitely many places.
+\item If \(2\le r\le6\), for every \(\beta>0\) there are infinitely
+many unramified finite places \(v\) where \(q_v^\beta\) is absent.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In either case suppose otherwise and omit a sufficiently large finite
+set \(S\) of finite places including ramification and all exceptions.
+All Euler products below omit infinity.
+
+For (i) let \(\beta=\max_i\Re w_i<1/2\) by \eqref{eq:half}.
+At \(v\notin S\) write \(q=q_v\) and split the roots into the given
+list \(A=(q^{w_i})_i\), at most one other root \(B\) of modulus
+greater than one, and a list \(C\) of roots of modulus at most one.
+This uses unitarity. Pad by \(B=0\) if needed. Let \(a\) be the sum
+of all roots, \(M\) their maximum modulus, \(D=a-\sum C\) and
+\(h_2(X)=\sum_{i\le j} X_i X_j\). Then
+\[
+ h_2(A,B,C)-h_2(A)=BD+D\sum C+h_2(C).
+\]
+Since \(B=D-\sum A\), the difference is
+\(\ll_r q^\beta(1+|a|)+1+|a|^2\) in modulus, and
+\(M^2\ll_r q^{2\beta}+1+|a|^2\).
+Remove from the symmetric square all pairs internal to \(A\).
+Sum the remaining pairs at each place before taking absolute values.
+On \(\Re u\ge c>1+\beta\) the first logarithmic terms are then
+absolutely summable by \eqref{eq:rs} for \(j=1\) and Cauchy--Schwarz.
+The higher terms at \(v\) together cost
+\[
+ O_{r,c}(M^4q^{-2c})\ll_{r,c}
+        q^{1-2c}(q^{2\beta}+1+|a|^2)
+\]
+by \(M^2<q\), again summable. Thus, first far to the right and then
+on \(\Re u>1+\beta\), with \(g\) holomorphic there,
+\[
+ L^S(u,\Sigma,\operatorname{Sym}^2)
+       =\exp(g(u))\prod_{i\le j}\zeta_K^S(u-w_i-w_j).
+\]
+Choose \(w_*\) of real part \(\beta\). At \(u=1+2w_*\) all zeta
+arguments have real part at least one, so none gives a zero by
+\S\ref{sec:transfer}, and the diagonal pair gives a pole.
+This contradicts \cite[Cor.~5.8]{Takeda}.
+
+Part (i) gives (ii) in ranks four and five. For \(r=2,3,6\)
+we apply the even and odd exterior power identity of Prasad and
+Raghunathan \cite[Prop.~2 and Remark~3]{PR} after a real twist.
+Write \(L_j(u)\)
+for the partial Euler product \(L^S(u,\Sigma,\wedge^j)\).
+Its parameters at \(v\notin S\) are the products of \(j\) distinct
+indexed roots, including the empty product for \(j=0\). Then
+\begin{equation}\label{eq:toggle}
+ \zeta_K^S(u)\prod_{\substack{2\le j\le r\\j\ {\rm even}}}
+      L_j(u+j\beta)
+   =\prod_{\substack{1\le j\le r\\j\ {\rm odd}}}L_j(u+j\beta).
+\end{equation}
+Indeed divide every root by \(q_v^\beta\). One of the resulting roots
+is \(1\). Adding or removing its index pairs the even subsets with
+the odd subsets, preserving their products with multiplicity.
+This proves equality of the local factors and then \eqref{eq:toggle}
+far to the right. The identity in this region holds in every rank.
+
+We continue it to \(u=1\). There \(\zeta_K^S\) has a simple pole.
+All \(j>0\) are evaluated strictly to the right of one. Write
+\(\omega\) for the central character of \(\Sigma\). The indices
+\(1,r-1,r\) correspond to the standard functions of \(\Sigma\),
+\(\Sigma^\vee\otimes\omega\) and the character \(\omega\).
+They are holomorphic and nonzero there.
+
+For \(r=6\) and \(j=2,4\) use the exterior square of
+\(\Pi=\Sigma\) or of \(\Pi=\Sigma^\vee\), twisted respectively by
+\(\chi=1\) or \(\chi=\omega\). This follows by taking complements
+of subsets. These two factors need only be nonvanishing. In fact
+\[
+ L^S(w,\Pi,\wedge^2\otimes\chi)=
+ \frac{L^S(w,\Pi\times(\Pi\otimes\chi))}
+      {L^S(w,\Pi,\operatorname{Sym}^2\otimes\chi)} .
+\]
+The numerator is nonzero and holomorphic for \(\Re w>1\) by
+Rankin--Selberg convergence \cite[\S2.2]{TZ}, and the denominator is
+holomorphic there by \cite[Cor.~5.8]{Takeda}. The quotient thus
+continues meromorphically without zeros there. The middle index
+\(3\) needs only holomorphy of the partial exterior
+cube for \(\Re w>1\), given by \cite[Thm.~3.2]{GR}. In these inputs
+purely imaginary norm twists can be restored by translation.
+Enlarging \(S\) preserves holomorphy by multiplication by entire
+inverse factors. The left side of \eqref{eq:toggle} therefore has a
+pole where the right side is holomorphic, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:r6}
+Under Hypothesis~\ref{hyp:X}, the conclusion of
+Theorem~\ref{thm:transfer} holds without \eqref{eq:ram} for a unitary
+cuspidal constituent of rank \(2\le r\le4\) over any \(K\).
+Over \(\Q\), or over a Galois extension \(K/\Q\) with Galois-invariant
+unramified Satake multisets, it holds through rank six for \(r\ge2\).
+In these latter settings, in every rank \(r\ge4\), at most
+\(\lfloor r/2\rfloor-2\) distinct zeros of \(\Lambda_\pi\)
+lie strictly to the right of the line.
+\end{corollary}
+\begin{proof}
+The general field assertion follows from Theorem~\ref{thm:resonance}.
+In the other cases the places above \(p\) are conjugate and have
+the same norm, so \eqref{eq:res} holds at all of them for large \(p\).
+For \(h-1\) distinct exceptional zeros \(t_i\), avoiding the finitely
+many collisions as in Theorem~\ref{thm:resonance} gives the forbidden
+list in Proposition~\ref{prop:fixed}(i) for \(\pi^\vee\) with
+\(w_i=1-t_i\). For \(2\le r\le6\) even one \(t=\sigma+i\tau\)
+would give a root \(q_v^{1-\sigma}\) of \(\pi^\vee[-i\tau]\) at almost
+every place, contrary to (ii). Use reflection and \eqref{eq:clear}
+to obtain \eqref{eq:P} in the stated ranks.
+\end{proof}
+
+In general, one place over each rational prime need not exhaust
+the places. In any rank, it suffices for each
+\(\epsilon>0\) to have infinitely many rational primes with
+\(\max_i|\alpha_{v,i}^{-1}|\le q_v^\epsilon\) simultaneously at
+all places above them. The direct use of Theorem 7.2.11 alone
+in \S\ref{sec:v02} retains \eqref{eq:ram}.
+
+\begin{corollary}[Data on the line alone]\label{cor:middle}
+For each summand of rank at least two assume Hypothesis~\ref{hyp:X}
+in its rank. For each rank-one summand assume \eqref{eq:P}. Then
+the zeros of \(H_A^S\) on the critical line alone, with multiplicity,
+determine the entire completion \(\Xi_A\) and the meromorphic
+completion \(\Lambda_A\) in every rank. The intervals and errors of
+Theorem~\ref{thm:one} suffice.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:resonance} only finitely many distinct zeros
+of \(\Xi_A\) can be strictly to the right, each of finite order.
+No such zero occurs in the intervals of Theorem~\ref{thm:one}
+for sufficiently large \(T\), regardless of \(V\ge0\). Thus all
+its estimates apply unchanged. The factor \(Q_A\) has no root
+on the line.
+Recovery of \(\Lambda_A\) gives the polar polynomial by classical
+boundary nonvanishing as in \S\ref{sec:transfer}.
+\end{proof}

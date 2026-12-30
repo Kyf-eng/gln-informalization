@@ -1,0 +1,109 @@
+% The inputs are from tag v0.2 (908fef5), not from a build harness.
+\subsection{Supplying the hypothesis from the public draft}\label{sec:v02}
+We quote the implication of \cite[Thm.~7.2.11, pp.~93--94]{v02}
+at the tagged text, and spell out its two sets of premises.
+
+\paragraph{Ranks \(r\ge2\).}
+Assume for each required \(K,r\) the numerical data of
+\cite[Def.~8.2.6, pp.~111--112]{v02}. Denote this assumption by
+\(\cN(K,r)\). It includes the dimension-\(2r\) numerical functional
+on the toric algebra of tests, the signed estimate (1.1.8), covariance
+of the top degree by \(|\det g|_\A^{-r}\), the uniform lower bound on
+tested fixed chains and the detection condition at a tested chain in
+the tube. In the lower bound the constant may depend on the chosen
+summable sequence of tests but must serve for every allowed divisor,
+every tuple of polytope functions and every error tolerance.
+For detection one tested chain in the tube must work for all the
+nonnegative functions specified in clause (iii), and the condition
+on \(Z_0\) there holds on every chain. We retain the definition in
+full. For each
+\(\pi\) assume also that, outside some finite set of finite places
+containing the ramified ones,
+\begin{equation}\label{eq:ram}
+                 |\alpha_{v,j}|=1\quad(1\le j\le r).
+\end{equation}
+This is (7.2.1) of \cite{v02}. The strict bound \eqref{eq:half}
+does not imply it.
+
+Here is the passage from representations to the test in
+\cite[\S7.2.1, p.~77]{v02}. In the automorphic realization take a
+nonzero smooth pure tensor \(f\), compact-finite at infinity, with
+the spherical vector outside a finite set. Use the union of that set,
+the ramified places and the exceptions in \eqref{eq:ram} for \(S_\pi\).
+Restricted tensor product factorization and rapid decrease of cusp
+forms modulo the split centre give this choice and boundedness
+\cite[Thm.~7.5 and Cor.~12.4]{Getz}. For the decay estimate alone,
+one can trivialize the split central character by an imaginary norm
+twist and then twist back, without changing absolute values.
+The form is continuous and left \(\GL_r(K)\)-invariant. Cuspidality
+annihilates the constant term along each standard maximal parabolic
+at every right translate. Averaging instead over a full matrix of
+entries in \(\A/K\) merely pushes Haar measure onto the upper-right
+block, up to a positive scalar.
+
+Normalize Haar measure by \(\operatorname{vol}(K_v)=1\), with
+\(K_v=\GL_r(\cO_v)\). The right translation operator integrated
+over \(K_v\diag(\varpi_v I_j,I_{r-j})K_v\) acts by
+\[
+         q_v^{j(r-j)/2} e_j(\alpha_{v,1},\ldots,\alpha_{v,r})
+                    \qquad(1\le j\le r)
+\]
+by the normalized Satake isomorphism \cite[(9.2.1)]{Getz}, where
+\(e_j\) is elementary symmetric. Indeed, for a normalized upper
+triangular principal series a diagonal pivot set \(I\) of \(j\)
+uniformizers contributes \(q_v^{b_I}\) cosets \(gK_v\), with
+\(b_I=\#\{(a,b):a\in I,\ b\notin I,\ a<b\}\). Reduce the corresponding
+lattices modulo \(\varpi_v\) and take column echelon form with last
+pivots in the complementary rows. Those pairs are precisely the free
+entries. The square root of the Borel modulus contributes
+\(q_v^{j(r-j)/2-b_I}\). The remaining scalar is
+\(\prod_{i\in I}\alpha_{v,i}\), fixing the sign of the parameter.
+The spherical line passes to the spherical subquotient by exactness of
+compact invariants. A change of uniformizer leaves the double coset
+unchanged. The vector \(\bar f\) realizes the conjugate
+representation, isomorphic to the dual, with the same \(S_\pi\)
+and conjugate Satake multiset, also the inverse multiset.
+Thus the theorem's partial product in the variable \(t\) is
+\(H_\pi^{S_\pi}(t)\). The matrix exponent there is \(t+(r-1)/2\).
+This proves \eqref{eq:P} from the indicated implication and inputs.
+
+\paragraph{Rank one.}
+Here \(f=\chi\) is a continuous unitary idèle class character.
+It is bounded, has no parabolic condition, and
+\(\alpha_{v,1}=\chi_v(\varpi_v)\) off the conductor.
+The relevant premise of \cite[Cor.~4.1.7]{v02} is the quotient
+estimate of its Lemma~4.1.2 over \emph{every} number field.
+More explicitly, over a field \(F\) put
+\(C_F=\A_F^\times/F^\times\), \(\ell=-\log\nu\), \(q=e^\ell\).
+For each unitary character a continuous quotient \(p:C_F\to Z\)
+with compact kernel must carry both the character and \(\ell\).
+Use probability on the kernel of \(\ell\) times Lebesgue measure
+in \(\ell\). In every identity neighbourhood in \(Z\) there must
+be a continuous nonnegative compactly supported \(\psi\) supported
+there with \(\int q\psi=\int\psi=b>0\) such that, for
+\(U(y)=\int_Z q(t)\psi(t)\psi(ty)\,dt\),
+\[
+ \sum_{v:\,q_v\ {\rm prime}}(\log q_v)\,U(p(g_v)y^{-1})
+       \le b^2 q(y)+O(q(y)^{1/2})
+       \qquad(\ell(y)\to+\infty)
+\]
+uniformly in \(y\), where \(g_v\) is a uniformizer idèle class.
+For fixed \(K\), one may instead take the weaker inputs of
+\cite[Thm.~4.1.6]{v02}, namely its \(W(K)\) and
+\(W(L^{\langle g\rangle})\) for all \(g\in\operatorname{Gal}(L/\Q)\)
+in one finite Galois extension \(L/\Q\) containing \(K\).
+Here \(W(F)\) of Definition~4.1.1 means that for every unitary
+\(\chi\) and \(\epsilon>0\) there is a nonzero \(f\ge0\) in
+\(C_c(C_F,\R)\), vanishing unless both \(|\chi-1|\) and
+\(|\ell|\) are less than \(\epsilon\), with
+\[
+ \sum_{v:\,q_v\ {\rm prime}}(\log q_v)\,f(g_v z^{-1})
+ \le q(z)\int_{C_F}q(u) f(u)\,du + O(q(z)^{1/2})
+ \qquad(\ell(z)\to+\infty).
+\]
+The quotient estimate supplies \(f=U\circ p\) by taking the original
+neighbourhood sufficiently small. Indeed \(\int qU=b^2\) by the
+substitution \(w=ty\) and the compact kernel has mass one.
+Either route gives \eqref{eq:P} by the Hecke assertion and finite
+deletion. In the source notation \(q^{i\tau}=\nu^{-i\tau}\).
+No numerical chain hypothesis occurs in this rank.

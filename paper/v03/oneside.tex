@@ -1,0 +1,234 @@
+% A one-sided explicit formula with translated height intervals.
+\subsection{Recovery from one side in short intervals}\label{sec:one}
+One may discard all zeros with \(\Re s<1/2\) and all low ordinates,
+even without knowing \(S\). This recovers the \emph{full} finite
+function, losing the information about which factors were deleted.
+Classical Landau formulas already read individual coefficients from
+sums over zeros. See for instance \cite[(5) and Prop.~15]{AM}.
+We use a test with compact Fourier support to isolate one integer
+exactly and estimate the cost of retaining only a short interval.
+The test is evaluated at complex arguments. This also controls errors
+in the horizontal positions of reflected pairs.
+
+\begin{theorem}[Recovery from one side with errors]\label{thm:one}
+Let \(A\) be a unitary sum, \(V\ge0,\ T\ge2\), and put
+\(I=[V+T/8,V+T]\). Use only zeros \(\rho\) of \(Q_A H_A^S\) with
+\(\Re\rho\ge1/2\) and \(\Im\rho\in I\). For each occurrence record
+\[
+ (\gamma,y)=\big(\Im\rho,(\Re\rho-1/2)^2\big)
+ \quad\text{once on the line and twice strictly to its right}.
+\]
+Let \(\mathcal D\) be this list or a perturbed list in
+\(I\times[0,1/4]\). For any partial matching to the original list
+let \(U\) count unmatched entries on both sides and \(D\) be the sum
+of \(|\Delta\gamma|+|\Delta y|\) over matches.
+
+Write \(\log L_f(s,A)=\sum_{m\ge2}c_m m^{-s}\) far to the right,
+with the branch tending to zero. Let \(m,k\ge2\) be integers and
+\(b=\log m\). With the entire weight \(W_k\) below, put
+\begin{equation}\label{eq:window}
+ \widehat c_m=-\frac{2\pi\sqrt m}{Tb}
+ \sum_{(\gamma,y)\in\mathcal D} e^{ib\gamma}
+ \frac12\sum_{x=\pm\sqrt y}
+         m^x W_k\left(\frac{\gamma-V-ix}{T}\right),
+\end{equation}
+counting both signs also at zero. For \(T\) sufficiently large
+depending only on \(A\),
+\begin{equation}\label{eq:uniform}
+ |\widehat c_m-c_m|\ll_A
+ \frac{m k\log(2+V+T)}{b\,9^k}
+     +\frac{mD}{T}+\frac{mU}{Tb},
+ \qquad 2\le m\le\frac{3T}{64k}.
+\end{equation}
+In particular, for \(V=0\) and \(k=\lfloor3\log(2T)\rfloor\) the
+first term is \(O(T^{-5})\) simultaneously for
+\(2\le m\le T/(64\log(2T))\). More generally, for \(0<\eta<1\)
+take \(k=\lfloor3T^\eta/64\rfloor\). The error then tends to zero
+uniformly up to \(T^{1-\eta}\) if
+\(D+U+\log\log(3+V)=o(T^\eta)\).
+
+Along any sequence with \(T\to\infty\), \(\log\log(3+V)=o(T)\)
+and \(D+U=o(T)\), the data determine \(L_f\), all its polynomials
+grouped by rational prime, \(M_A,\Lambda_A,C_A,W_A\).
+No zero hypothesis is required.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:clear} the zeros in the specified half-plane coincide
+with those of \(\Xi_A\), including multiplicities. The latter
+function has its zeros in \(0\le\Re s\le1\) by convergence and
+reflection. Write \(\mathcal Z\) for this full multiset,
+\(\mathcal P\) for the roots of \(B_A\), and
+\(\mathcal G=(-\mu-2j)_{\mu\in M_A,\,j\ge0}\).
+For \(s=2+it\), Hadamard factorization and the gamma product give
+\[
+ \frac{L_f'}{L_f}(s)=c+
+ \left(\sum_{\rho\in\mathcal Z}+\sum_{\rho\in\mathcal G}
+                 -\sum_{\rho\in\mathcal P}\right)
+       \left(\frac1{s-\rho}-\frac1{2-\rho}\right)
+\]
+for a constant \(c\). The positive sign for \(\mathcal G\) comes
+from subtracting the logarithmic derivative of \(G_A\).
+In any unit interval about \(t\) the number of ordinates from
+\(\mathcal Z\) is \(O_A(\log(2+|t|))\). Indeed
+\(\Re(\Xi_A'/\Xi_A)(2+it)\) differs by a constant from
+\(\sum_{\mathcal Z}\Re(2+it-\rho)^{-1}\), since the subtracted
+real parts are absolutely summable by \eqref{eq:order}.
+Each summand is positive and those in the interval are bounded
+below by a positive constant. The logarithmic derivative is
+\(O_A(\log(2+|t|))\) by the Euler product, Stirling for the
+digamma function and the polar polynomial.
+
+\smallskip\noindent\emph{The weight.}
+Put \(R(z)=\sin(8z)/(8z)\), \(R(0)=1\), and
+\[
+ I_k=\int_\R R(u)^{2k}\,du,\qquad
+ W_k(z)=\frac8{I_k}\int_{1/2}^{5/8} R(z-u)^{2k}\,du.
+\]
+The integral of \(W_k\) on \(\R\) is one. Since \(R\) is the
+Fourier transform of the uniform probability on \([-8,8]\)
+using \(e^{iuv}\), the Fourier transform of \(W_k\) is supported
+in \([-16k,16k]\). Moreover \(|W_k(z)|\le8 e^{16k|\Im z|}\).
+Indeed \(R^k\) is the transform of a density supported in
+\([-8k,8k]\). An imaginary translation by \(iy\) multiplies this
+density by \(e^{-yv}\) at frequency \(v\), so by Plancherel
+\(\int_\R |R(u+iy)|^{2k}\,du\le e^{16k|y|}I_k\).
+Integrating near zero on \(|u|\le1/(8k)\) gives \(I_k\gg 1/k\).
+For \(\Re z\notin(1/8,1)\) and \(1/2\le u\le5/8\) we have
+\(8|z-u|\ge3\max(1,|\Re z|)\). Thus
+\[
+ |W_k(z)|\ll k\,9^{-k}\max(1,|\Re z|)^{-2k}e^{16k|\Im z|}.
+\]
+
+\smallskip\noindent\emph{Frequency isolation.}
+Set \(F(s)=m^s W_k((s-1/2-iV)/(iT))\). Multiply the logarithmic
+derivative identity by \(F(s)\) and integrate in \(t\) over \(\R\).
+This is legitimate term by term. For the subtracted fractions,
+the sum of absolute values is \(O_A((2+|t|)\log(2+|t|))\).
+For \(\mathcal Z\) split at \(|\rho|=4+2|t|\), using the local
+count inside and \(O(|t|/|2-\rho|^2)\) outside. For
+\(\mathcal G\) use \(|s-\rho|\ge2-\Re\rho\).
+On the series side \(\int_\R F(s)n^{-s}\,dt\) equals \(T\)
+if \(n=m\) and zero for every other positive integer \(n\).
+Indeed translate the line to \(\Re s=1/2\) and use
+\[
+ T|\log(m/n)|\ge T\log(1+1/m)>3T/(4m)\ge16k\qquad (n\ne m).
+\]
+This includes constants. Each fraction \(1/(s-\rho)\) contributes
+\(2\pi F(\rho)\) by closing the \(t\)-contour above, since
+\(b>16k/T\). Indeed, on large upper semicircles the sine formula
+gives \(F(2+it)\ll_{m,k,V,T}|t|^{-2k}e^{-(b-16k/T)\Im t}\).
+Consequently
+\begin{equation}\label{eq:explicit}
+ -Tb\,c_m=2\pi\left(\sum_{\mathcal Z} F(\rho)
+          +\sum_{\mathcal G} F(\rho)-\sum_{\mathcal P}F(\rho)\right).
+\end{equation}
+
+\smallskip\noindent\emph{Truncation.}
+The ordinates from \(\mathcal P,\mathcal G\) lie below \(T/8\)
+for large \(T\). In \(\mathcal G\) use \(16k/T<3b/4\) and
+\(\Re\rho<1/2\) to bound
+\[
+ m^{\Re\rho}e^{16k(1/2-\Re\rho)/T}
+    \le\sqrt m\,m^{-(1/2-\Re\rho)/4}.
+\]
+Summing the geometric tails gives
+\(O_A(m k\,9^{-k})\) for the two auxiliary sums together.
+For \(\mathcal Z\) outside \(I\) put \(u=(\Im\rho-V)/T\).
+The zeros with \(|u|\le2\) contribute
+\(O_A(m k\,9^{-k} T\log(2+V+T))\) by the unit interval count.
+In \(2^j<|u|\le2^{j+1}\), \(j\ge1\), use the same estimate with
+\(2^{j+1}T\) in the count and an extra \(2^{-2kj}\) from the weight.
+This is summable with the same bound. Reflection under \(J\)
+now identifies the retained terms after division by \(-Tb\)
+with \eqref{eq:window} for exact data.
+
+\smallskip\noindent\emph{Perturbations.}
+Write \(h(x)=m^x W_k((\gamma-V-ix)/T)\).
+For real \(|x|\le1/2\) the bound on \(W_k\) and Cauchy's formula
+on a circle of radius \(1/b\) give
+\(|h^{(j)}(x)|\ll b^j m^x\) for \(j=0,1,2\), uniformly since
+\(16k/T\le3/(4m)\). Thus an unmatched summand inside the outer
+sum in \eqref{eq:window} costs \(O(\sqrt m)\).
+Its ordinate derivative is \(O(b\sqrt m)\), using
+\(\partial_\gamma h=i(h'-bh)\). For \(x=\sqrt y>0\) the derivative
+of the average in \(y\) is bounded by
+\[
+ \left|\frac{h'(x)-h'(-x)}{4x}\right|
+ \ll \frac{b^2}{x}\int_{-x}^x m^u\,du
+ \ll b\sqrt m ,
+\]
+since \(\sinh(bx)/x\) increases up to \(x=1/2\).
+The average is analytic in \(y\) at zero. Restoring the prefactor
+gives the two error terms in \eqref{eq:uniform}.
+
+For the first simultaneous estimate use \(1-3\log9<-5\).
+For the second, \(\log(mk\log(2+V+T))=o(T^\eta)\) uniformly in
+the range, whereas \(k\log9\) is of order \(T^\eta\).
+For any fixed integer \(M\ge2\) put \(k=\lfloor3T/(64M)\rfloor\).
+For \(m\le M\) the first term is
+\(O_{M,c}(\log(2+V+T)e^{-cT/M})\) for every \(0<c<3\log9/64\).
+It tends to zero under the stated condition. Taking limits gives
+all coefficients and hence the unique meromorphic continuation of
+the full finite function. At each rational prime
+\[
+ \exp\left(-\sum_{j\ge1}c_{p^j}X^j\right)
+   =\prod_{v\mid p}P_{A,v}(X^{f_v})
+\]
+as formal series by unique factorization. Apply
+Theorem~\ref{thm:recovery} and Corollary~\ref{cor:unique}
+with \(S=\varnothing\) to finish.
+\end{proof}
+
+The matching is made \emph{after} assigning multiplicities.
+Moving a reflected pair to two entries on the line at the same
+ordinate costs twice its squared horizontal distance. Using only
+one entry may lose a multiplicity. The bound concerns absolute
+errors in logarithmic coefficients. It gives no estimate on the
+sensitivity of polynomial roots. A fixed nonzero polynomial
+multiplier, including \(Q_A\), has no effect in sufficiently high
+intervals. In particular one can use the zeros of \(H_A^S\) itself.
+
+\paragraph{Separating two functions.}
+If \(\Lambda_A\ne\Lambda_{A'}\), choose an integer \(m\) where
+\(c_m\ne c'_m\), possible by the last step of the proof.
+For any fixed \(\lambda>64m/(3\log9)\), in every interval \(I\)
+as above with \(T\) sufficiently large in terms of \(A,A',m,\lambda\) and
+\(T\ge\lambda\log\log(3+V)\), \emph{every} matching of their two
+lists satisfies
+\[
+                     D+U\gg_{A,A',m}T .
+\]
+Indeed take \(M=m\) and \(m/\lambda<c<3\log9/64\) in the proof.
+Since \(\log(2+V+T)\le e^{T/\lambda}+\log(1+T)\), the truncation
+error is \(o(1)\). Apply \eqref{eq:uniform} to the second list both
+as exact data for \(A'\) and as perturbed data for \(A\). The fixed
+nonzero coefficient difference gives the bound. The double logarithm
+also occurs in Srinivas's theorem \cite[p.~202]{Srinivas} on gaps
+between zeros of unequal multiplicity for two Selberg class functions.
+That theorem specifies a direction for the multiplicity inequality
+under a degree ordering. Our bound is symmetric and allows movement
+of the zeros.
+
+\begin{corollary}[Recovering the deletion]\label{cor:missing}
+Suppose a locally finite integer divisor \(d_0\) differs from
+\(h=m_{H_A^S}\) by total absolute multiplicity \(o(R)\) in
+\(|s|\le R\). It determines \(H_A^S\) and the omitted polynomials
+\eqref{eq:group} as well as the completion.
+\end{corollary}
+\begin{proof}
+Use the positive part of \(d_0\) in \(1/2\le\Re s\le1\) and the
+intervals with \(V=0\) for Theorem~\ref{thm:one}. The polynomial
+\(Q_A\) changes only finitely many orders. Taking positive parts
+cannot increase discrepancies and the duplication costs at most
+a factor of two.
+For fixed \(p,z\), use \((d_0(z_k)-d_0(Jz_k))_+\) in
+\eqref{eq:period}, \(1\le k\le N\). Both progressions lie in
+a disk of radius \(O_{p,z}(N+1)\). Only \(o(N)\) samples can
+be changed, by integrality. Hence their median is eventually
+\(b_p(z)\). Now multiply \(L_f\) by the recovered inverse factors.
+\end{proof}
+The linear scale already permits ambiguity. The divisors of
+\(\zeta(s)\) and \((1-p^{-s})\zeta(s)\) differ by one vertical
+progression, with total discrepancy \(R\log p/\pi+O(1)\).
+Their completions coincide.

@@ -1,5 +1,10 @@
 # Release notes
 
+## v0.3 · Recovering standard L-functions from zeros of partial Euler products (candidate)
+
+- [18-page research candidate](output/pdf/GLn-v0.3-candidate.pdf), [source and reproducible checks](paper/v03/README.md).
+- Theorem 6 concerns recovery of scalar data from one-sided zeros and multiplicities. Theorem 8 deduces a completion statement under the partial-product inputs. A separate extension assumes fixed-prime period exclusion (Hypothesis 9).
+- Pre-release for independent mathematical review; no independent human referee, new Lean verification, or unconditional reconstruction of GRH. The previous release and collaboration material are retained.
 ## v0.2 · Four steps for one orthogonality test
 
 - [Short note](output/pdf/four-steps.pdf), 8 pages. Four unequal polarization increments, a unit-coefficient argument by common scaling, and a sharp margin for the displayed cost estimates.

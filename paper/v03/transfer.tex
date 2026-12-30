@@ -1,0 +1,120 @@
+% Adapted from std:partial and std:unitary, with the published hypotheses.
+\section{From a zero-free half-plane to a line}\label{sec:transfer}
+
+\begin{theorem}[Conditional completion]\label{thm:transfer}
+For each constituent \(\pi\) of a unitary sum \(A\), assume that
+for some finite \(S_\pi\) containing its ramified finite places,
+\begin{equation}\label{eq:P}
+ (s-1-i t_\pi)^{k_\pi}H_\pi^{S_\pi}(s)
+ \quad\text{extends to an entire function nonzero on }\Re s>1/2 ,
+\end{equation}
+where \(t_\pi\in\R\), \(k_\pi\in\{0,1\}\), and \(k_\pi=0\) in
+rank at least two.
+Then every zero of \(\Xi_A\) and every zero of \(\Lambda_A\) has real
+part \(1/2\), with identical multiplicities. For every \(\tau\in\R\),
+\begin{equation}\label{eq:poles}
+ m_{\Lambda_A}(i\tau)=m_{\Lambda_A}(1+i\tau)=-\mult_{T_A}(\tau).
+\end{equation}
+These are the only possible poles. For \(x\in\R\) set \(A[x]=\boxplus_j
+\pi_j[x]\). Then
+\begin{align}
+ \Lambda_{A[x]}(s)&=\Lambda_A(s+x),&
+ \Xi_{A[x]}(s)&=B_A(s+x)\Lambda_{A[x]}(s)=\Xi_A(s+x),\label{eq:twist}\\
+ \Xi_{A[x]}(s)&=W_A C_A^{1/2-(s+x)}\Xi_{A^\vee[-x]}(1-s).
+ \label{eq:tfe}
+\end{align}
+The zero line moves to \(\Re s=1/2-x\), and the poles to
+\(-x+i\tau,1-x+i\tau\) with their multiplicities unchanged.
+\end{theorem}
+\begin{proof}
+In rank one the finite Hecke function has a pole only for
+\(\pi=\nu^{-i\tau}\), then a simple one at \(1+i\tau\).
+A ramified character has local factor \(1\), and a deleted unramified
+inverse factor has zeros only on \(\Re s=0\). Thus in the norm case
+entireness forces \(k_\pi=1,\ t_\pi=\tau\). Otherwise \(k_\pi=1\)
+would introduce a forbidden zero, so \(k_\pi=0\) and \(t_\pi\) is
+immaterial. This identifies the multiplier in \eqref{eq:P} as \(Q_\pi\).
+
+On \(\Re s>1/2\), use the identity
+\[
+ D_\pi(s)\big(Q_\pi H_\pi^{S_\pi}\big)(s)
+       =\Xi_\pi(s)E_\pi^{S_\pi}(s).
+\]
+The left side is nonzero and both factors on the right are holomorphic.
+This proves nonvanishing of \(\Xi_\pi\) there, including at every
+cancelled right pole. This implication uses only the entireness of the
+local \emph{inverses}. In particular it requires no local exponent
+bound in higher rank once \eqref{eq:P} is given. Conjugation gives
+the same assertion for \(\Xi_{\pi^\vee}\), and \eqref{eq:fe}
+excludes a zero on the left. No independent hypothesis on the dual
+is needed.
+
+Products of these entire functions add zero orders. At either point
+of \eqref{eq:poles} \emph{every} factor \(\Xi_{\pi_j}\) is nonzero.
+Subtracting the order of \(B_A\) proves \eqref{eq:poles}. This rules
+out cancellation of a pole by a different constituent's zero.
+
+A norm twist multiplies finite roots by \(q_v^{-x}\) and adds \(x\)
+to the gamma shifts. Local conductor exponents are unchanged by an
+unramified twist. The dual is \(A^\vee[-x]\), and its translated
+polar polynomial at \(1-s\) is \(B_{A^\vee}(1-s-x)=B_A(s+x)\).
+This proves \eqref{eq:twist}--\eqref{eq:tfe}. The multiset used here
+is \(T_A\) of the unitary list \emph{before} twisting. All assertions
+include the empty sum.
+\end{proof}
+
+\paragraph{How much nonvanishing is necessary?}
+For any single finite set \(S\), \eqref{eq:clear} and strict separation
+give the equivalence
+\[
+ \Xi_A\text{ has all zeros on }\Re s=1/2
+ \quad\Longleftrightarrow\quad
+ Q_A H_A^S\ne0\text{ on }\Re s>1/2 .
+\]
+Indeed \(E_A^S/D_A\) is a unit on that half-plane and \(\Xi_A\)
+has reflected divisor. This also proves independence of \(S\).
+One can further restrict the test to \(1/2<\Re s<1\) by using
+absolute convergence and classical boundary nonvanishing
+\cite[Thm.~(1.3)]{JS} in rank at least two, and Hecke nonvanishing
+in rank one. In particular the pole counts alone are classical.
+The proof above obtains them directly from \eqref{eq:P}.
+
+\paragraph{The rank-one boundary.}
+Absorb the imaginary part of the argument in a unitary character
+\(\chi\), so the point in question is \(1\). Omit a common finite
+set \(S\) containing its ramified places. For \(\sigma>1\),
+\[
+ \zeta_K^S(\sigma)^3 |H_\chi^S(\sigma)|^4
+                        |H_{\chi^2}^S(\sigma)|\ge1,
+\]
+by \(3+4\cos y+\cos 2y=2(1+\cos y)^2\) in the logarithm.
+If \(\chi^2\ne1\), a zero at one contradicts this inequality
+as \(\sigma\downarrow1\). For nontrivial quadratic \(\chi\), a zero
+there would make \(\zeta_K^S H_\chi^S\) entire. Its Dirichlet
+coefficients are nonnegative and dominate those of \(\zeta_K^S(2s)\)
+by the local products. Taylor expansion from \(2\) to \(1/2\)
+would give convergence at \(1/2\), since after termwise
+differentiation the signs cancel and the sums interchange by
+positivity. This contradicts the zeta pole. For \(\chi=1\) the
+pole is simple and cleared exactly.
+
+\paragraph{The Euler product for a real twist.}
+On \(\Re s>1-x\), all the divisions below are legitimate and
+\(G_{A[x]}^{-1}(s)\ne0\). As an unordered product,
+\begin{equation}\label{eq:prod}
+ \prod_{v\text{ finite}}L_v(s,A[x])
+  =\frac{\Xi_{A[x]}(s)G_{A[x]}(s)^{-1}}{B_A(s+x)} .
+\end{equation}
+Absolute convergence gives the unordered limit. Under the unit-modulus
+hypothesis below this also follows directly by comparing the logarithm
+off \(S\) with \(n\sum_v\sum_{m\ge1}q_v^{-m\Re(s+x)}/m\).
+For the dual replace \(x,T_A\) by \(-x,-T_A\).
+Estimate \eqref{eq:order} applies to both entire completions.
+A general cuspidal representation of rank \(r\) is a
+single such twist. Indeed the modulus of its central character is
+trivial on the compact norm-one idèle classes, hence equals
+\(\nu^{rx}\) for a unique real \(x\). Twisting by \(-x\) gives
+unitary central character and a unitary realization in the cuspidal
+spectrum. The hypothesis is on this unitary representative.
+
+\input{published.tex}
