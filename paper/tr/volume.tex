@@ -1,0 +1,441 @@
+\subsection{Entry and exit in the numerical ring}
+\label{tr:volume}
+
+We now work at a fixed symmetric level \(M\) divisible by
+\(M_E\). The degree \eqref{tr:chartdegree} is defined using
+tame extensions of \(a=a_U,\ b=b_U\) from \(S_U\). They exist
+with polynomial approximation bounds in the chart height \(H_U\).
+Indeed one can take \(\langle K\rangle_N\) for the two basic
+cuts extending \(\chi_{j_U-1}\) and \(\chi_{j_U+2}\).
+Use \eqref{tr:sharpintegral}, Proposition~\ref{tr:basic}
+and Theorem~\ref{tr:basicintegral}, observing that the two
+step values on the passage are respectively zero and one
+and that \(q^{|j_U|}\) is polynomially bounded. Recall that
+\(A_U=[a]\), \(B_U=[b]\).
+
+\begin{proposition}\label{tr:bothpowers}
+For a clean chart and \(D_0\prec U\),
+\[
+                  Z[D_0] A_U^r= Z[D_0] B_U^r=0 .
+\]
+In particular \eqref{tr:exit} holds.
+\end{proposition}
+\begin{proof}
+Assume the sharp patch is nonempty. Write \(g=g_U\).
+By Lemma~\ref{tr:arithrigid} the rational action \(\varrho\)
+in these coordinates is fixed over this chart. Choose from
+the \(n\) coordinate columns a basis over \(E\) for this action,
+and from the coordinate rows a basis for the right action.
+There are \(r\) of each. For some integer \(m\ge1\) the
+\(\mathfrak o\)-spans contain \(m\) times all integral columns
+and all integral rows, respectively. Work on the fibre
+\eqref{tr:primefibre} of a prime \(p\nmid m M\).
+
+Let a point of a window group at an atomic time have its
+\(m\)-fold multiple in a group at an earlier atomic time.
+Then the point itself belongs to the earlier group. Indeed,
+the lifting argument in Lemma~\ref{tr:rigid} with \(m\)
+in place of the index gives exactly this assertion.
+It follows that
+\[
+       a=\max\{t_i:e_i\ \text{among the selected columns}\},
+\]
+where \(t_i\) denotes the first time of the \(i\)-th marked
+column. As soon as these columns have occurred, the subgroup
+is stable under \(\mathfrak o\), so contains all \(m\)-fold
+multiples by \eqref{tr:framefinite} and cleanness. Thus all
+points are present. The first vanishing follows by
+Lemma~\ref{tr:arrival} and Theorem~\ref{tr:sloperule}(ii),
+using \(r\) copies of \(a\).
+
+For the second vanishing, form the subgroup
+\[
+       L_b=\{v\in\trR^n:(Mg v,0)
+                      \ \text{belongs to the window image of } H_b\}.
+\]
+Use the core at the terminal endpoint as in
+Lemma~\ref{tr:arrival}. On the passage the corresponding subgroup
+is \(\trZ^n\), by invertibility of the mark modulo \(M^2\).
+At exit \(L_b\) strictly contains \(\trZ^n\). In fact, from a
+new point subtract an old one with the same residue.
+Moreover \(L_b\) is stable under \(\varrho(\mathfrak o)\).
+If all selected rows had integral values on \(L_b\), one would
+have \(m L_b\subset\trZ^n\). This is impossible in the terminal
+case because \(L_b\) then contains a real line. In the atomic
+case it would give \(L_b=\trZ^n\) by the lifting argument above.
+
+Fix a sharp coordinate \(g_*\) of this chart. For each selected
+row \(e_i^t\) choose a smooth nonnegative real bump \(\gamma_i\)
+supported in
+\(\{|M g_*^t\xi-e_i|<1/2\}\) and equal to one for distance
+\(\le1/4\). Uniformly in \(g\), this bump takes value one at
+\(\xi_i=g^{-t}e_i/M\), and no other \(\xi\) in its support has
+\(Mg^t\xi\) integral. Indeed
+\(\|g^{-1}\|_{\rm op},\|g_*^{-1}\|_{\rm op}\le\sqrt{2H_U}\)
+and \(\|g-g_*\|_{\rm op}\le2n r_{H_U}\), so each of
+\(g^t g_*^{-t},g_*^t g^{-t}\) differs from the identity by
+less than \(1/10\) in operator norm.
+Take the fixed test
+\[
+       \psi_i=F\big(\gamma_i\,{\bf1}_{M^{-1}\widehat{\trZ}^{\,n}}\big).
+\]
+It has integral zero. On the passage \(s_U(\psi_i)=\delta_U\)
+by Poisson summation. Explicitly the finite transform is
+\(M^n{\bf1}_{M\widehat{\trZ}^{\,n}}\), so only real vectors in
+\(Mg\trZ^n\) contribute and the dual sum of \(\gamma_i\)
+is one.
+
+If \(e_i^t\) has a nonintegral value on \(L_b\), then
+\(F\psi_i\) vanishes on \(H_b^\perp\). Indeed, an annihilating
+point with finite part in \(M^{-1}\widehat{\trZ}^{\,n}\)
+must satisfy \(\langle Mg v,\xi\rangle\in\trZ\) for all
+\(v\in L_b\). Taking \(v\in\trZ^n\) first forces
+\(Mg^t\xi\) integral, and taking the offending \(v\) excludes
+both \(\xi_i\) and \(-\xi_i\). This also takes care of even
+projection in \(F^2\).
+All contributions beyond \(b\) in \eqref{tr:whole} vanish
+by \eqref{tr:annihilator}, including any terminal contribution.
+By \eqref{tr:affine} we conclude
+\[
+       b=\frac{1}{\delta_U}\left(
+         G_c(\psi_i)+\sum_{\lambda\ne0}\psi_i(x_\lambda)t_\lambda
+                           \right).
+\]
+For each of the \(r\) choices of \(i\) the right hand side
+is locally trivial on the sharp patch. At least one of the
+equalities holds at each point of the chosen fibre. This proves
+the second vanishing by Theorem~\ref{tr:sloperule}(ii).
+\end{proof}
+
+\subsection{A positive degree on each chart}
+
+For \(S\subset S_U\), say a real tame \(u\) is nef on \(S\)
+if some convex \(Y\), locally trivial on \(S\), makes \(u+Y\)
+convex. The definition is closed under addition, positive
+scaling and finite maxima. For maxima add the sum of all the
+auxiliary \(Y\)'s. We also use the term for restrictions
+admitting such an extension.
+If \(D_0\prec U\) is nonnegative on the chosen prime fibre
+and vanishes there off \(S\), then
+\begin{equation}\label{tr:localpositive}
+        N\left(Z[D_0]\prod_{i=1}^{2r-2}[u_i]\right)\ge0
+                       \qquad (u_i\text{ nef on }S).
+\end{equation}
+Indeed, replace \(D_0\) by its positive part by support,
+and \(u_i\) by a convex representative by support and
+Theorem~\ref{tr:sloperule}(i). Use the convex representative
+\(z_p/\log p\) of \(Z\). This proves the claim by positivity.
+In particular we can compare degrees by pointwise inequalities
+in the \(D_0\) slot on that fibre.
+
+On a clean sharp patch the times \(a,-b\) are nef.
+For \(-b\) this is Lemma~\ref{tr:arrival}, and for \(a\)
+use the maximum of the times of \emph{all} the marked columns.
+These times are negatives of locally trivial convex functions,
+so each is nef on the patch. Thus
+\begin{equation}\label{tr:degreeorder}
+        \mathcal D_U(D_0):=(-1)^{r-1}d_U(D_0)
+        =N\big(Z[D_0](A_U(-B_U))^{r-1}\big)
+\end{equation}
+is positive on functions nonnegative on \(S_U\).
+There is a fixed polynomial bound for \(\mathcal D_U(\tau_U)\),
+by the preceding choice of representatives for \(a,b\),
+Corollary~\ref{tr:chartintegrals}, Lemma~\ref{tr:locality}
+and continuity of multiplication and degree. In particular
+for any complex representative \(D_U\) as in
+\S\ref{tr:computing} we have
+\begin{equation}\label{tr:degreebound}
+       |d_U(D_U)|\le\mathcal D_U(\tau_U)
+                   \sup_{S_U\cap\{\tau_U>0\}}|f_U|.
+\end{equation}
+Take a real part after rotation and use comparison.
+Empty suprema on the right are taken as zero.
+
+\begin{lemma}[Majorizing the units]\label{tr:majorant}
+Given a finite maximum \(H\) of units, choose a sufficiently
+large prime \(p\), depending on \(H\) and \(U\). On each
+sufficiently small set \(S\) of the sharp patch, measured by
+the diameter of the real matrix coordinate, there is a tame \(v\)
+nef on \(S\) such that
+\[
+                     H+v\le0
+\]
+on the part of \(S\) over \(p\).
+\end{lemma}
+\begin{proof}
+It is enough to majorize the absolute values of the separate
+units and add the bounds. By \eqref{tr:balanceprojection}
+and \eqref{tr:scaleG} write a unit as \(G_c(f)\) with
+\(f\in\mathcal X\) supported in the integral finite window.
+Indeed, for an initial test at level \(q_0\), after projection
+substitute \(x/q_0\) for \(x\).
+Thus \(Ff(0,\xi_f)=0\) for every integral \(\xi_f\).
+
+For a point of \(H_a^\perp\) with integral finite part,
+the real part \(\xi\) satisfies \(Mg^t\xi\in\trZ^n\).
+In particular there is a uniform \(\rho>0\) such that
+\(|\xi|\le\rho\) forces \(\xi=0\).
+Choose an even real bump \(\beta\) supported in that ball
+with \(\beta(0)=1\), and put
+\(\psi=F(\beta\,{\bf1}_{\widehat{\trZ}^{\,n}})\).
+Choose a test \(P\) such that, writing \(u\) for the real variable,
+\[
+ P\ge |f|+|u|\,|\psi|,\qquad FP\ge |Ff|,\qquad
+            P\text{ is supported in the integral finite window}.
+\]
+For existence, every bounded nonnegative real function decreasing
+faster than every inverse power admits a nonnegative Schwartz
+majorant with nonnegative Fourier transform. Take a sum of
+\(e^{-\pi|2^{-j}u|^2}\) for \(j\ge0\), with coefficients
+\(e^\pi\) times the suprema on the successive shells
+\(2^{j-1}\le |u|\le 2^j\), including the whole unit ball
+for \(j=0\). This converges in Schwartz space.
+First majorize \(|f|+|u|\,|\psi|\) by such a majorant
+of the finite supremum times the integral finite indicator.
+To this add the Fourier transform of a majorant for
+\(|Ff|\) obtained in the same way with the finite indicator
+of \(q_1^{-1}\widehat{\trZ}^{\,n}\) for \(q_1\) sufficiently
+divisible. Its transform is nonnegative and supported at
+integral finite points.
+
+Let \(m=\int P\), and choose \(B\) a nonnegative compactly
+supported test at level one satisfying
+\(B\ge (m-|u|)|\psi|\). The tests
+\[
+                    \Phi_\pm=P-m\psi\pm f
+\]
+have integral zero, satisfy \(\Phi_\pm+B\ge0\) and have
+\(F\Phi_\pm\ge0\) on \(H_a^\perp\).
+For the last assertion the only possible subtraction occurs
+at \(\xi=0\) with integral finite part, where \(FP=m\)
+and \(Ff=0\).
+
+Choose \(p\) outside \(M\) and all the levels just used.
+The finer common clock agrees with the given one by
+\eqref{tr:speed}. In that finer window a nonnegative test
+has mass at least its value at zero. Hence at \(s_a=t_M^{-1}(a)\)
+\[
+  G_c(\Phi_\pm)\ge U_{s_a}(\Phi_\pm)
+       \ge (\Phi_\pm+B)(0)a-U_{s_a}(B).
+\]
+The first inequality follows from \eqref{tr:annihilator}
+and the upper limit of \(U\), the second from \eqref{tr:before}.
+By \eqref{tr:affine} we have obtained
+\[
+ |G_c(f)|\le G_c(P-m\psi)-(P-m\psi)(0)a
+                         +\sum_{\lambda\ne0}B(x_\lambda)(a-t_\lambda).
+\]
+Only a fixed finite list of indices can occur by the spacing
+bound and compact support. Replace the sum by a positive
+constant times \(\sum(b-t_\lambda)\) over that list, since
+\(t_\lambda\le a\). Replace any positive multiple of \(a\)
+on the right by the same multiple of \(b\).
+The resulting majorant is the negative of a function nef
+on \(S\) once \(S\) is small enough for Lemma~\ref{tr:arrival}
+to apply to the finite list. The Green term itself is a unit.
+\end{proof}
+
+\begin{proposition}[Strict positivity near a detecting chain]
+\label{tr:strict}
+Suppose \(c_0\) has property \eqref{tr:exceptional}
+and \(\tau_U(c_0)>0\) for a clean chart \(U\).
+Then \(c_0\) is sharp. For every smooth nonnegative multiplier
+\(\beta(g_U)\) positive at \(c_0\),
+\[
+                     \mathcal D_U(\beta\tau_U)>0 .
+\]
+\end{proposition}
+\begin{proof}
+Taking \(e=z\) in \eqref{tr:exceptional} and using \(Z^2=0\)
+forces \(z(c_0)=0\). Similarly \(z_m(c_0)=0\) for every
+positive integer \(m\). Suppose the claimed degree vanishes.
+We may decrease \(\beta\) to a nonnegative smooth bump still
+positive at \(c_0\), supported where the sharp weight of the
+chart is bounded below by a positive constant. Indeed this
+weight is continuous in \(g_U\) there, by the finite formula
+for \(\omega_U\), and we can use \eqref{tr:degreeorder}.
+Put \(k=2r-2\), \(l=a-b\), and \(\tau=\tau_U\).
+On this smaller support in \(S_U\) one has
+\[
+                \tau\le -l\le C\tau.
+\]
+By \eqref{tr:exceptional} choose a finite maximum \(H\) with
+\(N(Z[\beta\tau][H]^k)\ne0\).
+Choose \(p\) as in Lemma~\ref{tr:majorant}. Write \(\beta\)
+as a finite sum of nonnegative smooth functions \(\psi\)
+supported in sets of the diameter prescribed by that lemma,
+using a partition of unity in the real coordinate.
+For every summand \(\mathcal D_U(\psi\tau)=0\) by comparison.
+Thus
+\begin{equation}\label{tr:vanishstart}
+                     N(Z[\psi\tau][l]^k)=0
+\end{equation}
+by Proposition~\ref{tr:bothpowers} and the binomial expansion.
+
+Fix one summand, and take \(S\) to be the part of \(S_U\)
+on its support over \(p\). Suppose \(u\) is nef on \(S\)
+and \(J l\le u\le0\) there, for some \(J\ge1\).
+We claim
+\[
+              N(Z[\psi\tau][u]^i[l]^{k-i})=0
+                          \qquad(0\le i\le k).
+\]
+Indeed \eqref{tr:vanishstart} starts induction.
+Clip \(u,l\) at \(JC\tau\), producing \(u',l'\prec U\)
+agreeing with them on \(S\). Given the claim for \(i<k\),
+replace \(\psi\tau\) by \(\psi u'\) and retain zero, by
+\eqref{tr:localpositive}, since \(l,u\) are nef there and
+\(|u'|\le JC\tau\). Now
+\[
+             Z[\psi u'][l]=Z[\psi l'][u].
+\]
+To see this, first clip the second factors by support, use
+Theorem~\ref{tr:sloperule}(i) to transfer \(\psi\) between
+the clipped factors and undo clipping by support. Since
+\(\tau\le -l'\) on \(S\), comparison gives the next induction
+step.
+
+Let \(v\) be given by Lemma~\ref{tr:majorant} on this piece,
+and take \(u=\max(H+v,J l)\), which is nef on \(S\) and
+satisfies the preceding bounds. For \(\epsilon>0\) put
+\[
+                  D_\epsilon=(\psi\tau-\epsilon h)_+.
+\]
+By the case \(i=k\) and comparison, \(N(Z[D_\epsilon][u]^k)=0\).
+On the part of \(S\) where \(D_\epsilon>0\) we can arrange
+\(u=H+v\) by taking \(J\) large enough, since there
+\(h\le\epsilon^{-1}\|\psi\|_\infty(-l)\).
+Expand \([H+v]^k\). Each term has nonnegative degree with
+\(Z[D_\epsilon]\) by \eqref{tr:localpositive}, so
+\(N(Z[D_\epsilon][H]^k)=0\).
+The difference on replacing \(D_\epsilon\) by \(\psi\tau\)
+is between zero and \(\epsilon N(Z[h][H]^k)\) by global
+positivity. Letting \(\epsilon\) tend to zero and summing the
+partition contradicts the choice of \(H\).
+\end{proof}
+
+\begin{lemma}\label{tr:allframes}
+Every \(g_0\in G\) is represented at a sharp point of positive
+chart time having property \eqref{tr:exceptional}.
+\end{lemma}
+\begin{proof}
+Take \(c_0\) in the tube as in Proposition~\ref{tr:setting}.
+The same argument as in Proposition~\ref{tr:strict} shows
+\(z(c_0)=z_d(c_0)=0\) for every \(d\ge1\).
+For any such \(d\) the displacement
+\(t_1(\sigma_d s)-t_1(s)\) is nonpositive and nondecreasing
+on the atomic interval. Indeed \(dK_1\subset K_1\) and scaling
+transports interval measures. Its limit at the lower end is
+\(-A_{c_0}(d)=0\) by the proof of Lemma~\ref{tr:clock}.
+Hence every \(\sigma_d\) fixes every atomic time.
+The corresponding groups are rational subspaces with
+no nonzero purely finite members, by the disjoint-copy argument
+of that lemma now applied at every prime.
+
+At an atomic parameter of full rank the group therefore has
+the form
+\[
+                 H=(g,l)\trQ^n,\qquad
+        g\in\trG_n(\trR),\quad l\in\trG_n(\widehat{\trZ}).
+\]
+Indeed take a basis of the level-one projected lattice and
+its unique lifts. These span by clearing finite denominators,
+rational divisibility and injectivity of the real projection.
+The finite matrix is integral, and any dependence of its
+columns modulo a prime contradicts the basis property by
+division by that prime. Since \(H\) is an \(E\)-space by
+Proposition~\ref{tr:place} and rational divisibility, a rational
+change to an \(E\)-basis in restriction of scalars gives
+\(H=g_1\trQ^n\) for some \(g_1\in G\).
+
+Property \eqref{tr:exceptional} is preserved under every
+\(B\in G\). Apply it to \(B^* e\) and transport the resulting
+maximum by \(B^{-1}\), using \eqref{tr:actiondegree},
+\eqref{tr:transport} and invariance of \(Z\).
+The translate \(g_0g_1^{-1}c_0\) consequently has that property
+and has group \(g_0\trQ^n\) at the chosen parameter. Choose
+a rational basis making the finite matrix integral invertible
+as in \S\ref{tr:places}. The window lattice is then clean
+and represents \(g_0\). Some chart has positive weight there,
+hence positive time by Lemma~\ref{tr:unique}.
+\end{proof}
+
+\begin{theorem}[The signed functional]\label{tr:functional}
+The functional \(I\) on the domain specified in
+\S\ref{tr:computing} has properties (i) and (ii) stated before
+Proposition~\ref{tr:recurrence}, with the decay hypothesis
+in (i) specified in \S\ref{tr:computing}. More generally (i)
+holds for \(B\in G\) with integral invertible finite matrix,
+in the form
+\[
+     \Phi'(Bg)=c\,\Phi(g)\quad\Longrightarrow\quad
+                        I(\Phi')=v(B)^r c\, I(\Phi).
+\]
+\end{theorem}
+\begin{proof}
+For (ii), divide by the nonzero constant to reduce to
+\(\Phi\ge0\). Every \((-1)^{r-1}d_U(D_U)\) is then
+nonnegative by \eqref{tr:degreeorder} and support.
+Choose \(g_0\) where \(\Phi(g_0)>0\), then \(U\) and a detecting
+point as in Lemma~\ref{tr:allframes}. By continuity on the
+chart take a small smooth nonnegative bump \(\beta\) in
+the real coordinate, positive at this point and bounded by
+\(\trre f_U\) on sharp points of positive time.
+Proposition~\ref{tr:strict} and comparison give a strictly
+positive summand.
+
+For (i) we explain how to partition the transported degree,
+since the charts need not be carried to one another.
+For clean \(U,V\) let \(w_{UV}\) on \(S_U\) be the weight
+of \(V\) on the lattice obtained by acting by \(B\) on the
+lattice of \(U\). The action is well defined in the window
+by the hypothesis at finite places. Define \(w'_{VU}\)
+analogously for \(B^{-1}\). These are multipliers. In fact on
+the compact set of sharp real coordinates only finitely many
+changes of basis can place the transformed matrix in the
+specified box, by the bounds on matrix and inverse. Thus
+the weight is smooth on a neighbourhood there by the finite
+sum formula and smooth extension by zero. For fixed \(U\)
+only polynomially many \(V\) occur, and \(H_V\ll_B H_U\).
+Indeed the image lattice has a frame of height \(O_B(H_U)\)
+and the partition is complete up to twice that height.
+The same facts hold for the inverse.
+
+The action sends sharp groups bijectively to the transformed
+groups, preserving the lengths of clock intervals because
+\(B K_M=K_M\). The clock itself changes by
+\[
+                t_M^{Bc_1}(s)=t_M^{c_1}(s)
+                          -G_{c_1}(o(B\,\cdot)).
+\]
+Indeed \(U_s^{Bc_1}(o)-U_s^{c_1}(o(B\,\cdot))\) is constant
+in \(s\), determined at the upper end by the two Green values,
+and at the lower end use \eqref{tr:clockeq}.
+On an overlap the two passage endpoints are therefore
+shifted by the same unit and
+\[
+        (w'_{VU}\tau_V)(Bc_1)
+                      =(w_{UV}\tau_U)(c_1).
+\]
+Both sides are the common passage length times the two weights.
+Every representative \(g\) on the first patch gives \(Bg\)
+on the second. By \eqref{tr:actiondegree} and support,
+\begin{equation}\label{tr:pairmove}
+        d_V(w'_{VU}D'_V)= v(B)^r c\,d_U(w_{UV}D_U).
+\end{equation}
+In detail, the pullback of the first divisor on the left
+agrees on sharp chains with \(c\,w_{UV}D_U\), including zero
+off the overlap. Wherever it is nonzero we can replace the
+pulled back endpoint functions by the two endpoints of \(U\)
+minus the displayed unit. Units disappear from classes.
+
+For each \(V\) the weights \(w'_{VU}\) sum to one on its
+sharp patch. By \eqref{tr:degreebound} and rapid decay of
+\(\Phi'\) in \(H_V\), the absolute sum on the left of
+\eqref{tr:pairmove} is finite, even after allowing for the
+polynomial bounds on the numbers of charts of bounded height
+and on the number of terms per \(V\). If \(c\ne0\), rearrange
+and sum over \(V\) first on the right using the corresponding
+partition there. If \(c=0\) every term on the left is zero.
+This proves the formula. Taking \(B=\rho(a)\) gives (i).
+\end{proof}

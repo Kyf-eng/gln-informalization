@@ -1,0 +1,341 @@
+\subsection{An approximation with a fixed polarization index}
+\label{tr:fixed}
+
+Consider the condition on \(t_*\) in \ref{tr:xa}. Given an
+arbitrarily large \(T\) we need agreement on the sharp part
+of \(S_T\). The price of using Theorem~\ref{tr:ample} directly
+would be a stay of height increasing with \(T\) in the
+polarization. Instead we express a smooth cut as a superposition
+of functions \((\lambda-x)_+\). On a sharp chain, the integral
+of such a function of the mass is computed by minimizing a
+primitive. There is a convex divisor which computes this
+minimum up to negligible error. Its value near a central time
+is determined, up to a fixed tubular bound, by the slope change
+of the primitive at that time. This fact will separate the two
+height exponents. We use an integral of convex divisors below
+in place of finite piecewise linear interpolants.
+
+Throughout use the base window \((M,M)\).
+For \(\rho\ge1\) take the nonnegative test
+\[
+           \phi=(M\rho)^{-n}P_{M,\rho}(\psi),
+\]
+where \(\psi=\widehat b_0\) as in \S\ref{tr:dictionary}.
+For a time in \(I_M\) use the atoms and first times of
+\S\ref{tr:entry}, and put
+\begin{align*}
+       \theta(t)&=\phi(0)+\sum_{a\ne0,\ t_a\le t}\phi_a,\\
+       V_*(t)&=\phi(0)t+\sum_{a\ne0}\phi_a(t-t_a)_+ .
+\end{align*}
+Thus \(V_*\) is convex as a function of time, and
+\(\theta\) is its right derivative. Indeed the sums converge
+locally uniformly by moderateness at each fixed time,
+Proposition~\ref{tr:early} and packing, using the atoms
+up to the right endpoint of a larger compact subinterval.
+On sharp chains \(\theta(t)=m_{M,t}(\phi)\).
+
+\begin{lemma}[Averages and successive minima]\label{tr:avgmin}
+There is a fixed \(C\ge1\) with the following properties.
+Suppose \(S\ge2\), \(\rho\ge S^C\), and write \(E(H)=E_{M,M}(H)\).
+Then \(\phi(0)<1/4\).
+\begin{enumerate}[label=(\roman*)]
+\item On a sharp chain meeting height \(S\), at all times,
+\[
+      \chi(\theta(t))=\chi(\delta_t).
+\]
+Moreover \(\theta(t)<2\) implies moderation at \(S^C\).
+\item If \(\tau\) is central at \(S\), then
+\[
+\begin{aligned}
+ t\le\tau,\quad \theta(t)>1/2
+       &\ \Longrightarrow\ \tau-t\le E(S^C),\\
+ s(t)\le1,\quad\theta(t)<2
+       &\ \Longrightarrow\ t-\tau\le \rho z+E(S^C).
+\end{aligned}
+\]
+Here \(s(t)\) denotes spread.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write \(\lambda_i\) for the successive minima of \(Q^{1/2}\)
+in the ball at a given time. Put \(\lambda_i=\infty\) for
+indices beyond its rank. We first give two counting estimates.
+All constants may depend on \(M,n,b_0\). For a fixed
+sufficiently large exponent \(A\), if
+\(\lambda_1\ge S^{-A}\) then
+\begin{equation}\label{tr:countup}
+      \theta(t)\ll S^{A(n-1)}(\rho^{-1}+\lambda_n^{-1}).
+\end{equation}
+Indeed a point counted in the sum with \(|u_a|\le L\),
+\(L\ge1\), has \(Q[k]^{1/2}\le M(1+L)\) since
+\(B_t[k/M]\le1\) for a blurred point already entered.
+A reduced basis as in Lemma~\ref{tr:heights} bounds their
+number by \(C_M\prod_j(1+L/\lambda_j)\), with torsion included.
+Use \(L=\rho,2\rho,\ldots,2^b\rho,\ldots\) and the Schwartz
+decay of \(\psi\). Choose \(A\) so that moderation at \(S\)
+implies this spacing and spanning at \(S\) implies
+\(\lambda_n\le S^A\).
+
+In the other direction suppose \(s(t)\le1\) and examine
+the minima at \(t'=t-\rho z\). If \(\lambda_n\le S^A\)
+there and \(\rho\) exceeds a sufficiently large fixed power
+of \(S\), then
+\begin{equation}\label{tr:countdown}
+          \theta(t)\gg\prod_{j=1}^n\lambda_j^{-1}.
+\end{equation}
+Use independent vectors realizing the minima, with integer
+coefficients of absolute value at most \(c\rho/\lambda_j\).
+For fixed small \(c>0\) their sums give distinct addresses
+or distinct indices with real part of norm at most \(C c\rho\).
+Indeed \(B_{t'}[k/M]+|gk/M|^2\le2Q_{t'}[k/M]\).
+In the blurred case the damping form for these sums at \(t\)
+is bounded by \(C^2 c^2\rho^2 e^{-2\rho}\le1\).
+On a sharp chain take one lift per index. All are counted,
+and \(\psi\) has a positive lower bound on the requisite
+neighbourhood of zero.
+
+Consequently for some \(B>A\), and \(\rho\) sufficiently
+large polynomially in \(S\), the following hold. At a time
+with \(\lambda_1\ge S^{-A}\) but \(\lambda_n>S^B\),
+both \(\theta(t)\) and \(\delta_t\) are at most \(1/2\),
+using Minkowski for the latter quantity. If \(s(t)\le1\)
+and \(\theta(t)<2\), then at \(t-\rho z\) either
+\(\lambda_n>S^A\) or \(\lambda_1\ge S^{-B}\).
+
+On a sharp chain meeting height \(S\), before a chosen
+reference time of that height we have the spacing bound
+with \(A\), and afterwards the spanning bound with \(A\).
+Whenever \(\lambda_n\le S^B\), Poisson summation gives
+\[
+        \theta(t)=\delta_t\sum_{l\in\trZ^n}
+                    b_0(M\rho g^{-t}l)=\delta_t
+\]
+for \(M\rho>S^B\). In fact a nonzero \(g^{-t}l\) pairs
+nontrivially and integrally with one of the \(n\) independent
+vectors of length at most \(S^B\) in \(g\trZ^n\).
+This proves (i) by the two consequences just established.
+
+For (ii), the first condition forces \(\lambda_n\le S^B\)
+at \(t\) by spacing from \(\tau\). Throughout \([t,\tau]\)
+we therefore have a height bound \(S^C\) by monotonicity
+and Lemma~\ref{tr:heights}. In the second condition assume
+\(t'=t-\rho z>\tau\). If \(\tau\) is spanning we have
+\(\lambda_n\le S^A\) throughout \([\tau,t']\) and the
+spacing bound with \(B\) at \(t'\), giving the estimate in
+the same way. If centrality is due only to spread, then
+\(s(\tau)\ge S^{-1/2}\) and exponential growth precludes
+\(s(t)\le1\). A single sufficiently large \(C\) works for
+all these requirements.
+\end{proof}
+
+\begin{lemma}[The minimum as a convex divisor]\label{tr:minconv}
+Assume \(\rho=\rho_i\ge1\) is polynomially bounded,
+\(\phi(0)<1/4\). For any sufficiently large polynomial
+\(X\ge i\rho\) there is a choice of \(y=y(c)\in I_M\)
+and, for \(1/2\le\lambda\le2\), convex divisors \(H_\lambda\)
+of uniformly polynomial size, continuous in \(\lambda\) for
+\(|\cdot|_h\), such that
+\begin{align}
+  s(y)&\le1,\qquad |y|\le C i^C h,\nonumber\\
+  t&\le y+O_{\rm pol}(z)+O_{\rm rap}(h)
+                      \quad\text{at every \(X\)-moderate time},
+                         \label{tr:minlate}\\
+  H_\lambda&=\min_{v\le y}\{V_*(v)-\lambda v\}
+                             +O_{\rm pol}(z)+O_{\rm rap}(h).
+                         \label{tr:minimum}
+\end{align}
+The ball at \(y\) is moderate at a polynomial radius.
+\end{lemma}
+\begin{proof}
+Put \(\epsilon=e^{-X}\), \(w=1/(4X)\), and take the shell
+of Lemma~\ref{tr:shell} after enlarging the denominator to
+\(6M\). The clock and \(T_w\) do not change. The function
+\(y_0=L_{1,\epsilon}(w)\) has convex negative.
+By \eqref{tr:shelltime}
+\[
+ c_\epsilon(T_{2w})-Cz\le y_0\le
+             c_\epsilon(T_w)+Cz+C(1+X)\epsilon h .
+\]
+Take \(y=y_0-C'(1+X)(z+\epsilon h)\) so that
+\(y+z<c_\epsilon(T_w)\). Then \(s(y)\le\epsilon\)
+and the entered atoms at \(y\), including zero, have
+addresses separated by more than \(4\epsilon\) at equal
+residues. Otherwise their difference would contradict the
+miss until \(T_w\), since on a blurred chain its entry time is
+at most \(y+z\log2\). Also if a nonzero free vector had length
+\(\ell<w/(2M^2)\) at \(y\), multiplication by \(M^2\) would
+give a nonzero atom in the zero cell present by \(y\), a
+contradiction. Hence we have moderation at polynomial radius.
+
+For \(t\) moderate at \(X\), the earlier time
+\(t-z\log(2X^2)\) has spread at most \(2w\), and a miss of
+the \(2w\)-ball at zero until that time. Indeed any offending
+atom would have squared length at \(t\) at most
+\((2w)^2+(2X^2)^{-2}<X^{-2}\), and a nonzero atom in the
+zero cell has nonzero free index. Thus
+\(T_{2w}\ge t-z\log(2X^2)\), and passing to
+\(c_\epsilon(T_{2w})\) gives \eqref{tr:minlate}.
+Proposition~\ref{tr:early}(ii) bounds \(y\) from above.
+For the lower bound use (i) of that proposition and
+\(T_{2w}\ge T_1\) on sharp chains. On blurred chains use
+\(T_{2w}\ge T_1-z\log(2X)\) by the spread and miss rules.
+Passing to the cap costs a further \(O((1+X)z)\).
+This gives the size bounds on \(y\) and \(y_0\).
+
+Set \(k=\lambda-\phi(0)>0\). For addresses \(x\) use
+\(e(x)=e_{1,\epsilon}(x)\) in the original window.
+Define
+\begin{equation}\label{tr:combs}
+      H_\lambda=\sup_\nu
+           \left\{\sum_x\nu_x(y_0-e(x))-k y_0\right\}.
+\end{equation}
+Take all finite nonnegative weights of total mass at most
+\(k\), supported at addresses with \(|x_\infty|\le X\) and
+distance \(>2\epsilon\) from zero. Impose, at every address
+\(u\), the constraints
+\[
+              \sum_{x:\,d(x,u)\le2\epsilon}\nu_x\le\phi(u).
+\]
+These constraints are independent of the chain. Each
+expression in the supremum is convex, since the coefficient
+on \(-y_0\) is nonnegative and the probes are units.
+For fixed \(i\) the possible probes form a totally bounded
+set in \(|\cdot|_h\) by \eqref{tr:crudep} and translation
+continuity. So do sums with nonnegative coefficients of
+bounded total, by approximation from a finite net and
+boundedness of the new finite-dimensional coefficient set.
+Thus \eqref{tr:combs} is a limit of finite maxima in
+\(|\cdot|_h\), hence convex. For continuity in \(\lambda\),
+on reducing \(k\) to \(k'>0\) multiply admissible weights
+by \(k'/k\), and in the reverse direction retain the weights.
+The uniform bound for the probes at fixed \(i\) proves the
+asserted continuity.
+
+We prove \eqref{tr:minimum}. Replacing \(y_0\) in the
+braces by \(y\) costs \(O_{\rm pol}(z+\epsilon h)\).
+For \(v\le y\) the probe estimate (i) gives
+\[
+ v-e(x)\le Cz+
+   \sum_{\substack{a\ne0\\d(x,(u_a,b_a))\le2\epsilon}}
+                                            (v-t_a)_+ .
+\]
+Use the earliest entry there up to \(v\), or \(v\) if none,
+and note that the cap at \(\epsilon\) costs nothing.
+Multiply by \(\nu_x\) and sum. The constraints on \(\nu\),
+together with \((\sum\nu_x-k)(y-v)\le0\), bound the
+supremum from above by \(V_*(v)-\lambda v+O_{\rm pol}(z+\epsilon h)\).
+
+For the reverse bound take the finite set of nonzero atoms
+entered by \(y\) with \(|u_a|\le X\). For each allow a weight
+at its address up to
+\[
+             F_a=(\phi_a-2\epsilon\,p_1^\infty(\phi))_+ .
+\]
+The separation and the mean value theorem give all the local
+constraints. The discarded total
+\(\sum_{a\ne0}(\phi_a-F_a)(v-t_a)_+\), with \(F_a=0\)
+elsewhere, is \(O_{\rm rap}(h)\) uniformly for \(v\le y\).
+Use Proposition~\ref{tr:early}(iii), exponential smallness
+on the bounded region, and Schwartz decay on the tail
+\(X/\rho\ge i\), where each fixed weight in \(|u_a|\)
+costs at most a fixed power of \(\rho\).
+Fill the budget \(k\) in order of increasing entry times
+up to these individual bounds. At the time \(v\) where
+the last required weight is reached, or at \(v=y\)
+if the budget is not exhausted, the resulting weights obey
+\[
+       \sum_x\nu_x(y-t_{a(x)})-k y
+                    =\sum_a F_a(v-t_a)_+-k v .
+\]
+Indeed weights at times strictly before \(v\) are full and
+at later times zero. The term \((y-v)(\sum\nu_x-k)\)
+vanishes. By Proposition~\ref{tr:probeest}(ii)
+\(e(x)\le t_{a(x)}+C(z+\epsilon h)\).
+This proves the reverse bound.
+
+The minimum exists since \(-kv\to+\infty\) at the lower
+end and the age sum is nonnegative and continuous. It is
+bounded below by \(-ky\) and above by the value at \(y\),
+both of polynomial size by Proposition~\ref{tr:early}(iii).
+This completes the proof.
+\end{proof}
+
+\begin{proposition}\label{tr:fixedindex}
+There exists an integer \(t_*\) such that for every
+\(T\ge1\) there is a regular \(u\) relative to
+\(\trL_{t_*}\) with \(u\simeq_{S_T\cap\{z=0\}}x\).
+\end{proposition}
+\begin{proof}
+Take \(b_*,t_0,\tau\) of Proposition~\ref{tr:translate}
+for \(a=1\) and increase \(b_*\) to at least two.
+With \(C\) from Lemma~\ref{tr:avgmin} take
+\(\rho=\max(b_*,i^T)^C\), and take \(X\ge i\rho\)
+as in Lemma~\ref{tr:minconv}. On \(B_1\) we first show
+\begin{equation}\label{tr:Hfixed}
+ H_\lambda=V_{M,\tau}(\phi)-\lambda\tau
+      +O_{\rm pol}\big(z+E(b_*^C)\big)+O_{\rm rap}(h)
+\end{equation}
+uniformly for \(1/2\le\lambda\le2\).
+
+Indeed the convex function \(g(v)=V_*(v)-\lambda v\)
+has slope \(\theta(v)-\lambda\) on the right. Use
+Lemma~\ref{tr:avgmin}(ii) with \(S=b_*\).
+Up to time \(\tau-E(b_*^C)\) its slope is nonpositive
+apart from a possible endpoint. Later than
+\(\tau+\rho z+E(b_*^C)\) and up to \(y\), its slope is
+nonnegative, since \(s(y)\le1\).
+The slope everywhere is at least \(-2\), and to the left of
+\(\tau\) it is polynomially bounded by packing at \(\tau\).
+Thus the minimum over \(v\le y\) differs from \(g(\tau)\)
+by at most a polynomial times
+\(\rho z+E(b_*^C)+(\tau-y)_+\).
+For the upper estimate evaluate at \(\min(y,\tau)\).
+Use \eqref{tr:minlate} at \(\tau\) and \eqref{tr:age}
+to replace \(V_*(\tau)\) by the mass primitive. This proves
+\eqref{tr:Hfixed}.
+
+On the sharp part of \(S_T\) take instead the regularized
+integral
+\[
+  D_\lambda=\int_{\trR}\left(
+   {\bf1}_{I_M}(t)(\lambda-\theta(t))_+
+                -{\bf1}_{t\le0}(\lambda-\phi(0))\right)dt .
+\]
+It converges and \(H_\lambda+D_\lambda=O_{\rm rap}(h)\)
+there. In fact up to \(y\) the integral of the first
+term, with the subtraction over the whole negative half-line,
+is exactly \(-\min_{v\le y}g(v)\). Use the interval on which
+\(\theta<\lambda\) and the age formula, noting that the
+mass is \(\phi(0)\) for sufficiently early times. Beyond
+\(y\) any positive integrand requires \(\theta<2\),
+hence moderation at \(X\) by Lemma~\ref{tr:avgmin}(i)
+at \(S=i^T\). This leaves an interval of negligible length
+relative to \(h\) by \eqref{tr:minlate} and \(z=0\).
+Apply \eqref{tr:minimum}.
+
+Finally set
+\[
+         u=-\int_{1/2}^2\chi''(\lambda)H_\lambda\,d\lambda,
+       \qquad
+         H=\int_{1/2}^2|\chi''(\lambda)|H_\lambda\,d\lambda .
+\]
+The integrals exist in \(|\cdot|_h\) by continuity, and
+\(H\triangleright u\) by closure of the cone.
+Since
+\(\chi(x)=\int_{1/2}^2\chi''(\lambda)(\lambda-x)_+\,d\lambda\)
+for \(x\ge0\), and \(\chi(\phi(0))=1\),
+the formula for \(D_\lambda\) gives the required agreement
+of \(u\) with \(x\) on the sharp set by Lemma~\ref{tr:avgmin}(i).
+Interchanging the integrals is legitimate there since the
+subtracted integrand vanishes sufficiently far to the left
+and the bound for its support to the right is uniform in
+\(\lambda\) at each chain.
+
+By \eqref{tr:Hfixed}, \(H\) satisfies the hypothesis of
+Proposition~\ref{tr:translate} with \(\kappa=\rho\),
+provided \(t_*\ge t_0\) and \(i^{t_*}\ge b_*^C\).
+Indeed \(V_{M,\tau}(\phi)\) is
+\((M\rho)^{-n}V_{M,\tau}(P_{M,\rho}(\psi))\).
+These two requirements on \(t_*\) are independent of \(T\).
+This gives the claimed regularity.
+\end{proof}

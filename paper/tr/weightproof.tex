@@ -1,0 +1,356 @@
+\subsection{A common integral formula}\label{tr:commonI}
+
+We combine the local calculus with a truncation at large
+length. This is where the dependence on the Schwartz seminorms
+in Theorems~\ref{tr:basicintegral} and \ref{tr:ample} enters.
+
+For the half integral take, at residue \(a\) of \(N\),
+\[
+    F_a(u,b_1,Q')=e^{-\pi b_1}
+                         \int\phi_a(u+x)\,d\gamma_{Q'}(x),
+\]
+so \(\Theta_F=m(\phi)\). For the other two quantities take
+\[
+  F_a(u,b_1,Q')={\bf1}_{a=0}\,
+        u_0\big(2m^2(b_1+|u|^2)\big)\,G(Q'),\qquad
+   G(Q')=1\quad\text{or}\quad\int f\,d\gamma_{Q'} .
+\]
+On a ball moderate at \(m\) this yields \(\Theta_F=G(B')\),
+since no nonzero atom of that residue contributes.
+The polynomial bounds through order two required for these
+profiles follow from a fixed finite Schwartz seminorm of the
+input. For instance the Fourier representation of the first
+Gaussian integral has factors \(e^{2\pi i\langle u,\xi\rangle}\)
+and \(e^{-\pi Q'[\xi]}\). Two differentiations introduce at
+most degree four in \(\xi\), with the exponential still bounded
+by one on every segment in the cone. This also supplies the
+second order remainder at singular covariances.
+
+Increase \(m\) if necessary to cover all desired central times
+in \(N\). Before any of them balls remain moderate at \(m\),
+by subgroup inclusion or monotonicity of \(B_t,B'_t\).
+Writing \(F_*=F_0(0,0,0)\), we obtain there
+\begin{equation}\label{tr:profupto}
+   \bar t F_* +\int_{-\infty}^{\bar t}
+       (\Theta_F(\mathfrak b_v)-F_*)\,dv
+                    = I_{\bar t}+O_{\rm pol}(z).
+\end{equation}
+For the half integral this is exactly \eqref{tr:before}.
+In the other cases use the zero term and
+\(|G(B'_v)-G(0)|\ll\|\nabla f\|_\infty s(v)\)
+when \(f\) is present. On blurred chains
+\(\int_{-\infty}^{\bar t}s(v)\,dv=zs(\bar t)\).
+
+Choose \(\Lambda\ge1\) polynomial and take \(\lambda>2\Lambda\),
+also large enough for Lemma~\ref{tr:read}. Lift the profiles
+to residues of \(N'\) by reduction and multiply them by
+\(u_0((b_1+|u|^2)/\Lambda^2)\). Denote the resulting sum in the
+auxiliary window by \(\Theta(t)\). Without truncation the sum
+is \(\nu\Theta_F(\mathfrak b_{\bar t})\), so by
+\eqref{tr:changeclock} we need only bound the truncation error.
+
+\begin{lemma}\label{tr:profiletail}
+There exists a fixed \(l_0\) such that the following holds.
+Suppose for \(b_1+|u|^2\ge\Lambda^2\) and
+\(\sqrt{\operatorname{tr}Q'}\le m e^{4C+18}\) one has
+\[
+         |F_a(u,b_1,Q')|
+              \le \eta(1+\sqrt{b_1+|u|^2})^{-l_0}
+\]
+with \(\eta\ge0\). Then
+\[
+   \int_{-\infty}^y
+        \big|\Theta(t)-\nu\Theta_F(\mathfrak b_{\bar t})\big|\,dt
+                                        =O_{\rm pol}(\eta h).
+\]
+For the inputs of Theorem~\ref{tr:ample} one may choose
+\(\Lambda\) so that \(\eta=O_{\rm rap}(1)\).
+\end{lemma}
+\begin{proof}
+For \(t<y\), Lemma~\ref{tr:late} supplies a common polynomial
+moderation bound. Packing as in \eqref{tr:earlypack} shows that
+the number of atoms with \(\ell<2L\), \(L\ge1\), is at most
+\(O_{\rm pol}(L^{2n})\). A nonzero atom among them must have
+\(t_a\le t+z\log(2L)\), and Proposition~\ref{tr:early}(i)
+gives \(t_a\ge-(2L+DM'+2)^C h\).
+Hence times contributing to this count for a nonzero atom
+occupy a set of length \(O_{\rm pol}(L^{C+1}h)\).
+Sum the resulting estimate on dyadic shells \(L\le\ell<2L\)
+starting at \(\Lambda\), taking \(l_0>2n+C+2\).
+
+The last two profiles above vanish in this range.
+For the first profile, for every integer \(k\ge1\),
+\[
+  |F_a(u,b_1,Q')|
+      \le C_k p_k^\infty(\phi)
+       (1+m e^{4C+18})^k(1+\sqrt{b_1+|u|^2})^{-k}.
+\]
+Use \(1+|u|\le(1+|u+x|)(1+|x|)\), Gaussian moments
+and the exponential in \(b_1\). Under the bounds in
+Theorem~\ref{tr:ample} take
+\(\Lambda\ge R\max(1,B)(1+m e^{4C+18})\)
+and take \(k\) arbitrarily large. This proves the assertion.
+\end{proof}
+
+Suppose \(\eta=O_{\rm pol}(\epsilon)\). Take any strictly
+positive \(V\in\mathcal D_0\). Form
+\begin{equation}\label{tr:core}
+\begin{split}
+  U={}&K(0)\left(yF_*+
+          \int_{-\infty}^y(\Theta(t)-F_*)\,dt\right)\\
+      &+\int_{y-V}^y\big(K(\mathfrak b_{\bar t})-K(0)\big)
+                                                     \Theta(t)\,dt .
+\end{split}
+\end{equation}
+Then \(U\in\mathcal D\) and the second line belongs to
+\(\mathcal D_0\). These are \eqref{tr:fullhalf} and
+Lemmas~\ref{tr:processlemma} and \ref{tr:read}. Measurability
+also follows directly from lattice sums along the continuous
+blurred flow or increasing sharp window groups. In the latter
+case the group is constant on intervals up to countably many
+changes, as follows by counting the possible new points on a
+compact subinterval of \(I_M\) inside its last discrete lattice.
+There are two ways to evaluate \eqref{tr:core}.
+\begin{enumerate}[label=(\alph*)]
+\item If \(K(\mathfrak b_{\bar t})=K(0)\) for all
+\(t\le y-V\), the regularized integral \(J\) converges
+absolutely after subtraction and
+\(U=J+O_{\rm pol}(\epsilon h)\). Indeed the first line is
+absolutely convergent after subtraction. No term of the
+weighted integrand is needed after \(y\) by
+Lemma~\ref{tr:late}. The original weight is polynomially
+bounded throughout, so use Lemma~\ref{tr:profiletail}
+and \eqref{tr:changeclock}.
+\item If \(\bar t\) is central at a prescribed radius in \(N\)
+and \(y-V\le t\le y\), then
+\(U=K(0)I_{\bar t}+O_{\rm pol}(e)\).
+In fact the omitted segment from \(t\) to \(y\) has length at
+most \(V=O_{\rm pol}(e)\) and \(\Theta\) is polynomially bounded
+by \eqref{tr:thetaproc}. Apply Lemma~\ref{tr:profiletail},
+\eqref{tr:changeclock} and \eqref{tr:profupto}, and use
+\(e\ge\max(z,\epsilon h)\).
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{tr:basicintegral}]
+We first arrange that (a) holds on every chain, by taking
+\(e=h+z\) and \(V=C'R^{C'}h\) with \(C'\) sufficiently large.
+Here \(h\) is convex, so \(V\in\mathcal D_0\).
+Indeed well before \(-C''R^{C''}h\) the spread is at most
+one and no nonzero atom of any prescribed polynomial length
+bound is present with that length bound. This follows from
+the time estimate in Lemma~\ref{tr:profiletail}. Thus every
+preliminary cut equals one and no frame with the indicated
+height bound is present, even after reduction to \(N\).
+Consequently \(K\) has its initial value, and we can use the
+size bound on \(y\) to choose \(C'\).
+
+We give the rescaling details to ensure approximation of
+\emph{every} order with only a finite seminorm. In this
+paragraph use an enlarged scale \(S\ge R\). For any sufficiently
+large integer \(k\), normalize the input by
+\(p_k^\infty\le1\), using the real version for \(f\).
+Choose \(\Lambda\ge S(1+m e^{4C+18})\). In
+Lemma~\ref{tr:profiletail} the tail bound is satisfied with
+\[
+    \eta=C_k(1+m e^{4C+18})^{l_0} S^{l_0-k}.
+\]
+Require \(S\ge C_k\), enlarging this threshold by constants
+depending on \(k\) if needed. All factors except \(S^{-k}\)
+are then bounded by a fixed power of \(S\), with exponent
+independent of \(k\). We may take
+\(\epsilon=\min(1,\eta+\epsilon_0(S)+e^{-S})\)
+where \(\epsilon_0\ge0\) is the rapid lower threshold in
+Lemma~\ref{tr:richardson}, bounded by one. In particular
+\(|\log\epsilon|\le S\) and
+\(\eta=O_{\rm pol}(\epsilon)\) at scale \(S\).
+The remaining estimates are simultaneous for these choices
+of \(k,S\). After the tail estimate only fixed derivatives
+of the profiles enter, with bounds from one fixed seminorm
+of order below \(k\), and the precision enters only through
+its logarithm, the fixed polynomial bounds in
+Lemma~\ref{tr:richardson}, and the error itself.
+Thus \eqref{tr:core}(a) and \eqref{tr:dom} give absolute
+convergence and some fixed \(D\ge1\) such that
+\[
+ H\triangleright v,\qquad
+ |v|_h+|H|_h\le C S^D,\qquad
+ |J-v|_h\le C S^D\big(S^{-k}+\epsilon_0(S)+e^{-S}\big),
+\]
+increasing \(D\) to absorb the fixed powers.
+
+For order \(k_0\) of \eqref{tr:tameapprox}, fix
+\(k\ge D(k_0+1)\) sufficiently large and take
+\(S=(R+C_k+2)A^{1/D}\) for an approximation parameter
+\(A\ge1\). The two size bounds are \(O_{\rm pol}(A)\) at the
+original scale and the error is \(O_{\rm pol}(A^{-k_0})\).
+Undo the normalization by homogeneity, the zero input being
+immediate. This proves all the required assertions.
+\end{proof}
+
+\subsection{The width needed around central times}
+\label{tr:thininterval}
+
+For Theorem~\ref{tr:ample} a choice of \(V\) of order
+\(h\) is too costly. We construct a width in
+\(\mathcal D_0\) when \(e\) is thin. First note that for
+each fixed \(A\), \(E_{D_0,M_0}(R^A)=O_{\rm pol}(h)\)
+by \eqref{tr:coverproof}, Corollary~\ref{tr:chartintegrals}
+and the now proved Theorem~\ref{tr:basicintegral}.
+For a window of size less than three one may pass first to
+a fixed multiple by Lemma~\ref{tr:heights} and
+\eqref{tr:speed}. Likewise the time spent at polynomial
+height in any window of polynomial size is bounded by a
+polynomial times \(E_{D_0,M_0}(R^{A'})\), for a fixed \(A'\).
+Use a common multiple of the levels and both speed bounds.
+
+Consider centrality at any polynomial radius. It is preserved,
+with polynomial losses, by change of window at a common chain
+parameter. Indeed compare spacing and spanning as in
+Lemma~\ref{tr:heights}, which also compares the minima in
+lower ranks, and use \eqref{tr:moderate}. In particular the
+loss in radius involves only the two denominators. The same
+assertion holds at a fixed window when the parameter \(s\)
+is replaced by \(\sigma_d s\) for a positive rational \(d\)
+with polynomially bounded numerator and denominator.
+For sharp groups \(D_{\sigma_d s}=dD_s\), so the two real
+lattices are comparable after clearing the numerator and
+the denominator. For a blurred chain the two forms change
+by the factors \(d^{-2},d^2\).
+Two central times in a common window, with all radii
+polynomially bounded, differ by a thin quantity. In fact if
+the earlier ball is spanning, all intermediate balls are
+spanning, while moderation at the later time gives moderate
+balls throughout. This gives polynomial heights throughout
+by Lemma~\ref{tr:heights}. Otherwise the spread at the earlier
+time has an inverse polynomial lower bound, and the exponential
+growth of spread bounds the difference by \(O_{\rm pol}(z)\).
+Moreover for any fitting test with polynomial seminorms, the
+two values of \(V_{M,t}\) differ by a thin quantity, since
+the mass on that whole interval is polynomially bounded by
+\eqref{tr:earlypack} and the Gaussian moment estimate.
+
+Fix a polynomial radius \(b_1\) covering central times at
+the requested \(b\) in both \(N_0,N\) after passage to \(N'\).
+This is possible before choosing the modulus \(M'\), by the
+preceding denominator observation. In choosing the preceding
+data require \(m\ge b_1\), so all these times satisfy \(t\le y\).
+We prove that for a sufficiently large fixed \(A\), taking
+\begin{equation}\label{tr:thinerror}
+ e=z+E_{D_0,M_0}(R^A)+\epsilon h,
+\end{equation}
+there exists \(0<V\in\mathcal D_0\) such that
+\begin{equation}\label{tr:centralwidth}
+              y-t<V\quad\text{at every time of \(N'\)
+                                   central at \(b_1\)} .
+\end{equation}
+
+Indeed choose a polynomial \(L\) sufficiently large in terms
+of \(b_1,D,n\) so that any \(b_1\)-central spanning ball has
+a basis whose column atoms have squared lengths less than
+\(L\). This uses moderation and Lemma~\ref{tr:heights}.
+Require \(\lambda^2>2L\), a condition independent of the
+subsequent choices of \(W,w,M'\). In \(N'\) form the
+positive semidefinite matrix
+\[
+   \mathscr B=\int_{-\infty}^{y}
+       \sum_{\text{atoms at }v}u_0\big(\ell^2/L\big)\,u u^t\,dv ,
+       \qquad b_{\min}=\lambda_{\min}(\mathscr B),
+\]
+using \(u\) here for the real address.
+Its entries are in \(\mathcal D\) by \eqref{tr:fullhalf},
+since the origin terms vanish. Thus \(-b_{\min}\in\mathcal U\)
+by Lemma~\ref{tr:supportcalc} applied to quadratic forms
+on unit vectors.
+
+There is a length \(T=O_{\rm pol}(e)\), strictly positive,
+such that the ball at \(y-T\) is not
+\(2D^2 L\)-spanning. To see this, if a ball at time \(v<y\)
+is so spanning, all subsequent balls before \(y\) have
+polynomial height by the moderation bound in Lemma~\ref{tr:late}.
+Thus \(y-v\le C'R^{C'}E_{D_0,M_0}(R^A)\) for fixed
+sufficiently large \(C',A\). Use this bound plus \(\epsilon h\)
+as \(T\). The real addresses of atoms of squared length
+\(\le2L\) at \(y-T\) cannot span the real space, since
+\(n\) independent such addresses would imply \(n\)
+independent integral vectors with \(Q[k]\le2D^2 L\).
+A unit vector perpendicular to these addresses gives zero
+contribution also at all earlier times, by persistence of
+addresses with nonincreasing lengths. On the last interval
+the integrand has polynomial size by packing. Therefore
+\(0\le b_{\min}=O_{\rm pol}(T)\) and
+\(b_{\min}\in\mathcal D_0\).
+
+Conversely for \(t\) central at \(b_1\),
+\begin{equation}\label{tr:transversality}
+                      y-t=O_{\rm pol}(z+b_{\min}).
+\end{equation}
+Suppose \(t<y\). On a blurred chain we may assume
+\(t+L_1 z<y\) with \(L_1\) a sufficiently large multiple
+of \(1+\log R\), since otherwise the estimate holds.
+The ball at \(t\) is spanning. In the blurred case this
+follows because spread grows by \(e^{L_1}\) and would
+otherwise violate Lemma~\ref{tr:late}. In the sharp case
+it follows from centrality. Use a basis of polynomial height
+at \(t\) as chosen for \(L\). On sharp chains \(g^t g\) has
+an inverse polynomial lower bound. For blurred chains use
+the same basis at \(t+L_1z\). The form \(Q\) has decreased
+so has polynomial upper bound. Its determinant still has
+an inverse polynomial lower bound by spacing and Minkowski,
+using Lemma~\ref{tr:late}. Hence its least eigenvalue is
+at least \(c R^{-C'}\) uniformly, and
+\[
+           c R^{-C'}1\le Q_{t+L_1z}
+                                \le e^{-2L_1}B_t+g^t g .
+\]
+The upper bound on \(B_t\) allows \(L_1\) to be chosen
+so that the first term on the right is at most half
+the left side. All bounds used for this choice are
+independent of \(L_1\). This gives the required lower bound
+for \(g^t g\) also on blurred chains. The column atoms at
+\(t\) contribute their unchanged real outer products
+throughout \([t,y)\), as their lengths do not increase.
+Their sum \(D^{-2}gg^t\) has the same lower bound up to a
+polynomial factor. This proves \eqref{tr:transversality}.
+Taking a polynomial multiple of \(z+b_{\min}\) plus
+\(\epsilon h\) gives \eqref{tr:centralwidth}, since
+\(\epsilon h\) itself is a small error.
+
+\begin{proof}[Proof of Theorem~\ref{tr:ample}]
+Use the rapid choice of \(\eta\) from Lemma~\ref{tr:profiletail},
+and choose \(\epsilon\) by the same rule as in the preceding
+proof at scale \(R\). Thus \(\epsilon=O_{\rm rap}(1)\).
+With \(e\) given by \eqref{tr:thinerror}, \eqref{tr:core}
+and \eqref{tr:dom} give \(H\triangleright u\), where
+\(u=U+O_{\rm rap}(h)\) and \(H\) is standard.
+Assertion (ii) follows from \eqref{tr:centralwidth} and
+\eqref{tr:core}(b). For (iii) the original weight equals
+\(K(0)\) throughout \(t\le y-V\), since all central times
+in question are strictly later. Apply \eqref{tr:core}(a).
+
+For (i), write \(H=a y+b'\Psi+O_{\rm pol}(e)\).
+Suppose \(t_0=t_{M_0}(s)\) is central at \(b\) and let
+\(t=t_{M'}(s)\). By \eqref{tr:average} and
+\eqref{tr:centralwidth}, modulo thin quantities,
+\[
+              H=(a-b'\psi(0))t+b'U_s(P_{D,\kappa}(\psi)).
+\]
+Put \(d_1=M'/M_0,\ d_2=D/D_0,\ \rho=\kappa d_2\),
+choosing \(\kappa\) initially so that \(\rho\ge b\).
+The clock normalization gives
+\(t=t_{M_0}(\sigma_{1/d_1}s)-A_c(d_1)\)
+by the argument after \eqref{tr:probeest}.
+Also \eqref{tr:scaleU} gives
+\[
+      U_s(P_{D,\kappa}(\psi))
+        =U_{\sigma_{d_2}s}(P_{D_0,\rho}(\psi))+A_c(d_2)\psi(0).
+\]
+By the comparisons of central times at the start of this
+subsection we can replace both shifted parameters by \(s\)
+modulo thin quantities. Add to \(H\) the unit
+\[
+          (a-b'\psi(0))A_c(d_1)-b'\psi(0)A_c(d_2).
+\]
+It has polynomial size by \eqref{tr:unitbound}, and adding
+a unit preserves domination. This proves (i) with coefficients
+\(a-b'\psi(0)\) and \(b'\).
+\end{proof}

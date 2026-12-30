@@ -1,0 +1,152 @@
+\subsection{Stopping in an enlarged window}
+\label{tr:stopping}
+
+Take a fixed \(C\ge1\) sufficiently large for the constants in
+Proposition~\ref{tr:probeest} and \eqref{tr:shelltime}.
+Extra constant margins below will permit translating a stopping
+time by a multiple of \(z\). Assume \(6\mid DM\) and choose
+polynomial sizes \(W\ge1\) and \(w\ge12W\). Suppose \(e\ge z\).
+Then \(z\in\mathcal D_0\) by convexity. For any positive integer
+\(d_1\) with \(\log d_1=O_{\rm pol}(1)\), both \(z_{d_1}\)
+and \(-z_{d_1}\) belong to \(\mathcal U\), by
+\eqref{tr:productrelation}. Here \(A_c(d_1)\) is a unit.
+There is no bound imposed on the size of this unit as \(R\)
+varies.
+
+\begin{lemma}\label{tr:stop}
+There is \(y_0=O_{\rm pol}(h)\) such that \(-y_0\in\mathcal U\)
+for any choice of \(y,\Psi,e\) above with \(e\ge z\), and
+\[
+      c_W(T_{2w})-(2C+2)z\le y_0\le c_W(T_w).
+\]
+\end{lemma}
+\begin{proof}
+Choose \(d_1=\lceil W/\epsilon\rceil\) and use
+\eqref{tr:shelltime} to put
+\[
+ y_*=\min\left\{L_{d_1,W}(w)+z_{d_1}-Cz,\
+                    L_{1,\epsilon}(w)+\log(W/\epsilon)z\right\}.
+\]
+The negative is in \(\mathcal U\). Both terms are at least
+\(c_W(T_{2w})-(2C+2)z\), since
+\(c_\epsilon(t)\ge c_W(t)-\log(W/\epsilon)z\).
+On sharp chains the second gives \(y_*\le T_w\). On blurred
+chains the first gives \(y_*\le c_W(T_w)+O_{\rm pol}(\epsilon h)\).
+Thus one may take \(y_0=\min(y_*,c_W(T_w))\).
+The remaining lower bound holds since \(c_W(T_{2w})\le c_W(T_w)\),
+as seen from the miss and spread conditions defining \(T\).
+
+For the size bound, Proposition~\ref{tr:early}(i) gives
+\(c_W(T_{2w})\ge -C'R^{C'}h\), using the spread bound
+one at such early times. Before \(T_w\), balls are moderate at
+a polynomial radius. Indeed the spread is at most \(w\), and
+a nonzero free vector with \(\ell(k)<1/(2DM)\) would give,
+after multiplication by \(DM\), a nonzero point in the
+zero cell of real norm less than one with entry before \(T_w\).
+Apply Proposition~\ref{tr:early}(ii) and take the limit from
+below for the upper bound.
+\end{proof}
+
+In the construction we take
+\[
+       y_1=y_0-(2C+16)z,\qquad
+          y=y_1-z\log\lambda,\quad \lambda\ge1
+\]
+with polynomially bounded \(\lambda\). Both \(y\) and \(y_1\)
+belong to \(\mathcal D\), since \(-y\) is standard and in
+\(\mathcal U\). For each residue \(a\) select the atom of residue
+\(a\) such that
+\begin{equation}\label{tr:first}
+              |u|\le w/2,\qquad t_a+z<T_w,
+\end{equation}
+if any. Here and below at a selected residue \(u\) is the real
+address and \(t_a\) denotes the first time of that atom.
+We count the origin as present from the start. The choice is
+unique because a difference of two such atoms would be in
+the zero cell with real norm \(\le w\) and entry strictly
+before \(T_w\). In the blurred case its entry is at most the
+later of the two entries plus \(z\log 2\), by the triangle
+inequality. For missing residues set \(u=0\), and for them
+and the origin use age zero. For a selected nonzero atom put
+\[
+                         Y_a=(y_1-t_a)_+.
+\]
+Thus \(Y_a=O_{\rm pol}(h)\), by Proposition~\ref{tr:early}(i).
+
+Fix a polynomial scale \(r_0\ge1\) of real addresses to be read.
+Choose \(\kappa\) polynomially large enough that
+\(\psi(u/\kappa)\ge\psi(0)/2\) when \(|u|\le r_0\).
+Let \(\varphi\) be this test times a smooth disc cutoff
+which is one on \(|u|\le\kappa R\) and zero for
+\(|u|\ge2\kappa R\), with \(\kappa R\ge r_0\).
+Take \(w\ge 4\kappa R+4\) and set
+\begin{equation}\label{tr:Psi}
+                 \Psi=\sum_a\varphi(u_a)Y_a ,
+\end{equation}
+where \(u_a\) is the selected real address.
+These choices refer only to the scales and to the fixed test.
+The number of residues is polynomial and hence \(\Psi=O_{\rm pol}(h)\).
+Here is the first use of the wide average. Uniformly for
+\(t\in I_M\), \(t\le y\), with ball moderate at a polynomial
+radius,
+\begin{equation}\label{tr:average}
+ \Psi=V_{M,t}(P_{D,\kappa}(\psi))-\psi(0)t
+       +O_{\rm pol}(y-t+z)+O_{\rm rap}(h).
+\end{equation}
+Indeed, \eqref{tr:age} gives the weighted sum of the ages at
+\(t\). Discarding \(|u|>\kappa R\) with the cutoff costs
+\(O_{\rm rap}(h)\) by the first bound of
+Proposition~\ref{tr:early}(iii) and Schwartz decay.
+Every remaining nonzero atom of positive age satisfies
+\eqref{tr:first}, also when \(z=0\) and \(t=T_w\).
+Changing the endpoint to \(y_1\) in this finite sum costs at
+most a polynomial times \(y_1-t\), proving the formula.
+
+\begin{lemma}[First approximation of an age]\label{tr:roughage}
+For each nonzero residue there is \(0\le X_a\le Y_a\)
+with
+\[
+       Y_a-X_a=O_{\rm pol}(z+\epsilon h),\qquad
+       X_a\omega(u_a)\in\mathcal D
+\]
+for every smooth \(\omega\) supported in the disc of radius
+\(r_0\) with polynomial bounds through order two.
+\end{lemma}
+\begin{proof}
+Write \(u=u_a\), and for \(|u'|\le 2\kappa R\) put
+\[
+        g_{u'}=\big(y_1-(\log(W/\epsilon)+C)z
+                               -e_{1,\epsilon}(u',a)\big)_+,\qquad
+                    X_*=\sup_{u'}g_{u'} .
+\]
+One has \(g_{u'}\le Y_a\), and if \(g_{u'}>0\) there is a
+selected nonzero atom with \(|u'-u|\le2\epsilon\).
+Indeed apply Proposition~\ref{tr:probeest}(i) up to
+\(y_1-Y_a\) for the first assertion, up to \(y_1\) for the
+second in the absence of such a nearby atom. The cap costs
+at most \(\log(W/\epsilon)z\), and any nonzero hit before
+\(y_1\) would satisfy \eqref{tr:first}. Conversely if
+\(|u|\le2\kappa R\) and \(Y_a>0\), evaluation at \(u'=u\)
+and part (ii) of that proposition give
+\(Y_a-X_*=O_{\rm pol}(z+\epsilon h)\).
+Set \(X_a=X_*\) there, using \(X_a=Y_a\) outside this disc.
+
+For nonnegative smooth \(\omega\) with polynomial bounds on
+the whole address ball, the function \(X_*\omega(u)\) is in
+\(\mathcal U\). It differs from \(\sup_{u'}g_{u'}\omega(u')\)
+by small error, by the Lipschitz bound and \(Y_a=O_{\rm pol}(h)\).
+For the supremum the same standard convex correction works
+for every \(u'\). Indeed the negative probe is convex and
+we may correct \(y_1-(\log(W/\epsilon)+C)z\) once, then
+multiply the correction by a bound for \(\omega\).
+Use compactness and the size continuity following
+\eqref{tr:probe} at fixed parameters to take the supremum.
+In particular the sum of the \(\varphi(u_a)X_*\) is in
+\(\mathcal U\) and is standard, since it differs from \(\Psi\)
+by \(O_{\rm pol}(e)\). Thus it is in \(\mathcal D\).
+Each summand is in \(\mathcal D\) separately, by adding
+the other summands to the negative of the sum. Finally for
+\(\omega\) supported as in the statement, both \(A\varphi\pm
+\omega\) are nonnegative with polynomial \(A\). Subtracting
+the known summand proves the claim.
+\end{proof}

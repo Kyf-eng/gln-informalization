@@ -1,0 +1,227 @@
+\subsection{Recovering the marked sums}\label{tr:record}
+
+Return to an original window \(N=(D,M)\) and use an auxiliary
+window \(N'=(D,M')\) with \(M'\) a multiple of \(M\) and
+\(M_0\). When discussing both clocks write \(t\) for auxiliary
+time and \(\bar t\) for the corresponding original time.
+In the two balls a common basis of the free lattice can be
+used, and reduction of the marks and torsion of the auxiliary
+ball gives the original ones. This follows from the common
+support window at finite places. If \(\nu\) is the order of the
+kernel on torsion, then
+\begin{equation}\label{tr:changeclock}
+       dt=\nu\,d\bar t.
+\end{equation}
+In fact the kernel consists of the images of members of
+\(H_t\cap K_M\) modulo \(H_t\cap K_{M'}\), with the notation
+for compact groups of \S\ref{tr:chains}. Use \eqref{tr:speed}
+in the sharp case. In the blurred case both clocks are the
+same and both torsion groups trivial. The two times agree
+sufficiently early. Thus integration with the subtraction
+at the origin in \eqref{tr:total} respects this change of
+clock whenever the integrands transform as densities. This
+can also be seen by truncating at an early common time
+\(-A\) and subtracting \(A\) times the common initial value.
+All changes of variables occur between the atomic intervals.
+
+Choose a polynomial \(m\ge 2\) large enough that \(K\)
+vanishes outside the balls moderate at \(m\). It can be
+increased at will. Choose \(\lambda\ge1\) polynomially large
+as specified below, and take
+\[
+                   W=m e^{4C+18}\lambda .
+\]
+Use the preceding construction in \(N'\), with \(r=2\lambda\)
+in Proposition~\ref{tr:exactage}, increasing \(\kappa\) freely
+before choosing \(w\). At the end choose \(M'\) so that
+\(6^j\mid DM'\) and
+\[
+                2^j>m(W/m+2w).
+\]
+This keeps \(DM'\) polynomial by taking \(j\) minimal.
+In particular none of these choices requires \(M'\) to be
+as large as \(1/\epsilon\). Only the probes used to read
+the data may use such large auxiliary moduli.
+
+\begin{lemma}\label{tr:late}
+Every ball moderate at \(m\) has \(t\le y\).
+Every \(t<y\) is atomic with ball moderate at
+a polynomial radius, and with spread at most
+\(m e^{4C+18}\).
+\end{lemma}
+\begin{proof}
+The latter assertions follow from \(y<T_w\) or \(y=T_w\),
+the sizing argument of Lemma~\ref{tr:stop} and
+\(s(y)\le W/\lambda\). For the first, put \(A=W/m\).
+If the ball at \(t\) is moderate at \(m\) then
+\(s(t+z\log A)\le W\). Choose \(b_1\in\{2^j,3^j\}\)
+prime to the exceptional prime on a sharp chain. A nonzero
+atom of the zero cell in radius \(2w\) entering before
+\(t+z\log A\) could be divided by \(b_1\) in the window.
+For a sharp group this follows from divisibility and
+\(b_1\mid DM'\), since a lift with finite part in
+\(M'\widehat{\trZ}^{\,n}\) stays in the support window.
+Its real part is nonzero. For a blurred group use
+\(b_1\mid DM'\) on the integral index.
+The resulting nonzero free vector would have length \(\ell\)
+at \(t\) at most \((A+2w)/b_1<1/m\), a contradiction.
+Thus \(t+z\log A\le c_W(T_{2w})\).
+The lower bound in Lemma~\ref{tr:stop} gives \(t\le y\).
+\end{proof}
+
+For a residue \(a\) let \(F_a(u,b_1,Q')\) be a profile
+with polynomial bounds through order two for polynomially
+bounded arguments in the cone \(b_1\ge0,\ Q'\ge0\).
+Let \(\Theta_F\) denote its sum over all atoms of a ball,
+substituting the real address \(u\), the damping form
+\(b_1=B[k/D]\), and \(Q'=B'\) in the term indexed by its
+residue \(a\). At present use profiles in \(N'\) supported on
+\(\ell^2=b_1+|u|^2<\lambda^2\). The sums are finite.
+Let \(Y'_a\) be \(Y_a\) times a smooth cutoff in \(u_a\)
+equal to one for radius \(\lambda\) and zero from radius
+\(2\lambda\) on, with values in \([0,1]\). By
+Proposition~\ref{tr:exactage} we have \eqref{tr:horodata}
+for these pairs. Put \(Q'=B'_y\), and write \(s=t-y<0\).
+Then
+\begin{equation}\label{tr:thetaproc}
+\begin{split}
+ \Theta_F(\mathfrak b'_t)
+     &= F_0(0,0,d_z(-s)Q')\\
+     &\quad+\sum_{a\ne0}
+         F_a\left({\bf1}_{s+Y'_a\ge0}u_a,\
+                  \lambda^2 d_z(s+Y'_a),\ d_z(-s)Q'\right).
+\end{split}
+\end{equation}
+Indeed any contributing nonzero atom satisfies
+\(t_a\le t+z\log\lambda=y_1+s\), by its damping bound
+or sharp presence. It therefore satisfies \eqref{tr:first}.
+In particular it cannot have zero residue. For \(|u_a|<\lambda\)
+the stated damping argument is exactly the actual one after this
+threshold. Before that time the argument \(\lambda^2\)
+forces the summand to vanish, including for a missing atom.
+For \(|u_a|\ge\lambda\) the summand always vanishes.
+The same reasoning works at any fixed multiple of a prescribed
+radius upon increasing \(\lambda\) in advance.
+
+Two consequences are vital. First, the regularized integral up
+to \(y\),
+\begin{equation}\label{tr:fullhalf}
+    y F_0(0,0,0)+\int_{-\infty}^y
+        \big(\Theta_F(\mathfrak b'_t)-F_0(0,0,0)\big)\,dt ,
+\end{equation}
+is in \(\mathcal D\), with absolute convergence after subtraction,
+by Corollary~\ref{tr:singleintegral} and
+Lemma~\ref{tr:covariance}. Second, on \(y-V<t<y\) for
+\(0\le V\in\mathcal D_0\), all these sums are available in
+Lemma~\ref{tr:processlemma}, with a common partition for the
+residues. In particular they can be multiplied before integrating.
+We explain why the original weight \(K(\mathfrak b_{\bar t})\)
+is available in the same calculation.
+
+\begin{lemma}\label{tr:read}
+There is a polynomial lower bound to impose on \(\lambda\)
+depending only on the original weight data such that, on the
+above interval, the original weight can be obtained by the
+operations of Lemma~\ref{tr:processlemma}.
+\end{lemma}
+\begin{proof}
+The free lattice at auxiliary time \(t<y\), with torsion
+retained, has at most one atom of length \(\ell<\lambda\)
+at a fixed residue. Indeed it would occur among the selected
+atoms in \eqref{tr:first}, including the origin.
+Let \(L'=DM'\) and let \(u_0\) denote the scalar cutoff
+called \(u\) in \S\ref{tr:cuts}. We can therefore read at
+each residue \(a\) the quantities
+\[
+       C_b(a),\quad U_b(a),\quad Q_b(a)
+\]
+obtained from \eqref{tr:thetaproc} by taking at that residue
+\(u_0(\ell^2/b)\) times \(1,u,b_1\), respectively, and zero
+elsewhere. We require \(2b<\lambda^2\) and \(1/b\) polynomial.
+When the atom has \(\ell^2\le b\), these are its count one,
+its address and its damping value. For
+\(b=1/(2(L')^2)\), the first quantity is exactly the indicator
+that \(a\) belongs to the torsion \(T'\). Indeed any atom
+seen has multiple by \(L'\) in the zero cell with length
+less than one, so that multiple is zero. Conversely torsion
+has length zero. Thus all bounded functions of the torsion,
+including \(\nu^{-1}\), can be read by the discrete part
+of \eqref{tr:secondorder}.
+
+The sum in \eqref{tr:roughcut} is obtained by summing the
+same annular profile at the finer level and dividing by
+\(\nu\), since that is the multiplicity of each lift under
+reduction. This gives the preliminary cut. For a frame
+weight, sum over the finer marks reducing to its prescribed
+mark, taking one matrix lift of each map modulo \(T'\).
+The choices are computed by functions of \(T'\) on a
+polynomial list of matrices. We must read a basis sum for
+one given finer matrix \(c\), with columns \(c_i\).
+The check that these columns really define a basis of the
+free group is essential.
+
+Take \(H\ge\max(2,n,D)\) bounding the support height and
+the derivatives through order two of the frame weight \(f\).
+Require \(\lambda^2>100H^8\).
+An ordered basis of height at most \(H\) giving this mark
+has column atoms \(a_i\) of residues \(c_i\) with squared
+lengths \(\le 2H^2\), by \eqref{tr:moderate} and the height
+bound. The representatives of the residues are unique after
+allowing torsion, so there is at most one contributing basis.
+Use \(b=32H^2\) to read
+\[
+  \widetilde g_i=D U_b(c_i),\qquad
+  \widetilde B_{ij}=\frac{D^2}{2}
+           \big(Q_b(c_i+c_j)-Q_b(c_i)-Q_b(c_j)\big).
+\]
+When every \(C_{4H^2}(c_i)\) is positive, the columns have
+squared lengths \(<8H^2\) and their sums have squared length
+\(<32H^2\). Thus these are precisely the frame coordinates
+in the proposed columns, even for dependent columns. In
+particular \(\widetilde B\ge0\).
+Evaluate \(f\) on the triple \((\widetilde g,\widetilde B,B'_t)\)
+multiplied by \(\prod_i C_{4H^2}(c_i)\), and multiply the
+result by \(\prod_i C_{2H^2}(c_i)\). The two cutoffs ensure
+that the argument of \(f\) always has semidefinite forms,
+and is unscaled whenever the outside product is nonzero.
+Here \(f\) is extended by zero to the locus \(Q_x\) singular
+in the cone of semidefinite forms. It is identically zero
+near that locus in this cone by the lower height bound on
+its support, so the derivative estimates on segments still
+hold. Thus the operations are permitted by
+\eqref{tr:secondorder}.
+
+It remains to multiply by the factor
+\begin{equation}\label{tr:generate}
+       u_0\left(2\sum_{a\ \mathrm{outside}} C_{2H^3}(a)\right),
+\end{equation}
+where \(a\) is outside if \(a\notin c m'+T'\) for every
+integral column \(m'\) with \(|m'|^2\le4H^6\). This condition
+is a truth table in \(T'\).
+We verify the formula wherever the preceding product is
+nonzero. The proposed columns have height at most \(H\),
+so they are independent in the free lattice and it has
+rank \(n\). The unscaled quadratic length in these coordinates
+satisfies
+\[
+     H^{-1}|x|^2\le
+        \widetilde B[x]+|\widetilde g x|^2
+                          \le2H^2|x|^2.
+\]
+If they are a basis then every atom counted in
+\eqref{tr:generate} would have an expression with
+\(|m'|^2\le H D^2(4H^3)\le4H^6\), so the factor is one.
+In the other direction, if the factor is nonzero, each
+atom of squared length at most \(2H^3\) must have a residue
+with such an expression. The corresponding integral combination
+of columns plus a torsion element has squared length
+at most \(8H^8\). By uniqueness at this residue it is the
+atom itself. Reduce any lattice vector by these columns into
+the fundamental parallelepiped with coefficients in \([0,1)\).
+The remainder has squared length at most \(2H^2 n\le2H^3\),
+so also belongs to their span over \(\trZ\) modulo torsion.
+This proves generation. For an actual contributing basis all
+the outside column cutoffs are one. The construction thus gives
+the exact sum, and the fixed number of sums and products forming
+the original weight preserves the assertion.
+\end{proof}

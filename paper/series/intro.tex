@@ -1,0 +1,60 @@
+\subsection{Why an ordinary theta function occurs}\label{sr:intro}
+
+We work with the class algebra \(A\) and the system of chains of
+the limiting construction. The Green functional \(G_c(\phi)\)
+will also be written \(\mathfrak G_c(\phi)\) to distinguish it
+from the maps \(G_U\) producing Schwartz functions below.
+Recall the notation of
+Definition~\ref{tr:hasseries}. Throughout this section \(k\) counts
+columns, so a test on matrices has \(n k\) rational coordinates,
+where \(n=rd\), \(d=[E:\srQ]\). In particular the two widths of
+interest are \(r\) and \(r+1\). We use \(R_\gamma\Psi(X)=\Psi(X\gamma)\)
+and \(L(\gamma)=\log v_k(\gamma)\). At width \(r+1\) admissibility
+means the same as at width \(r\) with the finite spanning
+condition in place of invertibility.
+
+\begin{theorem}[Generating series]\label{sr:series}
+In the limiting system of chains, Definition~\ref{tr:hasseries}
+holds.
+\end{theorem}
+
+The construction starts with a polynomial in cut divisors. For a
+product of column tests, move one cut at a time across a density
+interval. The sum of the changes is a difference of two products.
+Localizing each change to a lattice chart \(U\) gives a polynomial
+\(\srP_U(\Psi)\) of degree \(k\). Two problems arise if one tries
+to use this polynomial directly as a function of
+\(\gamma\in \srGL_k(\srA_E)\). The columnwise rule for forming
+products singles out the coordinate axes, while automorphy concerns
+all rational changes of basis. Moreover the class of a polynomial
+need not come equipped with a Banach norm in which one can
+integrate.
+
+Here is the mechanism which resolves both problems. Separate off the
+part given by evaluation of a theta function in the chart,
+\[
+        \srP_U(\Psi)=[(\srT_U(1))_U D_U]X_U+\srV_U(\Psi).
+\]
+Here \(D_U\) is a localized divisor and \(X_U\) a polynomial in
+unweighted cuts. In a jump term these are \(J_{U,j}\) and the
+divided difference of the \(k\)-th power. Only the correction
+\(\srV\) has to be transported to arbitrarily fine levels. It
+vanishes on charts with torsion or a singular finite frame, and
+its values add under refinement. A chart can now be tested against
+arbitrary finite residue cells in lattice coordinates. After we lift
+the resulting classes into a common Banach space, estimates on cells
+and on their finite Fourier transforms force these data to be
+periodizations of an ordinary Schwartz function. Thus summation over
+rational matrices supplies automorphy and the full archimedean
+variable.
+
+For the resulting functions the exact change of variables at the
+finite places includes a multiple of \(L(\gamma)/d\), coming from
+translation of a cut on a zero-dimensional component. This term is
+retained in the closed pair. The identity for changes of a single
+column, combined with a cocycle calculation, then propagates the
+telescoping identities to all of \(\srGL_k(\srA_E)\).
+Finally a shrinking cell and its dual in an extra column compute the
+two Hodge operations by a product rule. We give the analytic
+reconstruction from finite cells first, since it explains the
+uniformity required of all the estimates.

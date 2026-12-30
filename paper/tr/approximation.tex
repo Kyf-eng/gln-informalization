@@ -1,0 +1,329 @@
+\section{Convex approximation of local integrals}
+\label{tr:amplecalculus}
+
+The purpose of this section is to turn the quantitative
+information on individual entries into simultaneous control of
+the lattice sums and integrals defining the classes. Even when
+the final expression is a sum of rapidly decreasing functions,
+the lattice, its marking and its rank may change with the place.
+A useful intermediate description uses a large finite window
+in which each short vector has its own residue. We recover the
+age of one vector at that residue and its real address. These
+variables have different homogeneities. The age scales as a
+divisor, while the address can be read on the part of a chain
+where that age is positive. Taking their product is the operation
+that allows reconstruction of a smooth weight.
+
+In addition to Theorem~\ref{tr:basicintegral} we will need
+the following assertion from the same argument. Use a scale
+\(R\ge2\) as in \S\ref{tr:cuts}, and denote by \(O_{\rm pol}(D)\)
+a bound \(C R^C D\) with a fixed \(C\) (which may change).
+Denote a bound by \(C_A R^{-A}D\) for every \(A>0\) by
+\(O_{\rm rap}(D)\). The convention is uniform in auxiliary
+indices. Write
+\[
+ V_{M,t}(\phi)=U_{t_M^{-1}(t)}(\phi),\qquad
+     P_{D,\kappa}(\psi)(x)=
+       \psi(x_\infty/\kappa)
+          {\bf1}_{D^{-1}\widehat{\trZ}^{\,n}}(x_f).
+\]
+Fix a base window \(N_0=(D_0,M_0)\). A quantity, possibly
+evaluated only at certain times, will be called \emph{thin}
+here if it has a bound
+\begin{equation}\label{tr:thinR}
+             O_{\rm pol}\big(z+E_{D_0,M_0}(R^C)\big)
+                                  +O_{\rm rap}(h)
+\end{equation}
+for a fixed \(C\). A time is central at \(b\ge1\) in a
+window if the ball is moderate at \(b\) and is either
+\(b\)-spanning or has
+\(\operatorname{tr} B'_t\ge 1/b\).
+Increasing \(b\) preserves this condition.
+
+\begin{theorem}[Convex control at central times]\label{tr:ample}
+Let \(K\) be basic in \(N=(D,M)\), let \(b\ge1\) be
+polynomially bounded and let \(\psi\) be a fixed nonnegative
+real Schwartz function with \(\psi(0)>0\).
+Take one of the following pairs \((J,I_t)\).
+\[
+  (\langle K\rangle_N,t),\qquad
+  (h(K,\phi),V_{M,t}(\phi)),\qquad
+  (h^0(K,f), f(0)t).
+\]
+Here \(\phi\) fits \(N\) and
+\(p_l^\infty(\phi)\le C_l B^{l+1}\) for all \(l\), for a
+single \(B=O_{\rm pol}(1)\). For \(f\) each Schwartz seminorm
+is polynomially bounded with the exponent allowed to depend
+on the seminorm. There exist functions \(H,u\) with
+\(H\triangleright u\) and \(|H|+|u|=O_{\rm pol}(h)\)
+such that
+\begin{enumerate}[label=(\roman*)]
+\item At every central time \(t\) in \(N_0\) at \(b\), the difference
+\[
+        H-a_1 t-a_2 V_{M_0,t}(P_{D_0,\kappa}(\psi))
+\]
+is thin, for some polynomially bounded scalars \(a_1,a_2,\kappa\)
+with \(\kappa\ge b\), independent of chain and time.
+\item At every central time \(t\) in \(N\) at \(b\),
+\(u-K(0)I_t\) is thin.
+\item If on a chain every \(t\in I_M\) with
+\(K(\mathfrak b_t)\ne K(0)\) is preceded, possibly with equality,
+by a time central at \(b\) in \(N\), then \(u-J=O_{\rm rap}(h)\)
+there.
+\end{enumerate}
+\end{theorem}
+
+A wide averaging test in (i) will control the possible
+contribution of \emph{all} short vectors to the cost of making
+\(u\) convex. It is important that this test need not be adjusted
+to the individual chain. The assertion for the constant weight
+at the origin concerns its value \(K(0)\) on the zero ball.
+
+\subsection{A calculus at fixed precision}
+
+We give the argument for an accuracy parameter \(0<\epsilon\le1\)
+with \(|\log\epsilon|=O_{\rm pol}(1)\). Polynomial bounds
+throughout will be independent of \(1/\epsilon\). We allow
+\(O_{\rm pol}(\epsilon h)\) error, called a small error.
+Fix quantities \(y,\Psi,e\), all \(O_{\rm pol}(h)\), with
+\(\epsilon h\le e\). In applications \(y\) will be a stopping
+time, \(\Psi\) a sum of weighted ages, and \(e\) will be thin
+in one application and equal to \(O(h)\) in another.
+Use the following conventions just for this calculation.
+\begin{enumerate}[label=(\alph*)]
+\item A function is \emph{standard} if it equals
+\(a y+b_1\Psi+O_{\rm pol}(e)\)
+with polynomially bounded scalar coefficients.
+\item Write \(u\in\mathcal U\) if there is a standard convex
+\(Q\) such that \(u+Q\) is within small error of a convex
+function. This only requires finite size for each fixed
+parameter. The intermediate convex function may be large.
+The class is closed under addition, maxima and multiplication
+by nonnegative polynomially bounded scalars. For a maximum
+add all the correcting \(Q\)'s first.
+\item Let \(\mathcal D\) consist of the functions in
+\(\mathcal U\cap(-\mathcal U)\) of size \(O_{\rm pol}(h)\), and
+\(\mathcal D_0=\{u\in\mathcal D: |u|=O_{\rm pol}(e)\}\).
+\end{enumerate}
+All choices come with the indicated uniform bounds. If \(u\)
+is standard and in \(\mathcal U\), then \(u\in\mathcal D\).
+Indeed \(u+Q=P\) within small error for a convex \(P\), which
+is then itself standard. Thus \(-u+P\) is close to \(Q\).
+Moreover
+\begin{equation}\label{tr:dom}
+ u\in\mathcal D\quad\Longrightarrow\quad
+    H\triangleright v,\qquad v-u=O_{\rm pol}(\epsilon h),
+             \quad H\ \text{standard}
+\end{equation}
+for some \(H,v\). In fact if
+\(\pm u+Q_\pm=P_\pm+O_{\rm pol}(\epsilon h)\)
+use \(H\pm v=P_\pm+Q_\mp\).
+Hence \(H\) and \(v\) have polynomial size as well.
+
+\begin{lemma}\label{tr:supportcalc}
+The spaces \(\mathcal D,\mathcal D_0\) are closed under
+linear combinations of uniformly bounded families in these
+spaces with polynomially bounded sum of absolute coefficients,
+and under small errors. For \(m\) polynomially bounded, let
+\(u_1,\ldots,u_m\in\mathcal D\) uniformly.
+Any supremum of linear combinations of these \(u_j\) with
+polynomially bounded real coefficients lies in \(\mathcal U\).
+It belongs to \(\mathcal D\) if it differs from a member of
+\(\mathcal D\) by \(O_{\rm pol}(e)\). In particular
+\(\mathcal D_0\) is closed under these suprema, infima and
+sorting of polynomially many inputs.
+\end{lemma}
+\begin{proof}
+For finite sums with bounded total absolute coefficients use
+\eqref{tr:dom} and add the corresponding standard convex functions
+with absolute coefficients. The number of summands in such a
+weighted sum requires no bound. Small errors are harmless by
+definition. For the supremum use \eqref{tr:dom} individually and
+add \(A\sum_j H_j\), where \(A\) bounds every coefficient in
+absolute value. The supremum of the resulting convex functions
+is convex, since finite nets of coefficients converge in
+\(|\cdot|_h\) at fixed parameters. The errors add to at most
+\(O_{\rm pol}(\epsilon h)\).
+For the further assertion subtract the member of \(\mathcal D\).
+The difference is still in \(\mathcal U\) and is standard,
+so is in \(\mathcal D\). Finally the sum of the \(k\) largest
+inputs is a maximum of subset sums, and each sorted coordinate
+is a difference of two such expressions.
+\end{proof}
+
+For \(0\le T\in\mathcal D_0\) say that \(m\) is a label for
+\(T\) if \(m=O_{\rm pol}(1)\) on \(\{T>0\}\) and
+\(Tm\in\mathcal D_0\). Values elsewhere are arbitrary.
+We use the following rule for functions of labels. Suppose
+\(x=(x_1,\ldots,x_j)\) consists of polynomially many labels
+and a function \(F\) on \(\{T>0\}\) is polynomially bounded.
+Assume that at each point \(p\) there are coefficients
+\(c_i=O_{\rm pol}(1)\) giving, for every \(p'\) in that set,
+\begin{equation}\label{tr:secondorder}
+ \left|F(p')-F(p)-\sum_i c_i\big(x_i(p')-x_i(p)\big)\right|
+          \le C R^C\big(|x(p')-x(p)|^2+\epsilon\big).
+\end{equation}
+Then \(F\) is a label for \(T\). Indeed the tangent expressions
+for \(F+A(1+|x|^2)\) with \(A\ge C R^C+\sup|F|\) lie below
+its values up to \(C R^C\epsilon\), with equality at the base
+point. Multiply by \(T\) and take their supremum, including
+the zero function. The result is in \(\mathcal D_0\) by
+Lemma~\ref{tr:supportcalc}. Use the same argument for the
+quadratic alone and subtract. This proves the rule.
+It allows sums, products, \(C^2\) substitution with polynomial
+bounds through order two on the relevant segments, and
+\(O_{\rm pol}(\epsilon)\) perturbations. It even permits any
+bounded truth table in polynomially many zero-one labels with
+polynomial output bound, since distinct binary vectors are
+at distance at least one. No enumeration of the truth table
+is required. If \(0\le T'\in\mathcal D_0\) and
+\(T'\le C R^C T\), labels of \(T\) are labels of \(T'\).
+In fact \(T'/T\) is a label of \(T\), and we can multiply.
+
+\begin{lemma}\label{tr:shortlabel}
+Let \(0\le Y=O_{\rm pol}(h)\) and \(m=O_{\rm pol}(1)\).
+If \(Y,Ym,Ym^2\in\mathcal D\), then \(m\) is a label
+of any \(0\le T\in\mathcal D_0\) with \(T\le Y\).
+Also \(\min(Y,W)\in\mathcal D_0\) for \(0\le W\in\mathcal D_0\).
+\end{lemma}
+\begin{proof}
+Take the supremum of
+\(2a(T+Ym)-a^2Y-Ym^2\) over \(|a|\le1+\sup|m|\).
+This is \(T^2/Y+2Tm\), using value zero when \(Y=0\).
+It belongs to \(\mathcal D_0\) by Lemma~\ref{tr:supportcalc},
+since its absolute value is \(O_{\rm pol}(T)\).
+Subtract the formula with \(-m\). The last assertion follows
+by taking the negative of \(\max(-Y,-W)\).
+\end{proof}
+
+\subsection{Integrating variables with differing time scales}
+\label{tr:processes}
+
+Assume \(0\le z\in\mathcal D_0\). Let \(Q'\) be a positive
+semidefinite matrix whose entries are polynomially bounded
+and are labels for \(z\). Take polynomially many pairs
+\((Y_i,u_i)\) with \(0\le Y_i=O_{\rm pol}(h)\) and
+\(u_i\in\trR^n\) polynomially bounded. Suppose
+\begin{equation}\label{tr:horodata}
+        Y_i\,\omega(u_i)\in\mathcal D
+\end{equation}
+for every \(\omega\) with polynomial bounds through order two
+on the relevant ball, uniformly for such families.
+Let
+\[
+  d_z(t)=
+  \begin{cases}
+      1&t<0,\\
+      \exp(-2t/z)&t\ge0,\quad z>0,\\
+      0&t\ge0,\quad z=0.
+  \end{cases}
+\]
+
+\begin{lemma}\label{tr:processlemma}
+Let \(0\le V\in\mathcal D_0\). On \(-V<s<0\) form the variables
+\begin{equation}\label{tr:processvars}
+     d_z(-s)Q',\qquad
+        d_z(s+Y_i),\qquad {\bf1}_{s+Y_i\ge0}\,u_i.
+\end{equation}
+Integrating any of their coordinates in \(s\) gives a member
+of \(\mathcal D_0\). Before integration one may repeatedly
+adjoin polynomially many functions by \eqref{tr:secondorder}
+on the whole domain of chain-time pairs, in a fixed number
+of stages. The same conclusion holds for every resulting
+measurable integrand.
+\end{lemma}
+\begin{proof}
+Take \(L=1+|\log\epsilon|\), so \(e^{-2L}\le\epsilon\).
+Use the times
+\[
+            -V,\quad 0,\quad -Lz,\quad
+       -E_i,\quad -E_i+Lz,\qquad E_i=\min(Y_i,V+Lz).
+\]
+By Lemma~\ref{tr:shortlabel} they are in \(\mathcal D_0\).
+Clip to \([-V,0]\) and sort. Consider any consecutive pair
+\(a,a+T\), and put \(s=a+\theta T\), \(0<\theta<1\).
+We need two properties of an integrand on this piece.
+It must give a label of \(T\) for every fixed \(\theta\),
+and the change under a variation of \(\theta\) by at most
+\(\epsilon\) must be \(O_{\rm pol}(\epsilon)\) when \(T>0\).
+Both are preserved by \eqref{tr:secondorder}. If they hold,
+apply midpoint quadrature of mesh at most \(\epsilon\)
+in \(\theta\), multiplying by \(T\). The average belongs to
+\(\mathcal D_0\) by Lemma~\ref{tr:supportcalc}, regardless of
+the number of points, and the error is \(O_{\rm pol}(\epsilon h)\).
+There are only polynomially many pieces.
+
+For breakpoints \(\alpha\le\beta\) in the list before clipping,
+use the ramp zero before \(\alpha\), one at and after \(\beta\),
+and linear between. This includes the step at \(\alpha=\beta\).
+It has both properties. Indeed the piece lies wholly below
+the ramp, in it or above it. In the ramp case
+\(T\le\beta-\alpha\), so the Lipschitz constant in \(\theta\)
+is at most one. Let \(T_1,T_2\) be the lengths within
+\((\alpha,\beta)\) and above \(\beta\) respectively. They
+belong to \(\mathcal D_0\) by clipping the two endpoints.
+The length times the ramp value is
+\[
+        T_2+T_1\frac{\max(\alpha,\min(s,\beta))-\alpha}
+                          {\beta-\alpha}
+\]
+with zero fraction at equality. The fraction is a label for
+\(\beta-\alpha\), hence for \(T_1\). This proves the claim.
+A step at \(-E_i\) may be multiplied by \(u_i\), since its
+product with \(T\) is a length in \(\mathcal D_0\) at most
+\(E_i\le Y_i\), to which Lemma~\ref{tr:shortlabel} applies.
+It gives the same step as at \(-Y_i\) on our open interval.
+A step at \(-Lz\) can similarly be multiplied by \(Q'\).
+
+Up to \(O(\epsilon)\), \(d_z(s+Y_i)\) is the exponential
+of \(-2L\) times the ramp from \(-E_i\) to \(-E_i+Lz\).
+Indeed the substitution of \(E_i\) for \(Y_i\) changes
+nothing unless both exponential values are at most
+\(e^{-2L}\). For the first variable in \eqref{tr:processvars},
+multiply the step at \(-Lz\) times \(Q'\) by the exponential
+of \(-2L\) times one minus the ramp from \(-Lz\) to zero.
+The error is \(O_{\rm pol}(\epsilon)\). All exponentials used
+have nonpositive arguments, so the two properties follow.
+\end{proof}
+
+\begin{corollary}\label{tr:singleintegral}
+Let \(F(u,b_1,Q_1)\) have polynomial bounds through order two
+for polynomially bounded arguments with \(b_1\ge0,\ Q_1\ge0\),
+allowing derivatives from the cone. For one pair \((Y,u)\)
+as above and a scalar \(B_1\ge0\) of polynomial size,
+\begin{align}
+ &\int_{-Y}^0 F\big(u,B_1 d_z(s+Y),d_z(-s)Q'\big)\,ds
+                          -Y F(u,0,0)\in\mathcal D_0 ,
+                       \label{tr:singleI}\\
+ &\int_{-\infty}^0
+      \big(F(0,0,d_z(-s)Q')-F(0,0,0)\big)\,ds
+                               \in\mathcal D_0 .\label{tr:singlezero}
+\end{align}
+Both integrals are absolutely convergent. The integral before
+subtraction in \eqref{tr:singleI} belongs to \(\mathcal D\).
+\end{corollary}
+\begin{proof}
+In \eqref{tr:singlezero} integrate first over \((-Lz,0)\)
+as in Lemma~\ref{tr:processlemma}. The omitted absolute
+integral is \(O_{\rm pol}(z e^{-2L})\), by the mean value
+bound. In \eqref{tr:singleI} first replace \(Y\) everywhere
+by \(Y'=\min(Y,2Lz)\). This is in \(\mathcal D_0\)
+and \(u\) is a label for every length no greater than \(Y'\)
+in \(\mathcal D_0\). Thus the proof of
+Lemma~\ref{tr:processlemma} applies directly with \(V=Y'\)
+and the single pair \((Y',u)\).
+
+To compare with the desired expression when \(Y>2Lz\), split
+the integrand after subtraction into the terms where only
+the second, or only the third argument varies from zero,
+and a mixed remainder. By the bounded second derivatives
+the remainder is
+\(O_{\rm pol}(d_z(s+Y)d_z(-s))\).
+For \(z>0\) the product is \(e^{-2Y/z}\) inside the interval,
+so the integral of the remainder for either length is
+\(O_{\rm pol}(\epsilon h)\). The individual terms depend
+only on distance to one end and have tails of size
+\(O_{\rm pol}(z e^{-4L})\). For \(z=0\) all differences
+vanish in the interior. This proves both assertions, the last
+using \eqref{tr:horodata}.
+\end{proof}

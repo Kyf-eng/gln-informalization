@@ -1,0 +1,499 @@
+\subsection{Periods with values in the class algebra}\label{tr:transform}
+
+Although an integral with values in a Banach space commutes with
+continuous linear maps, the size on \(A\) has homogeneity \(1/e\).
+We will use Banach spaces mapping to \(A\), and will need to change
+these spaces during a calculation.
+
+If \(\mathcal F:G\to A\) is \(iF\), with \(i:B\to A\) continuous
+linear from a Banach space and \(F\) integrable for the period, define
+\(M_j(\mathcal F)=iM_j(F)\). These moments are well defined and
+commute with continuous linear maps on \(A\). In fact suppose that
+\(\mathcal F=i'F'\) as well. The map
+\[
+            B\oplus B'\longrightarrow A,\qquad
+                  (x,y)\longmapsto ix+i'y
+\]
+has closed kernel. In the Banach quotient by this kernel the two
+functions \((F,0)\) and \((0,F')\) agree. Hence their moments agree
+there whenever defined. We will also use the following consequence.
+If \(F\) is integrable for the period and \(M_j(\lambda F')=0\)
+for every continuous linear functional \(\lambda\) on \(B'\) for
+which this scalar moment exists, then \(M_j(\mathcal F)=0\).
+Indeed compose with the continuous linear functionals on the
+quotient. The scalar moments in question exist since the scalar
+functions coincide with projections of \(F\). These functionals
+separate points of the quotient. No separation assumption on the
+dual of \(A\) is needed. Sums of moments can be computed using direct
+sums of the spaces.
+
+\paragraph{Simultaneous approximation.}
+Call a set of indices \(J\) with a height \(h_j\ge2\) counted if
+\(\sum_{j\in J} h_j^{-D}<\infty\) for some \(D\). In particular
+there are \(O(l^D)\) indices of height at most \(l\).
+Say that a collection of properties of a Banach space \(B\) with a
+continuous injection \(i:B\hookrightarrow A\) is realizable to all
+orders in degree \(r\) if there is a fixed family
+\(\mathcal E_l\) of sums of terms \eqref{tr:explicitterm} of degree
+\(r\), with the uniform polynomial bounds there at scale \(l\),
+such that for every integer \(K\ge0\) there is such a \(B,i\)
+satisfying the properties and
+\begin{equation}\label{tr:ord}
+  \forall l\ge2,\quad \forall y\in B,\ \|y\|_B<1,\quad
+  \exists X\in\mathcal E_l,\qquad \|iy-X\|\le C_K l^{-K}.
+\end{equation}
+Here and below \(l\) may run over integers. The space, the maps
+in the properties and the constant may depend on \(K\).
+The growth exponents of the family \(\mathcal E_l\) cannot.
+
+\begin{lemma}[Weighted Banach spaces]\label{tr:allorders}
+Let \(J\) be counted, \(V\) a complex Banach space and
+\(T_j:V\to A\) continuous linear. Suppose that for \(\|b\|_V\le1\)
+the elements \(T_j b\) are sums of terms \eqref{tr:explicitterm}
+of degree \(r\), with uniform polynomial bounds at scale \(h_j\).
+Fix polynomial bounds \(0\le\nu_j\le h_j^{C_0}\) with
+\(\|T_j b\|\le\nu_j\) on this ball. Then the following property
+is realizable to all orders. There exist lifts
+\(\widetilde T_j:V\to B\) with \(i\widetilde T_j=T_j\) and
+\[
+           \|\widetilde T_j\|_{\rm op}\le h_j^C \nu_j^\theta
+              \quad\text{for some }C,\theta>0 .
+\]
+In particular, one may lift a separate counted family of individual
+classes \(Y_j\) with the same polynomial description and obtain
+\(\|\widetilde Y_j\|_B\le h_j^C\|Y_j\|^\theta\) at the same time.
+\end{lemma}
+\begin{proof}
+For fixed \(K\) put \(\epsilon_j=\nu_j^{1/(K+1)}\) and take
+\(C_1\ge1\) so that \(h_j\epsilon_j\le h_j^{C_1}\).
+Discard maps with \(\nu_j=0\). Put
+\[
+        a_j=(h_j^{D+C_1K}\epsilon_j)^e,\qquad S_j=a_j^{-1}T_j .
+\]
+For \(\|b\|_V\le1\) and \(l\epsilon_j\le h_j^{C_1}\),
+\[
+          l^K\|S_j b\|\le
+           h_j^{-D}(l\epsilon_j/h_j^{C_1})^K\le h_j^{-D}.
+\]
+Taking \(l=1\) shows that \(S:(b_j)\mapsto\sum_j S_j b_j\)
+is continuous linear on \(\ell^1(J,V)\), since the sum of sizes
+is bounded by \((\sum_j h_j^{-D})\|(b_j)\|_1^{1/e}\).
+Take \(B=\ell^1(J,V)/\ker S\) with the induced injection.
+The lift to coordinate \(j\) multiplied by \(a_j\) satisfies the
+asserted estimate with \(\theta=e/(K+1)\).
+
+Lift an element of the open unit ball to a sequence of norm less than
+one. Keep precisely the terms with \(h_j\le l\) and
+\(l\epsilon_j\ge1\). For all omitted terms
+\(l\epsilon_j\le h_j^{C_1}\), so the error is
+\(O(l^{-K})\). In the retained terms \(a_j^{-1}\le l^e\).
+Consequently all approximants belong to the family of sums over
+\(h_j\le l\) of \(c_j T_j b_j\) with
+\(|c_j|\le l^e,\ \|b_j\|_V\le1\). This family is independent of
+\(K\). For the final assertion take a disjoint union of the two
+index sets, replace \(V\) by \(\trC\oplus V\), and on the new
+indices take \(T_j(c,b)=cY_j,\ \nu_j=\|Y_j\|\).
+\end{proof}
+
+\begin{lemma}\label{tr:orderconsequences}
+Suppose some properties are realizable to all orders.
+\begin{enumerate}[label=(\roman*)]
+\item If a fixed class \(Y\) belongs to the image in each realization,
+then \(Y\) is explicit.
+\item Suppose each term of \(\mathcal E_l\) in \eqref{tr:ord}
+has exceptional factor vanishing off
+\(\Omega(l^C)\subset P\), where \(\Omega(R)\) is increasing and
+\(S_{t,i}=\Omega(i^t)\). If \(u_T\) is uniformly tame at scale
+\(T\ge2\) and agrees with a fixed function on \(\Omega(T)\), one
+can choose a realization and a sequence \(T_l\ge l\) for which the
+linear maps
+\[
+                y\longmapsto [u_{T_l}]\,iy
+\]
+converge uniformly on the unit ball to a continuous linear map
+\(B\to A\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), in the realization for order \(2j\) write \(Y=c_j i y_j\)
+with \(\|y_j\|_B<1\). For all sufficiently large \(l\),
+\(|c_j|\le l\) and
+\(|c_j|^{1/e}C_{2j}l^{-2j}\le l^{-j}\).
+Let \(j\) tend to infinity by increasing it at a sequence of such
+thresholds. This gives a single approximating family with negligible
+error and the same growth bounds, allowing an extra factor \(l\) in
+the coefficients.
+
+For (ii) take \(T_l=l^{\max(C,1)}\).
+The difference \([u_{T_{l+1}}]-[u_{T_l}]\) has size \(O(l^D)\)
+for some \(D\) and annihilates every element of \(\mathcal E_l\)
+by exact locality. Choose \(K>D+2\). Applied to the image of a
+vector of norm less than one, the difference thus costs at most
+\(O(l^{D-K})\), by \eqref{tr:ord}. The series of differences converges
+uniformly there, and scaling gives the asserted continuous linear
+limit.
+\end{proof}
+
+\paragraph{Bounds in the two tails.}
+In rational coordinates a test of level \(M\) is supported at the
+finite places in \(M^{-1}\widehat{\trZ}^{n\times k}\), is invariant
+there by \(M\widehat{\trZ}^{n\times k}\), and has Schwartz slices
+at infinity. A convenient gauge is
+\[
+     p_j(F)=M^j\!\max_{\substack{y\ {\rm finite}\\0\le a\le j}}\,
+         \sup_x(1+\|x\|)^j\|D_x^a F(x,y)\|,
+\]
+using the least such \(M\). Let \(G_k=\trG_k(\trA_E)\),
+\(v_k(\gamma)=|\det\gamma|_{\trA_E}\). Fix a common denominator
+\(\Delta_k\) for the entries of the finite components of
+\(\gamma,\gamma^{-1}\) in a set covering
+\(\trG_k(E)\backslash G_k\). Such a denominator exists by reduction
+theory. Call all \(\gamma\) with this denominator bound reduced at
+the finite places. Write \(R_\pm(\gamma)\) for the maximum
+archimedean entry norm of \(\gamma^{\pm1}\), and
+\(R(\gamma)=1+R_+(\gamma)+R_-(\gamma)\).
+We require \(|\mu|\) to be supported on the reduced set for \(k=r\)
+and \(\int R^j\,d|\mu|<\infty\) for every \(j\).
+
+Write \(\Theta_F=\Theta_F(1,\cdot)\).
+A family of tests \(F_{j,U}\), \(j\in\trZ\) and \(U\) in a
+countable set, is required to have a common finite level and the
+following bounds. For every integer \(j_0\) impose
+\begin{equation}\label{tr:tails}
+\begin{aligned}
+ \|\Theta_{F_{j,U}}(\gamma)\|&\le c_{j,U}R_-(\gamma)^K
+                                            &&(j\le j_0),\\
+ \|\Theta_{F_{j,U}}(\gamma)\|&\le c'_{j,U}R_+(\gamma)^{K'}/
+                         v_k(\gamma)^r       &&(j\ge j_0).
+\end{aligned}
+\end{equation}
+Each estimate must hold for arbitrarily large exponents on the
+corresponding side, with summable nonnegative coefficients allowed to
+depend on the exponent and \(j_0\), for all \(\gamma\) reduced at
+the finite places. We call the first bound sparse and the second
+dense. For \(k=r+1\) the exponent of the determinant is still \(r\).
+In either case one can pass to any subfamily of a half. These bounds
+imply absolute convergence at every \(\gamma\), by left automorphy.
+They also give continuity of the sums. For a compact set there are
+only finitely many translates needed to reduce the finite parts,
+since the bound on denominators is open and every point admits a
+translate. Use uniform convergence on the resulting bounded sets of
+archimedean parts and continuity of individual theta sums.
+
+Say that two such families \(F,Q\) are closed if
+\begin{equation}\label{tr:closed}
+         \sum_{j,U}\bigl(\Theta_{F_{j,U}}(\gamma)
+                -\log v_k(\gamma)\,\Theta_{Q_{j,U}}(\gamma)\bigr)=0 .
+\end{equation}
+Write \(A_{<j}\) for the same sum restricted to indices below \(j\),
+and \(F_{[j]}=\sum_U\Theta_{F_{j,U}}\), with \(Q_{[j]}\) defined
+likewise.
+
+\begin{lemma}\label{tr:tailslemma}
+For \(k=r\), a closed pair with values in a Banach space gives
+\(A_{<j}\) integrable for the period. Both \(F_{[j]}\) and \(Q_{[j]}\)
+are integrable for the period and all their moments can be computed
+by summation over \(U\). In particular those of orders \(<m\) vanish
+under the hypothesis on ordinary theta functions.
+\end{lemma}
+\begin{proof}
+At \(\rho(u)\gamma\) with \(v(\gamma)=1\), the two right sides in
+\eqref{tr:tails} are bounded by
+\(c_{j,U}e^{-Ku/n}R(\gamma)^K\) and
+\(c'_{j,U}e^{(K'/n-r)u}R(\gamma)^{K'}\).
+For a single layer use the first estimate at \(+\infty\), the second
+at \(-\infty\), with large enough exponents to absorb any fixed
+exponential and polynomial factor. Thus Fubini applies also after
+taking moments. For \(A_{<j}\) use the lower half directly at
+\(+\infty\) and the negative of the complementary half at
+\(-\infty\) by \eqref{tr:closed}. The additional factor is \(u\).
+Vanishing for Banach space valued ordinary theta functions follows
+from scalar vanishing by continuous linear functionals.
+\end{proof}
+
+\paragraph{The two faces.}
+For \(k=r+1\) write a matrix as \((X\mid y)\) and put
+\[
+ (\partial_0 F)(X)=F(X\mid0),\qquad
+ (\partial_1 F)(X)=\int_{\trA_E^r} F(X\mid y)\,dy ,
+\]
+using the Haar measure giving covolume one to \(E^r\).
+Write \(F^\epsilon=\sum_{j<0,U}\Theta_{\partial_\epsilon F_{j,U}}\).
+In addition to \eqref{tr:tails} require both faces of the lower
+halves to satisfy the sparse bound with \(k=r\) at each cutoff.
+Then \(F^\epsilon\) is defined and has absolutely convergent slices
+for the period. By itself this argument gives no decay at
+\(-\infty\).
+
+We use the following analytic input, a consequence of the face
+balance property for periods in the source.
+\begin{equation}\label{tr:balance}
+\begin{gathered}
+  \text{For scalar closed pairs of width \(r+1\) as above,}\\
+       M_{m-1}(F^\epsilon)=M_{m-1}(Q^\epsilon)=0
+          \quad\text{whenever the respective moments exist}.
+\end{gathered}
+\end{equation}
+For Banach space valued pairs, apply it after a continuous linear
+functional. This is legitimate, since each of the two face
+operations commutes with projection, as do the absolutely convergent
+theta sums on each slice. We will return to the analytic proof of
+\eqref{tr:balance}.
+
+\paragraph{Rational coordinates and the Fourier pairing.}
+We fix a basis \(e_1=1,e_2,\ldots,e_d\) of \(E/\trQ\) and a
+linear form \(\ell:E\to\trQ\) such that
+\begin{equation}\label{tr:basis}
+      \ell(e_i e_j)=\delta_{ij}\sigma_i,\qquad
+       \sigma_i\in\{1,-1\},\qquad \sigma_1=1 .
+\end{equation}
+Such coordinates always exist. In a power basis take \(\ell_0\)
+to be the last coordinate. For \(B(x,y)=\ell_0(xy)\) the Gram
+matrix has ones on the anti-diagonal and zeros above it.
+If \(d\ge2\), let \(u,v\) be the first and last vectors. Replace
+the intermediate \(w\)'s by \(w-B(w,v)u\). They lie in the
+orthogonal complement of the plane spanned by \(u,v\), and retain
+the same Gram matrix among themselves. In that plane the vectors
+\[
+               v+\tfrac12(\pm1-B(v,v))u
+\]
+are orthogonal of squares \(1,-1\). Induction, with the
+one-dimensional case immediate, gives a basis \(w_i\) with squares
+\(\epsilon_i=\pm1\). Take \(e_i=w_i/w_1\) and
+\(\ell(x)=\epsilon_1\ell_0(w_1^2 x)\).
+Let \(J_E\) be the diagonal sign matrix of \eqref{tr:basis} repeated
+\(r\) times. For \(g\in G\) with rational-coordinate matrix \(\bar g\)
+we have
+\begin{equation}\label{tr:fieldtranspose}
+             \overline{g^\vee}=J_E\bar g^{-t}J_E .
+\end{equation}
+Here the bar on a group element denotes restriction of scalars,
+and \(-t\) denotes inverse transpose. This follows by adjunction
+for the pairing \(\sum_j\ell(x_j y_j)\). With this pairing the
+field Fourier transform is the ordinary rational-coordinate
+Fourier transform evaluated at \(J_E X\), using the same Haar
+measure as in the face integral. Indeed \(J_E\) is unimodular
+locally and \(\ell\) is a nonzero rational functional on \(E\).
+
+\begin{definition}[Admissible test]\label{tr:admissible}
+Let \(p_1\ne p_2\) be rational primes.
+A square test \(\Psi\) is admissible for these primes if both
+\(\Psi\) and its field Fourier transform are supported on
+matrices invertible at every place over \(p_1,p_2\), and there
+is one constant \(C\) such that wherever the transform is nonzero
+its archimedean matrix \(X_\infty\) in rational coordinates
+satisfies
+\[
+        \|b\|\le C\max_{1\le j\le d}
+                    \|b\,m(e_j)X_\infty\|
+             \qquad(b\in(\trR^n)^*).
+\]
+Here \(m(a)\) denotes multiplication by \(a\) on \(E^r\).
+\end{definition}
+The finite condition has a useful coordinate description. A vector
+of finite adeles sent to zero by successive powers of \(p\) is
+supported at \(p\), by the local absolute values. At \(p\) the
+columns and their \(m(e_j)\)-translates span \(\trQ_p^n\)
+precisely when the columns generate
+\((E\otimes\trQ_p)^r\) over \(E\otimes\trQ_p=\prod_{v\mid p} E_v\).
+Thus the source's test for the absence of a nonzero annihilating
+row is equivalent to invertibility at all these places.
+
+\paragraph{Local notation for the generating series.}
+For each level \(M\) the chart data used below consist of a countable
+system of charts with times \(\tau_U\). On the sharp part of a chart
+one has \(z=0\), an invertible real lattice matrix \(g_U\), a density
+\(\delta_U>0\), and times \(a_U,b_U\) of entry and exit. The cut
+time of index \(j\) on this part is
+\begin{equation}\label{tr:cuttime}
+                 a_U+\chi_j(\delta_U)(b_U-a_U) .
+\end{equation}
+The jump \(J_{U,j}\) is a tame divisor bounded in absolute value
+by \(\tau_U\), obtained by integrating the chart weight times
+\(\chi_{j+1}(\delta)-\chi_j(\delta)\) along the chain, with
+\(\delta\) its density at that time. Thus on the sharp part
+\(J_{U,j}=\tau_U(\chi_{j+1}(\delta_U)-\chi_j(\delta_U))\).
+An index is adapted if \(q^j\) and the central density of the chart
+are within a factor \(3/2\). Write \(D\prec U\) if \(D\) is tame
+and \(|D|\le C\tau_U\) for some constant. Any point with
+\(z=0,\ D\ne0\) is then in the sharp part.
+
+Let \(\trJ=C_b^2(M_n(\trR),\trC)\) with the sup norm on
+derivatives up to order two. For \(w\in\trJ\), write \(w_U\)
+for evaluation at the chart matrix \(g_U\), using a fixed
+extension of the matrix coordinate outside the chart. We require
+that \(w_U D\prec U\) and that \(w\mapsto[w_U D]\) be continuous
+linear whenever \(D\prec U\). Write \(\mathcal T_U(\gamma)\) for
+the \(\trJ\)-valued ordinary theta function attached to the test
+\(\Psi\) in the chart. It must agree upon evaluation at any sharp
+lattice represented by \(g\in G\) with
+\(\Theta_\Psi(g,\gamma)\). Only the clean charts, those giving
+lattices with invertible finite frame and trivial torsion,
+represent such \(g\). The construction of these functions will be
+used also to control the growth of their moments.
+
+\begin{definition}[Generating series hypothesis]\label{tr:hasseries}
+Fix a level \(M\) divisible by the two primes, the level of \(\Psi\)
+and the field level needed for the charts. For every admissible
+\(\Psi\) as in Definition~\ref{tr:admissible} and every such \(M\),
+require a function \(\mathcal A:G\to A\) with the following
+properties.
+\begin{enumerate}[label=(\alph*)]
+\item The property of admitting a Banach realization
+\(\mathcal A=i A_{<0}\) by a closed pair \(F,Q\) of width \(r\)
+is realizable to all orders in degree \(r\), in the sense of
+\eqref{tr:ord}.
+\item In one realization, which need not be one of those in (a),
+the following identities hold. For every \(U,j\) take a divisor
+\(X_{U,j}\), agreeing with \eqref{tr:cuttime} on the sharp part
+when \(j\) is adapted, and write \(C_{U,j}=[X_{U,j}]\). Write
+\[
+  D_{U,j}=\sum_{t=0}^{r-1} C_{U,j+1}^{\,t} C_{U,j}^{\,r-1-t}.
+\]
+Each logarithmic summand has the form
+\begin{equation}\label{tr:logterm}
+       i\Theta_{Q_{j,U}}(\gamma)=Z[w J_{U,j}]Y
+\end{equation}
+for a function \(w\) with tame product and a class \(Y\), both
+allowed to depend on \(\gamma,j,U\). For adapted \(j\) and real
+\(D\prec U\), one has
+\begin{equation}\label{tr:restrict}
+ [D]\,i A_{<j}(\gamma)=
+     i'\Theta_H(\gamma)-\frac{L(\gamma)}{d} Z
+             [(\mathcal T_U(\gamma))_U D] C_{U,j}^{\,r-1}
+\end{equation}
+for an ordinary test \(H\) with values in another Banach space
+mapping to \(A\) by \(i'\).
+For all \(j,U\), if \(X\) has a rule
+\([D]X=Z[w_U D]Y\) for all complex \(D\prec U\), with fixed
+\(w\in\trJ\) and \(Y\in A\), then
+\begin{equation}\label{tr:flux}
+  X\,i\Theta_{F_{j,U}}(\gamma)=
+     X[(\mathcal T_U(\gamma))_U J_{U,j}]D_{U,j}.
+\end{equation}
+\item Let \(z_0=z,\ z_1=z'\) and
+\(x_{\phi,0}=x_\phi,\ x_{\phi,1}=-x_\phi^R\).
+For each \(\epsilon=0,1\) and real Schwartz function \(\phi\),
+take a closed pair \(F,Q\) of width \(r+1\) in a Banach space
+mapping to \(A\) by \(i\), satisfying the sparse face bounds.
+There are uniformly tame \(u_T\) at scale \(T\), equal to
+\(x_{\phi,\epsilon}\) on \(\Omega(T)\), with
+\begin{equation}\label{tr:bigface}
+\begin{aligned}
+ i Q^\epsilon(\gamma)&=\frac{\phi(0)}d [z_\epsilon]\mathcal A(\gamma),\\
+ [u_T]\mathcal A(\gamma)&\longrightarrow
+          i\bigl(F^\epsilon(\gamma)-L(\gamma)Q^\epsilon(\gamma)\bigr)
+                    \qquad(T\to\infty)
+\end{aligned}
+\end{equation}
+pointwise on \(G\). These data may depend on \(\epsilon,\phi\).
+\end{enumerate}
+\end{definition}
+
+For clarity, arbitrary function values outside the domain of the
+class map have class zero by convention in the original statements.
+In \eqref{tr:logterm} one may take \(w=0\) if that convention was
+used. In the definition of \(C_{U,j}\) one may likewise replace a
+nontame function at an unadapted index by zero. No additivity of
+this convention is being assumed.
+
+\begin{proposition}[The two moments of the series]\label{tr:momentclasses}
+Assume \eqref{tr:balance} and Definition~\ref{tr:hasseries}, with
+the support estimate of Lemma~\ref{tr:orderconsequences}(ii).
+Suppose
+\begin{equation}\label{tr:periodbound}
+ \forall\sigma\in\trR\quad\exists j,C\quad
+      |P_{\Theta_F}(u)|\le C p_j(F)e^{\sigma u}
+\end{equation}
+for all scalar square tests and suppose their moments vanish for
+orders \(<m\). Put
+\[
+                 \xi=M_{m-1}(\mathcal A),\qquad
+                 \eta=-d^{-1}M_m(\mathcal A).
+\]
+Both are explicit of degree \(r\), \(Z\xi=Z'\xi=0\), and
+for each fixed \(\epsilon,\phi\) there are \(u_T\) as in (c)
+and \(T_l\ge l\) with
+\begin{equation}\label{tr:hodgelimit}
+               [u_{T_l}]\xi\longrightarrow
+                       \phi(0)[z_\epsilon]\eta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{tr:tailslemma} the moments exist in every realization.
+Their images are independent of the realization. They are explicit
+by Lemma~\ref{tr:orderconsequences}(i). The ordinary theta functions
+used here also admit Banach space valued moments. Indeed, their
+slices are absolutely integrable, since summing a Schwartz bound on
+a lattice with fixed finite denominator costs a polynomial in
+\(R(\gamma)\) at each \(u\). More explicitly, the nonzero summands
+have coordinates \(T\in D^{-1}\trZ^{n\times r}\) for a fixed
+\(D\), by the finite denominator of \(\gamma^{-1}\).
+The inequality
+\(\|T\|\le C e^{-u/n}R(\gamma)\|T\rho(u)\gamma\|\)
+reduces the bound to the sum of
+\((1+\|T\|)^{-nr-1}\) times a polynomial, with coefficients
+depending on \(u\). Applying \eqref{tr:periodbound} to all norm-one
+functionals gives the same estimate in the Banach norm of the
+period. Using \(\sigma\)'s of opposite signs and arbitrarily large
+magnitude gives integrability and the bound
+\begin{equation}\label{tr:leadbound}
+                         \|M_m(\Theta_F)\|\le C p_j(F)
+\end{equation}
+for suitable \(C,j\).
+
+For fixed \(\epsilon\) use \eqref{tr:bigface} with \(\phi(0)=1\).
+Its first equation expresses \(d^{-1}[z_\epsilon]\mathcal A\)
+as the image of a face sum. The left side has a moment, and every
+existing scalar moment of order \(m-1\) on the right vanishes by
+\eqref{tr:balance}. The quotient argument at the start of this
+subsection proves \([z_\epsilon]\xi=0\).
+
+Now take a general fixed \(\phi\). For the multipliers \(u_T\) in
+\eqref{tr:bigface}, choose the realization \(B_0,i_0\) of (a)
+and the sequence \(T_l\) given by
+Lemma~\ref{tr:orderconsequences}(ii).
+Write \(D:B_0\to A\) for the limiting map, and
+\(\mathcal A=i_0 A_0\). The two equations of
+\eqref{tr:bigface} imply
+\[
+       D A_0 + \frac{\phi(0)}d [z_\epsilon] L\mathcal A
+                     =i F^\epsilon .
+\]
+The left side has a moment of order \(m-1\), so it must again be
+zero by the quotient argument. Thus
+\(D M_{m-1}(A_0)=\phi(0)[z_\epsilon]\eta\), which is precisely
+\eqref{tr:hodgelimit}. We used uniform convergence of multipliers
+on a Banach space to justify passage from the pointwise limit to a
+statement about a class.
+\end{proof}
+
+\begin{corollary}\label{tr:uniformhodge}
+Assume in addition that for all real Schwartz families
+\(\phi_i\) with polynomially bounded seminorms there are uniformly
+tame extensions of \(x_{\phi_i,\epsilon}\) from \(\Omega(i)\),
+uniformly in extra parameters. Then the two identities
+\eqref{tr:hodgeids} hold with the quantifiers there.
+\end{corollary}
+\begin{proof}
+First, for an explicit \(X\) and uniformly tame \(w_i\) negligible
+on \(\Omega(i)\), we have \([w_i]X\simeq0\) by the slow choice
+of \(l_i\) in Lemma~\ref{tr:trade}, the support estimate, and
+Lemma~\ref{tr:locality}. This argument works also at a scale
+depending on extra parameters. For \(l\ge i\) take \(w_{i,l}\)
+equal to \(x_{\phi_i,\epsilon}\) on \(\Omega(l)\), uniformly tame
+at scale \(l\). We have for every \(K\)
+\[
+        \|([w_{i,l+1}]-[w_{i,l}])\xi\|\le C_K l^{-K}
+                                  \qquad(l\ge i).
+\]
+Hence \([w_{i,i}]\xi\) agrees to negligible error with the limit
+as \(l\to\infty\). For each fixed \(i\) compare
+\(w_{i,\lceil T_l\rceil}\) with \(u_{T_l}\) in
+\eqref{tr:hodgelimit} for \(\phi=\phi_i\). The two agree on
+\(\Omega(T_l)\), so the limit is
+\(\phi_i(0)[z_\epsilon]\eta\). Any other extension is equivalent
+in this calculation by the first observation. For \(S_t\) use the
+same extension hypothesis at scale \(i^t\). Changing the sign of
+the second extension gives \eqref{tr:hodgeids}.
+\end{proof}

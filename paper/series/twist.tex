@@ -1,0 +1,330 @@
+\subsection{Transport of the finite windows}\label{sr:twist}
+
+We prove Proposition~\ref{sr:corner}. The issue with a finite
+idèle is that the test in the changed column can see a much
+finer window than the chart. Replacing all charts by their
+sheets would lose the terms on the sharp locus. We will
+integrate the new test in a fine window with cutoffs chosen
+to follow the coarse balls, and identify the difference on
+a sharp passage by its slope.
+
+Fix \(a\in\srA_{E,f}^\times\). Let \(A_a\) be multiplication
+by \(a\) on the finite column coordinates, extended by the
+identity on the real ones. We write
+\(\phi^a(x)=\phi(A_a x)\) and denote the transformed chain
+by \(c^a=A_a c\).
+For each finite place \(v\) of \(E\) choose \(b_v\in E^\times\)
+such that
+\begin{equation}\label{sr:bv}
+       |b_v|_v=|a_v|_v,\qquad
+       |b_v|_w\le |a_w|_w\quad\text{at every finite \(w\)}.
+\end{equation}
+By additive approximation \(b\in E\) can be made arbitrarily
+close to \(a\) in the finite adele ring, with
+\(ba^{-1}\) integral and a unit at \(v\). This gives
+\eqref{sr:bv}. One such choice works at all but finitely
+many \(v\), so we may and do use a finite set of \(b_v\)'s.
+
+Take \(m\ge1\) clearing all algebraic integer denominators of
+\(b_v,b_v^{-1}\). Fix a multiple \(M'\) of \(mM\) sufficiently
+large in divisibility that for \(A=A_a\) and for multiplication
+by each \(b_v\) we have
+\begin{equation}\label{sr:inside}
+ A_f^{-1}(M^{-1}\widehat{\srZ}^{\,n})
+       \subset (M')^{-1}\widehat{\srZ}^{\,n},\qquad
+ A_f(M'\widehat{\srZ}^{\,n})\subset M\widehat{\srZ}^{\,n}.
+\end{equation}
+Here \(A_f\) denotes only the finite matrix. These inclusions
+follow by clearing finitely many denominators. They ensure that
+a test \(\phi^a\) has level \(M'\) when \(\phi\) has level \(M\).
+We may take \(M'\) common to the two idèles \(a,1\).
+Throughout this argument \(M,M'\) are fixed.
+
+\paragraph{The corresponding time.}
+Given a fixed chain \(c\) and a time \(t\) for its fine
+window, define \(s=s_a(t)\) for the coarse window on
+the \emph{same} chain as follows. On a blurred chain take
+\(s=t\). On a sharp chain let \(v\) be its finite leg.
+Change from \(M'\) to \(M\) at the same radius, then
+use the shift on the fixed chain by \(b_v\).
+We use here \eqref{tr:fieldshift} and
+Proposition~\ref{tr:place}. At the resulting
+time the subgroup \(H\) of the sharp chain is
+\(m(b_v)H'\), where \(H'\) is the subgroup at \(t\).
+The time produced by a scalar \(b\) in place of \(b_v\)
+is nondecreasing in \(|b|_v\), hence identical for equal
+absolute values. We denote the fine and corresponding
+coarse balls by \(\mathfrak b'\) and \(\mathfrak b\).
+
+\begin{lemma}[Corresponding balls]\label{sr:partner}
+The two balls have full rank simultaneously, and on full
+balls their least heights over changes of integral basis
+are polynomially bounded in each other. There are a positive
+factor \(\rho(\mathfrak b')\) of finite range, constant on
+each full finite datum, and, for each full fine datum
+\(d'\), a coarse datum \(d_0\) and a fixed linear map \(L_{d'}\)
+of the real coordinate space such that
+\begin{equation}\label{sr:partnerlaw}
+   \delta(\mathfrak b)=\rho(\mathfrak b')\delta(\mathfrak b'),
+  \qquad
+   \mathfrak b'=d'(x)\ \Longrightarrow\
+                  \mathfrak b=d_0(L_{d'}x).
+\end{equation}
+The notation \(d'(x)\) means the ball with those finite and
+real coordinates. The shape bound for \(L_{d'}x\) is at
+most a constant times that of \(x\) on the indicated balls.
+For a clean \(d'\) one uses reduction of the datum and
+\(L_{d'}=1,\rho=1\).
+\end{lemma}
+\begin{proof}
+On a blurred chain the same real coordinates work, and at
+full rank the finite lift is invertible so that reduction
+is as asserted. On a sharp chain we have
+\begin{equation}\label{sr:sandwich}
+                       mH\subset H',\qquad mH'\subset H .
+\end{equation}
+In fact \(mb_v,mb_v^{-1}\) are integral at the leg, so they
+preserve the subgroup by the shift law.
+The real lattices of the visible atoms in either window,
+after multiplication by a fixed integer, embed in the other.
+To see this, take a lift in the relevant group, multiply by
+\(m\), and clear the finite denominator further to fit in
+the other window. Consequently ranks agree, and both
+the least nonzero length and the last successive minimum
+are comparable up to constant factors in the two full
+lattices. The fixed factors \(M,M'\) in the definitions
+of the forms do not affect this comparison. The basis
+argument of Lemma~\ref{sr:short}, with the lower determinant
+bound supplied by packing from the least length, proves
+polynomial comparison of the reduced heights.
+
+Suppose the fine datum is clean. We verify that the coarse
+images of \(H\) and \(H'\) coincide. If \(mw\in H'\)
+and \(w_f\) is in the fine window, the finite residue
+of \(mw\) is divisible by \(m\) modulo \((M')^2\).
+The invertible mark and trivial torsion imply that its
+integral free coordinates are divisible by \(m\) as well.
+Dividing that atom by \(m\) gives a lift \(u\in H'\)
+with \(u_\infty=w_\infty\) and
+\(m(u_f-w_f)\in M'\widehat{\srZ}^{\,n}\).
+Apply this first to \(w\in H\) visible in the coarse
+window. By \eqref{sr:sandwich} it produces a lift in
+\(H'\) with the same coarse cell. Conversely for
+\(w\in H'\) visible there, apply the argument to
+\(w/m\), which fits in the fine window. Now \(mu\in H\)
+has the required coarse cell and real part.
+The coarse image of \(H'\) is the reduction with the same
+real matrix. Indeed the fine vectors whose marks fit the
+coarse window have integral indices divisible by \(M'/M\).
+This proves the clean assertion.
+
+For an unclean full datum \(d'\) every occurrence on a fixed
+chain is sharp. Fix one occurrence with real frame \(g\).
+For any of the finitely many \(b=b_w\), form the coarse
+image of \(m(b)H'\) and choose its datum \(d_b\) and
+invertible real frame \(y_b\). This image is full by the
+same argument as for \eqref{sr:sandwich}. At any other
+occurrence with frame \(g'\), the corresponding coarse image
+for this \emph{same} \(b\) is given by datum \(d_b\) and frame
+\begin{equation}\label{sr:between}
+            m(b) g' g^{-1} m(b)^{-1} y_b .
+\end{equation}
+Here the matrices are archimedean. In fact to form the coarse
+atoms, take the fine ones and transform their real parts by
+\(m(b)\) and their finite cells by multiplication by \(b\),
+discarding cells missing the coarse window. This is exact by
+both inclusions of \eqref{sr:inside}. Changing \(g\) to \(g'\)
+transports the fine real parts by \(g'g^{-1}\), proving
+\eqref{sr:between}.
+
+Thus for each \(b\) the ratio of coarse to fine density is
+constant across all occurrences, since the change of real
+determinant is the same in numerator and denominator.
+At the leg \(v\) the scalar \(b_v\) produces a subgroup
+containing the other images, by monotonicity and
+\eqref{sr:bv}. Its ratio is therefore maximal. Choose once
+and for all a \(b\) with maximal ratio. At any occurrence
+its coarse marked lattice is contained in the one for the
+actual leg and has equal density, so the index is one.
+We may use this fixed \(b\) in \eqref{sr:between}.
+This is a linear function of \(g'\), with the two quadratic
+coordinates zero, and the claimed shape bound follows by
+boundedness of the fixed left and right factors and their
+inverses.
+
+To make the density factor a function on balls, choose one
+finite datum in each orbit under integral frame change.
+All ratios for realized data in the same orbit agree by
+changing frames of a single occurrence. Use arbitrary
+positive factors, say one, on unused orbits and in smaller
+rank, where both densities are zero. This gives
+\eqref{sr:partnerlaw} with only finitely many factors.
+\end{proof}
+
+\paragraph{Transport of the cutoffs.}
+A time correspondence alone is insufficient. The pulled weights
+must give tame divisors \emph{simultaneously} for all the chains.
+We construct such weights on the fine window, using a superscript
+\(a\) for the idèle. Write \(k_R\) for the common upper cutoff
+of the fine window, so its basic cutoff at zero move is
+\(k_R-\rho_R+\rho_R\chi_j(\delta)\), with \(\rho_R\) the
+plateau of \eqref{sr:plateau}. Put
+\begin{equation}\label{sr:twcut}
+     K^a_{R,j}= k_R-\rho_R+
+            \rho_R\chi_j(\rho(\mathfrak b')\delta(\mathfrak b')) .
+\end{equation}
+It equals one at the origin. The bounds on \(\rho^{\pm1}\)
+are constant. On each full frame the density multiplier is
+constant, so this defines a basic cutoff with the usual
+polynomial bounds in \(R,q^{|j|}\). In detail, to handle
+the last term multiply by the partition of unity on the
+full balls of polynomial height containing the support of
+\(\rho_R\). On each of those boxes the density and its
+first two derivatives are polynomially bounded by the form
+bounds and \eqref{sr:form}. The derivatives of the cut cost
+a polynomial in \(q^{|j|}\). These terms are exceptional,
+and the entire expression is supported where \(k_R\ne0\).
+The same proof as for ordinary basic cutoffs gives
+\eqref{sr:falls} with \(S_0=R,\ \Delta=q^j\), enlarging the
+constant by a bound for \(\rho,\rho^{-1}\).
+
+There is a \(C_0\) such that if \(R\ge\max(2,H_U)^{C_0}\),
+\(j\) is adapted to \(U\), and \(c\) meets \(U\), then
+at \emph{all} times \(t\) of the fine window one has
+\begin{equation}\label{sr:pullcut}
+     K^a_{R,j}(\mathfrak b')=
+             \chi_j(\delta(\mathfrak b)),\qquad s=s_a(t).
+\end{equation}
+Indeed choose \(b\) with \(q^b\ge \rho,\rho^{-1}\) on
+all balls. By change of window and adaptedness, for \(C_0\)
+large the ordinary fine basic cutoffs of indices \(j-b,j+b\)
+are exact along \(c\). The new exact cutoff is between
+these two exact cutoffs by monotonicity. The map
+\(x\mapsto k_R-\rho_R+\rho_R x\) fixes both endpoints, so
+fixes the intermediate value as well. Use \eqref{sr:partnerlaw}.
+
+For a coarse \emph{atlas} chart \(U\), we also need a basic
+jump weight \(N^a_{R,U,j}\) on fine balls, zero at the origin,
+such that on each fixed chain
+\begin{equation}\label{sr:pullstep}
+  N^a_{R,U,j}(\mathfrak b')
+   = \omega_U(\mathfrak b)
+                 (K^a_{R,j+1}-K^a_{R,j})(\mathfrak b').
+\end{equation}
+If \(R\ge\max(2,H_U)^{C_0}\), this is precisely
+\(N_{U,j,0}(\mathfrak b)\). At a nonzero coarse rise with
+\(\omega_U\ne0\) both indices are adapted, so apply
+\eqref{sr:pullcut}. At a zero rise the fine difference vanishes
+by \eqref{sr:twcut} and \eqref{sr:partnerlaw}.
+
+Here is the construction giving the required uniform estimates.
+There is a fixed increasing polynomial \(P_0\) such that the
+only fine atlas charts \(V\) which can contribute to
+\(\omega_U(\mathfrak b)\omega_V(\mathfrak b')\) satisfy
+\[
+                  H_V\le P_0(H_U),\qquad H_U\le P_0(H_V).
+\]
+Indeed apply Lemma~\ref{sr:partner} in each direction and
+the atlas bound by twice the reduced height on the nonzero
+locus. There are polynomially many such \(V\).
+In each contributing fine frame \(x\) of datum \(d'\)
+insert as a coefficient of the usual fine weight the sum
+\[
+      \sum_{\gamma}
+        \omega_{\mathfrak b_U}\big((L_{d'}x)\cdot\gamma\big).
+\]
+Here \(\omega_{\mathfrak b_U}\) is the box function, the dot
+denotes integral change of frame, and the sum is over
+unimodular \(\gamma\) taking the coarse finite datum \(d_0\)
+of \eqref{sr:partnerlaw} to the atom subgroup prescribed by
+\(U\). We may bound their entries by a fixed polynomial in
+\(H_U,H_V\). For a nonzero summand at a relevant occurrence,
+\(Q_{L_{d'}x}\gg H_V^{-1} I\) by the shape bound and
+\(\gamma^t Q_{L_{d'}x}\gamma\ll H_U I\). These inequalities
+bound every column. Use this truncated formula also away
+from such occurrences. It has polynomially many terms with
+polynomial derivative bounds, since each \(L_{d'}\) is
+fixed and a change of frame is linear in the coordinates
+with polynomial coefficients. Summing the resulting labelled
+fine weights gives exceptional weights \(W^a_{U,V}\), one
+for each \(V\), equal on fixed chains to the product
+\(\omega_U(\mathfrak b)\omega_V(\mathfrak b')\).
+They are supported where \(\omega_V\ne0\).
+The required jump is the sum over those \(V\) of
+\begin{equation}\label{sr:twbit}
+                   W^a_{U,V}(K^a_{R,j+1}-K^a_{R,j}).
+\end{equation}
+This proves \eqref{sr:pullstep} by the fine partition of
+unity, also when \(\mathfrak b'\) is not full since the
+cut difference then vanishes.
+
+\paragraph{A second telescoping argument.}
+Use the above construction in every column with
+\(a_1=\cdots=a_{k-1}=1,\ a_k=a\).
+At the fine level take the test
+\(\Psi^a=R_{C(a)}\Psi\). Write \(B^a_R(j)\) for the
+product \(H_{\boldsymbol\kappa}(\Psi^a)\) with
+\(\kappa_\nu=K^{a_\nu}_{R,j}\).
+Define \(P^a_{R,j,U}\) by the product rule of \eqref{sr:jump},
+with this test and these cutoffs at \(j+1,j\) in the earlier
+and later columns, respectively, and jumping weight
+\(N^{a_\nu}_{R,U,j}\) in column \(\nu\).
+Here all cut indices are used without local replacement.
+By \eqref{sr:pullstep},
+\begin{equation}\label{sr:twtelescope}
+    B^a_R(j+1)-B^a_R(j)=
+                    \sum_{H_U\le S(R)} P^a_{R,j,U}
+\end{equation}
+for a polynomial \(S(R)\ge R\).
+Indeed the fine difference is supported on the plateau.
+By Lemma~\ref{sr:partner} a polynomial height suffices for
+the coarse partition of unity there. The identity of weights
+along the chains, including at the subtraction point, gives
+the identity of integrals for each column. Sum the product
+differences as in \eqref{sr:whole}.
+
+The two estimates used in passing to the limit are as follows.
+\begin{enumerate}[label=(\roman*)]
+\item \(B^a_{q^m}(\pm m)\to0\). This is
+Corollary~\ref{sr:fallscor}(i) at the fine level with
+admissible \(\Psi^a\) and \eqref{sr:falls} for \eqref{sr:twcut}.
+\item If \(R\) and \(H_U\) are polynomially bounded in one
+another, \(P^a_{R,j,U}\) is negligible in \(R\) uniformly
+in \(j\). Expand the jumping factor into the weights
+\eqref{sr:twbit}. For a nonzero such weight, \(q^j\)
+is comparable to the central density \(\delta_V(x_*)\)
+of its fine chart, by the rise in \eqref{sr:twcut} and
+the uniform bounds on \(\rho,\rho^{-1}\).
+Hence \(q^{|j|}\) is polynomial in \(H_V\), and \(H_V\)
+and \(R\) are polynomially bounded in each other.
+All weights in the product satisfy \eqref{sr:falls}
+with \(S_0=R,\ \Delta=\delta_V(x_*)\).
+The jumping one has support in \(V\), so
+Corollary~\ref{sr:fallscor}(ii) proves the estimate, which
+persists after summing polynomially many terms.
+\end{enumerate}
+
+It follows that to prove Proposition~\ref{sr:corner} it
+suffices to establish
+\begin{align}
+ P^a_{R,j,U}
+    &=\mathcal E_U(\Psi,C(a))
+               &&\text{for the jump},\label{sr:targetjump}\\
+ [\srclip_{C\tau_U}(D)]B^a_R(j)
+    &=\mathcal E_U(\Psi,C(a))
+               &&\text{for the restriction, \(j\) adapted},
+                                              \label{sr:targetres}
+\end{align}
+whenever \(R\ge\max(2,H_U)^{C_0}\).
+Indeed the first identity at equality in this bound and
+(ii) give negligible sizes in \(H_U\) for the jump values.
+A nonzero value needs both indices adapted by
+\eqref{sr:pullstep}, so these sizes are summable.
+At \(R=q^m\), in the sum of \eqref{sr:twtelescope} over
+\(-m\le j<m\), only the terms with
+\(R^{1/C_0}<H_U\le S(R)\) could give an error in replacing
+the right side by the corresponding jump values.
+They are negligible in \(R\) even after summation, by (ii)
+and polynomial counting. The left side tends to zero by (i).
+Stopping the telescope before the fixed adapted \(j\) gives
+\eqref{sr:restrict} by \eqref{sr:targetres}.

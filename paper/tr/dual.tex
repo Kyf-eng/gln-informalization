@@ -1,0 +1,141 @@
+\subsection{Inversion, stays and exact cuts}\label{tr:dual}
+
+We use the symmetric window \(D=M\) from now on, unless specified.
+A tilde denotes the coordinates of a frame at the corresponding
+time on the ordinary mirror \(c^\vee\). The further involution
+\(J_E\) in \(R\) preserves all shape, blur and density bounds.
+The following formulas concern times in \(J_M\) outside the
+exceptional null set of Lemma~\ref{tr:flipidentity}.
+
+\begin{lemma}\label{tr:inverse}
+The two chart densities satisfy
+\(\widetilde\delta=1/\delta\). In a clean frame with mark \(c_0\)
+we can take
+\begin{equation}\label{tr:densityflip}
+ \widetilde Q=Q^{-1},\qquad
+  \widetilde c_0=c_0^{-t}\pmod {M^2},\qquad
+ \frac{\Delta^2}{\delta^2}
+       =\frac{\det(1+\widetilde B')}{\det(1+B')}.
+\end{equation}
+On the sharp part, even without cleanness, a shape bound \(H\)
+implies a mirror shape bound \(C_n M^4 H\).
+\end{lemma}
+\begin{proof}
+For a sharp ball the annihilator condition on a real vector \(y\)
+and a finite residue \(b\in C_M\) is
+\[
+     b\in T^\perp,\qquad M g^t y\equiv c_0^t b\pmod {M^2}
+\]
+where the congruence includes integrality. Thus the real projection,
+multiplied by \(M\), lies between \(M^2g^{-t}\trZ^n\) and
+\(g^{-t}\trZ^n\). Use the minima estimate of Lemma~\ref{tr:heights}.
+In the clean case the mirror matrix is \(g^{-t}\) with the specified
+mark. Reciprocity of densities follows from \eqref{tr:mpoisson}
+and the sharp density formula.
+
+In the blurred case use \(A=A_t\) of Lemma~\ref{tr:flipidentity}
+and let \(P_2\) be the inclusion of the second block. The first
+diagonal block of \((A+P_2P_2^t)^{-1}\) is \(Q^{-1}\), by taking
+the Schur complement. On the other hand
+\[
+ (A+P_2P_2^t)^{-1}
+   = A^{-1}-A^{-1}P_2(1+P_2^t A^{-1}P_2)^{-1}P_2^t A^{-1}
+\]
+by multiplication, and its first diagonal block on the right
+is \(\widetilde B+\widetilde g^t(1+\widetilde B')^{-1}\widetilde g\),
+since \(\widetilde A=A^{-t}\). Taking determinants of the update
+in the two ways gives
+\[
+      \det(1+B')\det Q=\det A\det(1+\widetilde B').
+\]
+This proves the assertions, since full blurred frames are clean.
+\end{proof}
+
+\begin{proposition}\label{tr:stay}
+For any polynomially bounded levels \(M=M_i\), the sets and stays
+\[
+         S_{a,i}=\Omega_{M,M}(i^a),\qquad
+          E_{a,i}=E_{M,M}(i^a)
+\]
+satisfy \eqref{tr:tubebounds} for sufficiently large \(i\), as
+well as \(z\le2E_{2,i}\) on \(S_{1,i}\).
+\end{proposition}
+\begin{proof}
+Only chains in the tube need be considered. On a sharp chain the
+change of variables \(-dt^\vee=\delta\,dt\) and
+\(\delta\ge H^{-n/2}\) at height \(\le H\) give the claim
+using the last bound of Lemma~\ref{tr:inverse}.
+On a blurred chain at this height,
+\(\Delta\ge H^{-n/2}(1+H)^{-n/2}\) by \eqref{tr:densityflip}.
+Thus \(z'=\Delta z\) gives the first assertion. To bound stays we
+cannot assume that mirror blur is bounded at such a time. But
+\(\Delta\) is constant and the two blur matrices vary with opposite
+exponential scales in the original time. Consequently
+\[
+ \frac{d}{dt}\log\delta
+    =\frac1z\left(\operatorname{tr}\frac{B'}{1+B'}
+          +\operatorname{tr}\frac{\widetilde B'}{1+\widetilde B'}\right).
+\]
+Wherever either blur exceeds one this is at least \(1/(2z)\).
+Since \(|\log\delta|\le(n/2)\log H\) at height at most \(H\), the
+total length of these exceptional times at that height is at most
+\(2nz\log H\). At all other times with the indicated height the
+mirror height is at most \(H\), and the result follows by the
+Jacobian bound. Finally starting from height \(\le i\) a forward
+move of length \(\le z/2\) multiplies the blur by at most \(e\)
+and leaves the new form between \(e^{-1}Q\) and \(Q\).
+This gives the last assertion.
+\end{proof}
+
+For a real adelic test \(\phi\) and a real archimedean test \(f\)
+write
+\begin{align}
+ h(\chi_j,\phi;c)
+ &=\int_{\trR}\left({\bf1}_{I_M}(t)\chi_j(\delta_t)m_{M,t}(\phi)
+                 -{\bf1}_{t\le0}\phi(0)\right)dt,\label{tr:cutmass}\\
+ h^0(\chi_j,f;c)
+ &=\int_{\trR}\left({\bf1}_{I_M}(t)\chi_j(\delta_t)
+               \int f\,d\gamma_{B'_t}
+                 -{\bf1}_{t\le0}f(0)\right)dt.\label{tr:cuthodge}
+\end{align}
+On a sharp chain the inner integral is \(f(0)\). On the tube
+both integrals are absolutely convergent. At the lower end
+\(\delta_t\to0\), by exclusion of all short nonzero atoms on
+a sharp chain and by determinant growth on a blurred chain.
+Use \eqref{tr:before} and, for the zero contribution, the
+bound \(O_f(\|B'_t\|_{\rm op}^{1/2})\) for the difference from
+\(f(0)\). On a full blurred chain the density tends to infinity
+at the upper end by \eqref{tr:densityflip} and the lower end of
+the mirror. On a sharp chain if the density stays bounded then
+there is a last full lattice, which has a finite passage interval.
+If the density tends to infinity the cut vanishes beyond some
+atomic time.
+
+For the functions required in \eqref{tr:hodgeids} take
+\(x_f=h^0(\chi_0,f;c)\) on the tube, extended by zero elsewhere.
+Here \(x=x_\beta\) with \(\beta\) the real slice of \(o\).
+There is no claim of tameness for this arbitrary extension.
+On sharp chains in the tube \eqref{tr:cuthodge} is \(f(0)\)
+times \eqref{tr:sharpintegral}. In particular
+\(x_f^R=h^0(\chi_0,f\circ J_E;c^\vee)\) on the tube.
+
+\begin{lemma}\label{tr:halves}
+On the tube one has
+\[
+       h(\chi_j,F\phi;c)
+           =G_c(F\phi)-h(\chi_{-j},\phi;c^\vee).
+\]
+\end{lemma}
+\begin{proof}
+Choose \(t_0=t_M(s_0)\in J_M\). Subtract
+\(U_{s_0}(F\phi)\) from the left side. By \eqref{tr:before} the
+remainder integrates
+\((\chi_j(\delta_t)-{\bf1}_{t\le t_0})m_{M,t}(F\phi)\)
+over \(J_M\), since the density is zero earlier, apart from a
+possible endpoint. The analogous subtraction on the mirror chain
+with \(t_0^\vee\) gives its negative by \eqref{tr:mpoisson},
+reciprocity of densities and
+\(\chi_{-j}(1/u)=1-\chi_j(u)\). The two primitives sum to
+\(G_c(F\phi)\) by \eqref{tr:green}, since \(F^2\) is even
+projection.
+\end{proof}

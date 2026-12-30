@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite this draft for the exposition and constantterm/gln for the original mathematics."
-title: "Reading the Grand Riemann Hypothesis in Lean. A quantitative Hodge inequality and a criterion for Hecke zeros"
+title: "Reading the Grand Riemann Hypothesis in Lean. Four polarizations and a conditional argument for partial products"
 authors:
   - name: "GLn Informalization Project"
-version: "0.1"
-date-released: "2026-12-29"
+version: "0.2"
+date-released: "2026-12-30"
 url: "https://github.com/Kyf-eng/gln-informalization"
 license: Apache-2.0

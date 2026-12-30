@@ -1,0 +1,183 @@
+\section{Recovery of a chain and the action of the field}
+\label{tr:recovery}
+
+A point of \(P\) is fixed only after evaluation on tests.
+To constrain its lattices and Gaussian parameters we need a
+recovery result. We give a direct proof. For a blurred chain we
+use Fourier transforms supported away from certain real subspaces.
+This avoids needing the quantitative estimates for entry times
+in the qualitative recovery argument.
+
+\begin{proposition}\label{tr:recover}
+Two chains with the same valuation have the same atomic times
+\(I_M\), mass measures \(m_{M,t}\), groups \(H_t\) and core
+for every \(M\). In a blurred description the matrix \(B'\)
+and the collection
+\[
+           \{(lv,gv,B[v]):v\in\trQ^j\}
+\]
+are determined by the valuation after the centering of
+Lemma~\ref{tr:clock}.
+\end{proposition}
+\begin{proof}
+Equality of valuations is equality of \(G_c\) by
+\eqref{tr:balanceprojection}. In particular both chains have
+the same \(z\). We explain first how to recover the groups once
+the times and measures have been recovered.
+For a parameter \(s\) a translation \(x\) belongs to \(D_s\)
+precisely when
+\begin{equation}\label{tr:recoverstab}
+       (G_c-U_s)(\phi(\cdot-x)-\phi)=0
+                                      \quad\text{for all tests }\phi.
+\end{equation}
+Necessity follows from the upper-end limit. For sufficiency
+apply the condition to the second difference
+\(2\phi-\phi(\cdot-x)-\phi(\cdot+x)\) with
+\(\phi=F\beta\), \(\beta\) even and nonnegative. The difference
+has integral zero, and its transform
+\(2(1-\trre\psi(x\cdot\xi))\beta(\xi)\) is nonnegative.
+Its integral against every later interval measure must vanish,
+since these integrals are nonnegative with zero total. Varying
+\(\beta\) forces the dual interval measures to be supported
+where \(\psi(x\cdot\xi)=1\), proving invariance.
+Now use \eqref{tr:before} on the atomic interval and
+\eqref{tr:whole} with \(L_c\) at its end to obtain the groups
+and core. If every parameter is atomic then \(L_c=0\) and the
+same criterion gives the whole space as core.
+
+\paragraph{Sharp case.}
+Use any window with modulus \(M\) and denominator \(D\), recording
+\(y\in D^{-1}\widehat{\trZ}^{\,n}\) modulo
+\(M\widehat{\trZ}^{\,n}\), with real coordinates unchanged.
+Write \(\Lambda_t\) for the projected group in this window.
+For a point \(x\) of the window use any lift to \(X\) and a
+test
+\[
+ \phi_x=h-h(\cdot-x),\qquad
+ h(u,y)=h_\infty(u){\bf1}_{M\widehat{\trZ}^{\,n}}(y).
+\]
+Here \(h_\infty\ge0\) is a smooth autocorrelation of a
+nonnegative bump, supported sufficiently near zero, with
+\(h_\infty(0)=1\). Thus \(F\phi_x\ge0\), and
+\(G_c(\phi_x)\ge U_s(\phi_x)\) for every \(s\).
+For \(t\in I_M\) the following tests for appearance hold.
+\begin{enumerate}[label=(\alph*)]
+\item If \(x\in\Lambda_t\), and the support of \(h\) meets the
+earlier projected groups only at zero, then \(G_c(\phi_x)\le t\)
+provided \(x\ne0\) and the support avoids \(x,-x\).
+Indeed \(m_{M,u}(\phi_x)\le1\) before time \(t\), and a lift of
+\(x\) in \(H_t\) gives equality of \(G_c\) and \(U_{t_M^{-1}(t)}\)
+on this difference. Use \eqref{tr:before}.
+\item If \(x\notin\Lambda_t\), a sufficiently small support gives
+\(m_{M,u}(\phi_x)=1\) for every \(u\le t\) by discreteness.
+Thus \(G_c(\phi_x)\ge t\).
+\end{enumerate}
+If a point belongs to one group at a common time and is absent
+from the other, it stays absent at a slightly later common time
+by right continuity. Taking the same sufficiently small bump
+contradicts (a) and (b). This proves equality of projected groups
+at all common times.
+
+Suppose the time interval of the first chain ends at a finite
+\(\tau\) in the second interval. Its earlier projected groups
+are all contained in the second group at \(\tau\). Thus (a)
+remains valid at \(\tau\) for every nonzero projected point
+of the first core. Indeed one has the required gap at zero,
+and the late term \(L_c(\phi_x)\) vanishes by translation
+invariance on the core. Formula \eqref{tr:whole} gives the same
+upper bound \(\tau\). By (b) the second group at \(\tau\)
+contains that projected core, for every denominator \(D\).
+If the first core contains a real line this contradicts
+discreteness. Otherwise it contains local lines at every finite
+prime. Choose \(q\) different from the exceptional prime of the
+second chain and prime to \(M\), and take \(D=q\). The first
+core then supplies a pure finite point of order \(q\), contrary
+to Lemma~\ref{tr:clock}. This proves equality of the intervals.
+The projected groups give all level \(M\) masses. For arbitrary
+tests pass to common multiples, using \eqref{tr:speed} to
+identify the two clocks. Its right side is already read off
+from the group in the finer window, and the clocks coincide
+sufficiently early.
+
+\paragraph{Blurred case.}
+Write \((B,B',g,l)\) for the data of the first chain and use
+tildes for the other. We may complexify all real test identities.
+Choose a real-place Schwartz function \(f\) with smooth Fourier
+transform of compact support in
+\[
+        \mathcal O=\{\xi:B'[\xi]>0,\
+                                \widetilde B'[\xi]>0\}.
+\]
+This is a dense open set. For a given finite coordinate \(y\)
+let \(M\) tend to infinity through the factorials and set
+\[
+       \phi_M(u,Y)=f(u){\bf1}_{y+M\widehat{\trZ}^{\,n}}(Y).
+\]
+These tests have integral zero. Their late terms vanish on
+both chains. Indeed the core of the first contains the real
+subspace \(\operatorname{im}B'\) by \eqref{tr:flow}, so both real
+Fourier components vanish on the annihilator. Apply the positivity
+following \eqref{tr:whole} with both signs, and likewise for the
+second chain.
+
+With the convention \(f(u)=\int\widehat f(\xi)e^{2\pi i u\cdot\xi}
+\,d\xi\), a vector \(v\) satisfying \(lv\equiv y\bmod
+M\widehat{\trZ}^{\,n}\) contributes
+\begin{equation}\label{tr:recoveratom}
+   e^{-\pi e^{-2t/z}B[v]}
+    \int\widehat f(\xi)e^{2\pi i gv\cdot\xi}
+                                  e^{-\pi e^{2t/z}B'[\xi]}\,d\xi
+\end{equation}
+to the mass. Only \(v\) with \(lv=y\) remain in the limit,
+at most one by injectivity. We detail the uniform integration
+argument. All \(v\) lie in a common lattice \(D^{-1}\trZ^j\).
+On \(t\ge0\), integration by parts gives for any \(a\) a bound
+\[
+ C_a (1+|gv|)^{-a} e^{-\pi e^{-2t/z}B[v]}
+              (1+e^{2t/z})^{2a} e^{-c e^{2t/z}}
+\]
+with \(c>0\) since the support is compact in \(\mathcal O\).
+The first two factors after the constant have sum
+\(O_a(e^{jt/z})\) for \(a>j\), by
+\(B[v]+|gv|^2\gg |v|^2\) and lattice counting.
+
+On \(t\le0\), discard first the \(v=0\) term. Away from a small
+real ball about zero, absolute summability and integrability for
+the other terms follow from temperateness. Apply it to \(f\)
+times a smooth cutoff vanishing at zero and equal to one outside
+that ball, with the fixed finite window
+\(D^{-1}\widehat{\trZ}^{\,n}\). Formula \eqref{tr:massintegral}
+is an identity of positive measures. Inside the small ball
+the argument for the bump in Lemma~\ref{tr:clock} gives
+\(O(\exp(-c e^{-2t/z}|v|^2))\) for every \(v\ne0\), choosing
+the ball sufficiently small for the common lattice. The zero
+term occurs eventually precisely for \(y=0\), in which case the
+subtraction in \eqref{tr:whole} gives an integrable
+\(O(e^{2t/z})\) as \(t\to-\infty\). This justifies passage to
+the limit by dominated convergence without any lower bound for
+the small nonzero values of \(B[v]\) in terms of \(|v|\).
+
+At \(y=0\), equality of the two limits for all \(\widehat f\)
+gives equality on \(\mathcal O\) of
+\[
+             \int_{\trR}
+          (e^{-\pi e^{2t/z} B'[\xi]}-{\bf1}_{t\le0})\,dt
+\]
+and the analogous expression for \(\widetilde B'\). These
+continuous functions are strictly decreasing in their positive
+quadratic arguments. Hence \(B'=\widetilde B'\).
+For \(y\ne0\), a vector with \(lv=y\) has \(B[v]>0\) by
+temperateness, as in the proof of Lemma~\ref{tr:flipidentity}.
+The limiting Fourier kernel is now
+\begin{equation}\label{tr:recoverkernel}
+ e^{2\pi i gv\cdot\xi}\int_{\trR}
+       \exp\{-\pi e^{-2t/z}B[v]-\pi e^{2t/z} B'[\xi]\}\,dt .
+\end{equation}
+Its modulus is strictly positive, and strictly decreasing in
+\(B[v]\). The limit kernel is zero when no such vector exists.
+Thus the sets of finite coordinates coincide. The modulus gives
+\(B[v]\) for each coordinate and the phase on an open set
+determines \(gv\). This proves the stated recovery of the
+collection, hence equality of all mass measures. The proof is
+complete.
+\end{proof}

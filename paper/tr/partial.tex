@@ -1,0 +1,80 @@
+\subsection{The deleted product}\label{tr:deleted}
+
+We collect the precise implication proved by the analytic and
+intersection calculations. This also indicates which assertion of
+the all-ranks project is needed for passage to completed functions.
+
+\begin{theorem}[Partial products]\label{tr:partial}
+For \(r\ge2\) let \(f,S,\alpha\) satisfy the hypotheses at the start
+of \S\ref{tr:operator}, including \eqref{tr:ram}. Assume
+the existence of the numerical data of
+Definition~\ref{tr:shtukas} for the field and rank in question.
+Then the product
+\[
+             H(t)=\prod_{v\notin S}\prod_{i=1}^r
+                            (1-\alpha_{v,i}q_v^{-t})^{-1}
+                        \qquad(\trre t>1)
+\]
+extends to an entire function with no zeros on \(\trre t>1/2\).
+For \(r=1\), under the hypotheses of Corollary~\ref{hk:root}, the
+corresponding assertion holds for
+\((t-1-i\tau)^k\) times the product, with \(k=0\) or \(1\) and
+\(\tau\in\trR\).
+\end{theorem}
+\begin{proof}
+In rank at least two the entire continuation was constructed
+in \eqref{tr:unr} and the argument following it, with
+\(w=t+(r-1)/2\). There is no zero for \(\trre t>1\) by absolute
+convergence of the logarithm. For \(1/2<\trre t<1\) a zero would
+give the two periods of Proposition~\ref{tr:twotests}.
+Choose the two primes outside the finite set there, and a common
+level for the two tests and the required charts. Lemma~\ref{tr:thetaop}
+supplies the period bounds and Theorem~\ref{tr:faceproof} supplies
+face balance. Use Proposition~\ref{tr:assembly} below for
+the geometric and series hypotheses. Hence
+Proposition~\ref{tr:fullpairing} gives
+\eqref{tr:pair}, contradicting Theorem~\ref{tr:nopair}.
+
+For the edge \(\trre t=1\), Corollary~\ref{ed:edge} applies
+with \(w=t+(r-1)/2\). The two common zeros in that argument
+would lie at \(w\) and \(w-1\), since the dual product vanishes
+at \(\bar w\) by conjugation of the parameters and
+\(r-\bar w=w-1\) on the edge.
+
+For comparison, the classical nonvanishing theorem of
+Jacquet and Shalika \cite{tr:JS} concerns the boundary for
+cuspidal automorphic representations. The proof just given uses
+the balanced lift for the particular eigenfunction at hand.
+
+When \(r=1\) the central character argument already identifies the
+eigenfunction with a scalar times a unitary id\`ele class
+character. At an unramified place its value on a uniformizer is
+\(\alpha_{v,1}\). The standard Hecke product, with its pole
+cancelled in the norm character case, has the claimed property
+by Corollary~\ref{hk:root} and Tate's theorem \cite{tate}.
+Removing a further finite set of factors multiplies it by entire
+functions \(1-\alpha_{v,1}q_v^{-t}\) which are nonzero for
+\(\trre t>0\).
+\end{proof}
+
+The zero-free conclusion for partial products concerns only the
+right half-plane stated. For instance, a deleted unramified local
+factor can introduce zeros on the line \(\trre t=0\).
+Another formulation uses the common zeros of the square integrals.
+Under the same hypotheses in rank at least two, if every entire
+continuation
+\[
+          \int_G F(x)f(x)v(x)^{t+(r-1)/2}\,dx
+\]
+vanishes at \(t\), then \(\trre t=1/2\). In fact on the right
+choose \(g\) with \(f(g)\ne0\), take the narrow test avoiding zero
+in \eqref{tr:unr}, and apply \eqref{tr:slideop} to move \(g\)
+to one. On the left use \eqref{tr:dualop} with \(f^\vee\) and
+Fourier inversion. This argument immediately permits any positive
+multiple of Haar measure. Also the required test can be chosen
+from the span of finite tensor products with an archimedean
+Schwartz function. The finite part of a locally constant compactly
+supported function on the adelic matrices is a finite sum of
+indicators of product cells, by compactness. Decompose each slice
+on such a common finite partition. Thus the product-test
+formulation gives the same implication by linearity.

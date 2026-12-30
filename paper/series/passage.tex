@@ -1,0 +1,433 @@
+\subsection{The change on a sharp passage}\label{sr:passage}
+
+We now compare the transported jump and cut with the original
+ones on sheets. There are two changes of time here. The map
+\(s_a\) moves the subgroup on the same chain. A different
+change of time, denoted by \(u(t)\), keeps the radius fixed
+when passing from \(c\) in the fine window to \(c^a\) in
+the coarse window. Their difference produces the logarithm.
+
+Let \(o\) be the origin test normalizing the chain times,
+\(o(0)=1,\ \int o=0\).
+For a finite \(v\mid p\) write \(q_v\) for its residue field
+order and \(e_v=\operatorname{ord}_v(p)\). Define \(z_v\)
+to be \(z_p/(e_v\log q_v)\) on sharp chains of leg \(v\),
+zero elsewhere, with \(z_p\) as in \eqref{tr:zzp}.
+For an infinite place \(w\) of degree \(d_w\) define \(z_w\)
+to be \(z/d_w\) on blurred chains of leg \(w\) and zero
+elsewhere. Thus \eqref{tr:placeanomaly} is the negative of
+the sum of the normalized place logarithms times \(z_v\)
+over all places. Put
+\[
+       f_a(c)=\sum_{v\text{ finite}}\log |a_v|_v\,z_v(c),
+       \qquad g_a(c)=\mathfrak G_c(o\circ A_a),
+       \qquad \ell_a=f_a+g_a .
+\]
+The sum is finite, and \(f_a\) vanishes on blurred chains.
+On a sharp chain with leg \(v\) only the term at \(v\)
+can contribute. We have
+\begin{equation}\label{sr:fibrea}
+                   [g_a]=0,\qquad
+         [f_a]=[\ell_a]=\frac{L(C(a))}{d} Z .
+\end{equation}
+The first assertion is the Green relation. For the second,
+recall why each finite fibre has class \(Z/d\).
+The field anomaly of \(b\in E^\times\) is a unit and is
+the negative sum of its place logarithms times the corresponding
+weights, using the local degrees at infinity. The infinite
+weights are normalized to have degree-weighted sum \(z\).
+Dirichlet's unit theorem applied first to \(b\in\mathcal O_E^\times\)
+identifies all the infinite weights modulo units. They thus
+equal \(z/d\) in the quotient by unit divisors. Apply the
+same anomaly relation to a generator of a positive principal
+power of the prime ideal of \(v\), using finiteness of the
+ideal class group and the product formula. This gives
+\(z_v=z/d\) in the quotient. Tameness of these weights also
+follows from the unit relation. The finite and infinite weights
+are nonnegative with disjoint supports, so the finite weight
+is the positive part of its difference from an infinite one.
+This gives the asserted class identity, with the finite
+normalization of absolute values in the product formula.
+
+\paragraph{Times and accumulated masses.}
+For a sharp chain denote by \(B_{c,M}(t,\phi)\) the
+regularized mass up to \(t\), including the linear term
+\(t\phi(0)\), that is
+\[
+       B_{c,M}(t,\phi)=t\phi(0)+
+            \int_{-\infty}^t\big(m_{c,M}(s,\phi)-\phi(0)\big)\,ds .
+\]
+Here \(m_{c,M}\) denotes the chain mass density in that time
+parametrization and agrees with the atomic mass for tests
+fitting the window. For an adelic linear change \(A\), define
+\(u_A(t)\) at level \(M\) on \(Ac\) by taking the same radius
+as the fine time \(t\) on \(c\). The map is an increasing
+bijection of the two time intervals, since linear change of
+variables preserves the set of atomic radii. At corresponding
+times the subgroups are carried to one another by \(A\).
+The normalization of accumulated masses gives
+\begin{equation}\label{sr:before}
+ B_{c,M'}(t,\phi\circ A)=B_{Ac,M}(u_A(t),\phi)
+                          +\phi(0)\mathfrak G_c(o\circ A).
+\end{equation}
+This is the change of variables for \eqref{tr:before}
+at the common radius. Increments transform
+without correction, and the origin normalization subtracts
+\(\phi(0)\mathfrak G_c(o\circ A)\) on the transformed chain.
+
+We will use the following test for a particularly simple
+change of time. Suppose that at the radius corresponding to
+\(t\), every \(w\) in the subgroup with zero real part satisfies
+\begin{equation}\label{sr:zerobox}
+       (Aw)_f\in M\widehat{\srZ}^{\,n}
+                   \quad\Longleftrightarrow\quad
+          w_f\in M'\widehat{\srZ}^{\,n}.
+\end{equation}
+Then \(u_A(t)=t-\mathfrak G_c(o\circ A)\).
+Indeed on a sharp chain the increment of time from an
+earlier radius to this one is the Green measure of the
+zero atom of the window, the box with zero real part and
+finite coordinate in the modulus lattice. This measure is
+supported on the subgroup at the later radius. Consequently
+\eqref{sr:zerobox} makes the two time increments equal.
+By \eqref{tr:clockeq}, as the earlier radius tends to
+\(-\infty\), each time differs
+by a quantity tending to zero from the accumulated functional
+on \(o\) at that radius. Apply \eqref{sr:before} with \(\phi=o\)
+and use that the accumulated functional on \(o\circ A-o\)
+tends to zero there, since this test vanishes at zero.
+
+\begin{lemma}\label{sr:track}
+Let \(c\) be sharp and fixed and put \(u(t)=u_{A_a}(t)\).
+At corresponding times the balls on \(c\) satisfy
+\begin{equation}\label{sr:trackeq}
+       \mathfrak b_{c,M}(s_a(t))
+                      =\mathfrak b_{c,M}(u(t)+\ell_a).
+\end{equation}
+On the passage through any clean sheet at level \(M'\)
+one has \(u(t)=t-g_a\).
+\end{lemma}
+\begin{proof}
+Let \(v\) be the leg of \(c\). Take \(b\in E^\times\)
+arbitrarily close to \(a\) at the finite adeles with
+\(|b|_v=|a_v|_v\), and put \(A=m(b)A_a^{-1}\).
+The chain \(Ac^a=m(b)c\) has the same time interval and
+subgroups at corresponding time values as \(c\), by
+Proposition~\ref{tr:recover} and fixedness. We compare it with \(c^a\), now using \(M\)
+on both sides.
+
+Here is a detail about approximation at the finite places.
+Purely finite elements of a sharp subgroup are supported
+at its leg prime \(p_0\). For \(A_f\) sufficiently close
+to \(1\), the component at \(p_0\) is integral invertible,
+so it preserves the modulus lattice on those elements.
+This proves \eqref{sr:zerobox} at every time on \(c^a\).
+More generally for a fixed real vector, if there are any
+lifts to the subgroup, their finite parts have a common
+value outside \(p_0\). At such primes \(A_f\) preserves
+the cell of that common value when it is in the local
+window. If outside at some prime, one can preserve failure
+to be in the window there. These are open conditions on
+\(A_f\), by the restricted product topology. At \(p_0\)
+take \(A_f\) sufficiently congruent to \(1\) to preserve
+all cells and their complement. Thus at that real vector
+membership in each finite cell is unchanged in both directions.
+This argument needs only approximation in the adele ring.
+The inverse of the approximating matrix need not be small
+in the restricted product group.
+
+The Green correction just calculated is
+\[
+       \mathfrak G_{c^a}(o\circ A)
+           =\mathfrak G_c(o\circ m(b))-g_a
+           =-f_a-g_a .
+\]
+Here the integral term in the Green transformation formula
+is zero since \(\int o=0\). The last equality is the field
+anomaly formula on a sharp chain at \(v\).
+It follows that the time on \(c^a\) is carried to time
+\(u+\ell_a\) on \(c\), and the subgroup there is the
+image under \(A\). At \(u=u(t)\) this image is
+\(m(b)H'\). Since \(|b|_v=|b_v|_v\), this is just
+the shifted subgroup defining \(s_a(t)\). Sharp balls
+are determined by their atom subgroups, proving
+\eqref{sr:trackeq}.
+
+On a clean fine sheet we can apply \eqref{sr:zerobox}
+directly to \(A_a\). One implication follows from the
+second inclusion of \eqref{sr:inside}. In the other direction
+the first inclusion puts \(w_f\) in the fine window. If
+its real part is zero, clean torsion forces the zero cell
+there. The change of time is therefore \(u(t)=t-g_a\).
+\end{proof}
+
+\begin{lemma}[Slope on the transformed chain]\label{sr:twlabel}
+Suppose \(c\) has a sharp passage through \(U\), at times
+\([a_U,b_U)\), and \(u+\ell_a\in[a_U,b_U)\).
+For a real column test \(\phi\) of level \(M\),
+\[
+        m_{c^a,M}(u,\phi)=
+          \lambda_U(\phi,a)=:\lambda^a(\phi)
+\]
+with the label in width one. The accumulated mass there is
+\begin{equation}\label{sr:twbefore}
+       B_{c^a,M}(u,\phi)=\lambda^a(\phi)u+r^a(\phi),
+\end{equation}
+where \(r^a(\phi)\) is locally trivial on the sharp patch
+of \(U\) in the sense used in Lemma~\ref{sr:slope}.
+\end{lemma}
+\begin{proof}
+For a full finite datum \((T,c_U)\), say a residue \(y\)
+lies above \(v_f\) if \(v_f\in M^{-1}\widehat{\srZ}^{\,n}\)
+and \(y-c_U M v_f\) belongs modulo \(M^2\) to \(T\).
+We claim that the atoms on \(c^a\) at \(u\) are exactly
+\begin{equation}\label{sr:twatom}
+     (g_U\alpha_U t_1,y),\qquad
+     t_1\in\srQ^n,\quad
+     y\ \text{above }\alpha_U(A_a)_f (t_1)_f .
+\end{equation}
+Indeed use \(b,A=m(b)A_a^{-1}\) as in the proof of
+Lemma~\ref{sr:track}. For each fixed real vector \(v_1\),
+an atom \((v_1,y)\) on \(c^a\) corresponds to
+\((m(b)v_1,y)\) on \(c\) at \(u+\ell_a\), by the
+cell argument in that proof. In the latter ball the real
+vector is \(g_U t_2\) with \(t_2\in\srQ^n\), and \(y\)
+lies above \((t_2)_f\). Since \(g_U\alpha_U\) commutes
+with \(m(E)\), this is possible only for
+\(v_1=g_U\alpha_U t_1\), in which case
+\(t_2=\alpha_U m(b)t_1\). The condition of lying above a
+finite vector is locally constant. Taking \(b\) sufficiently
+close to \(a\) for this \(t_1\) gives \eqref{sr:twatom},
+including the reverse implication.
+
+Summing \(\phi\) over \eqref{sr:twatom} is precisely
+\(\lambda^a(\phi)\), since \eqref{sr:pull} sums the residues
+above the indicated finite vector and the cutoff of
+\eqref{sr:spread} is one. The parametrization has no
+duplication at fixed \(y\), as \(g_U\alpha_U\) is invertible.
+It is independent of \(u\) on the asserted interval.
+This proves the mass formula and the affine dependence
+in \eqref{sr:twbefore}.
+
+For the last assertion observe that \eqref{sr:twatom} has
+a fixed finite datum and a real frame \(g_U\Gamma\)
+with \(\Gamma\) fixed on the sharp patch. Indeed
+\(\alpha_U(A_a)_f\) is invertible and the condition
+\(\alpha_U(A_a)_f(t_1)_f\in M^{-1}\widehat{\srZ}^{\,n}\)
+cuts out a full rational lattice, contained between two
+fixed rational dilates of \(\srZ^n\). Choose an integral
+basis of this lattice and absorb the factor \(M\) in the
+frame. The rule for \(y\) is the same for every \(g_U\).
+Near any one such frame choose a chart on the transformed
+chain for this datum, centred at the corresponding sharp
+point with a height bound there. On that chart the
+intercept in \eqref{sr:twbefore} is the ordinary accumulated
+mass at entry minus the mass times entry. One may compute
+it at any point of the passage, so no equality of the two
+entry times is needed.
+
+The ordinary intercept is locally trivial by the sharp
+slope theorem. Pulling back to \(U\) preserves this assertion.
+Indeed \(g_U\mapsto g_U\Gamma\) is Lipschitz, the action on
+places has bounded height distortion for the fixed matrix,
+and pulls back units to units by the Green transformation
+formula. Explicitly the latter writes each transformed
+Green functional as a linear combination of the original
+one on the transformed test and on the two transformed
+normalizing tests. Thus a unit giving an error \(O(\delta)\)
+times the place height on a ball of column coordinates
+gives the same estimate with a fixed change of constants
+on the preimage ball. The sharp coordinate closure in the
+box is compact and stays invertible. A finite subcover and
+a Lebesgue number make the constants uniform in the sharp
+patch. For radii exceeding the Lebesgue number the bound
+follows from the uniform size bound on the local units and
+the intercept. This is precisely local triviality.
+\end{proof}
+
+\paragraph{Comparison with the fine divisor.}
+Fix \(R\ge\max(2,H_U)^{C_0}\), with \(C_0\) as in
+\eqref{sr:pullcut}, and \(j\) adapted. For clarity put
+\[
+        u^a=[h(K^a_{R,j},\phi^a)],\qquad
+        x^a=C_{U,j}-[f_a],\qquad w^a=\lambda^a(\phi).
+\]
+Then \(u^a,x^a,w^a\) satisfy \eqref{sr:slant} on \(U\),
+and \eqref{sr:shift} on every sheet \(V\) with
+\(u'=A_{V,j}(0,\phi^a),\ x'=C_{V,j}\).
+
+To verify this, first consider a sharp passage. On the
+coarse chain the exact cut is one before entry, is
+\(\chi_j(\delta_U)\) through the passage, and zero after
+exit. Let \(X=X_{U,j}\) there.
+By \eqref{sr:pullcut} and \eqref{sr:trackeq}, the fine cut
+is prescribed by these same three intervals in the variable
+\(u(t)+\ell_a\).
+The contribution of earlier times, with the subtraction at zero,
+is \(B_{c^a,M}(a_U-\ell_a,\phi)+\phi(0)g_a\), by
+\eqref{sr:before}. Across the passage use differences of
+\eqref{sr:before} at any two corresponding times and
+\eqref{sr:twbefore}. Integrating the constant cut value
+there adds \(\chi_j(\delta_U)(b_U-a_U)w^a\).
+For a missing right endpoint take a limit from the left.
+This is justified for absolute values by using a nonnegative
+Schwartz majorant at the same level, for which the increment
+is also affine on the shifted passage. In particular the
+calculation requires no assertion that the time change
+preserves length. We have proved
+\begin{equation}\label{sr:twhalf}
+          h(K^a_{R,j},\phi^a)
+          = w^a(X-\ell_a)+r^a(\phi)+\phi(0)g_a
+                  \qquad\text{on the sharp patch}.
+\end{equation}
+Apply the sharp slope theorem with the tame divisor
+\(X_{U,j}-\ell_a\), using Lemma~\ref{sr:twlabel} for the
+intercept and \eqref{sr:fibrea} for its class. This is
+\eqref{sr:slant}.
+
+On the sharp part of a clean sheet the coarse ball at
+\(s_a(t)\) is that of \(U\) by Lemma~\ref{sr:partner}.
+Thus \(u(t)+\ell_a\) is in the coarse passage by
+\eqref{sr:trackeq} for every \(t\) in the fine passage.
+There \(u(t)=t-g_a\). Equations~\eqref{sr:before} and
+\eqref{sr:twbefore} now give
+\[
+           B_{c,M'}(t,\phi^a)=
+             w^a(t-g_a)+r^a(\phi)+\phi(0)g_a .
+\]
+In particular the fine mass is \(w^a\), by taking differences
+at two distinct times. Evaluate this identity at the fine
+cut time, by continuity at the right endpoint. Subtracting
+\eqref{sr:twhalf} gives precisely
+\(w^a(X_{V,j}-X_{U,j}+f_a)\).
+On a blurred chain in the sheet, the corresponding time is
+unchanged and the density is independent of the level.
+There is no difference of the two cut integrals there,
+and \(X_{V,j}-X_{U,j}+f_a=0\).
+The supported slope formula yields \eqref{sr:shift}
+as in Lemma~\ref{sr:slope}. The fine label agrees with
+\(w^a\) also on this blurred patch. Indeed the identity of
+finite substitutions used in Lemma~\ref{sr:spin} gives
+this equality for every point of a sheet with a commuting lift.
+
+
+For an atlas chart the transported jump
+\(E_U^a=h(N^a_{R,U,j},\phi^a)\) satisfies
+\begin{equation}\label{sr:twjump}
+ E_U^a=w^a J_{U,j}\quad(z=0),\qquad
+ E_U^a=\sum_{V\mid U}D_{V,j}(\phi^a)\quad(z>0).
+\end{equation}
+In the first case repeat the increment argument across the
+passage, now with the constant value of the jump weight and
+no subtraction. In the second use the unique sheet on the
+blurred passage and the time identity there. Off the coarse
+patch the transported weight is zero at every time.
+These formulas and tameness of the constructed jump imply
+\(E_U^a\prec U\). In the first formula the label is bounded
+by its jet norm, and each summand of the second is supported
+by its sheet and hence by \(U\).
+
+\begin{proof}[Proof of Proposition~\ref{sr:corner}]
+It remains to prove \eqref{sr:targetjump} and
+\eqref{sr:targetres}. Use a pure tensor of real tests
+\(\phi_\nu\) of level \(M\), and apply the preceding comparison
+in each column with idèle \(a_\nu\).
+The product \(w=\prod_\nu \lambda^{a_\nu}(\phi_\nu)\)
+is \(\lambda_U(\Psi,C(a))\), by separation of the absolutely
+convergent theta series in the diagonal argument and the
+common cutoff. In detail if a sharp point exists then the
+cutoff is one throughout the box of matrix coordinates,
+and otherwise all labels are zero. On a sheet the product
+agrees with \(\lambda_V(\Psi^a)\) on its patch.
+
+In the proof of Proposition~\ref{sr:refine} use the
+transported factors \(u^{a_\nu},x^{a_\nu},w^{a_\nu}\)
+in place of the old triples. The proof applies term by term.
+Indeed \eqref{sr:slant} and \eqref{sr:shift} were proved
+for precisely these triples and the ordinary fine ones.
+The decomposition of the supported divisors on \(z>0\)
+and the sharp slope of the jumping factor are
+\eqref{sr:twjump}. In the restricted case the decomposition
+of the clipped divisor is unchanged.
+Thus, with \(P\) denoting the left side of
+\eqref{sr:targetjump} or \eqref{sr:targetres}, one obtains
+\[
+          P-[w D_U]X_U^a
+               =\sum_{V\mid U}\srV_V(\Psi^a),
+\]
+where the polynomial \(X_U^a\) uses the corresponding
+shifted \(x^{a_\nu}\) for each nonjumping column.
+For the jump we have assumed both \(j,j+1\) adapted.
+If either fails, the jump on both sides is zero by
+\eqref{sr:pullstep} and the fact that the fine charts
+have the same density on the box.
+
+Only the last column has a nonzero shift. In a restricted
+term this gives \(X_U^a=C_{U,j}^{\,k-1}(C_{U,j}-[f_a])\).
+In a jump term it gives
+\[
+          X_U^a=p_k(U,j)-[f_a]p_{k-1}(U,j),
+\]
+since precisely the first \(k-1\) jumps have a nonjumping
+last column at index \(j\). In either case
+\(X_U^a=X_U-L(C(a))Z Y_U/d\) by \eqref{sr:fibrea}.
+Substituting gives exactly \eqref{sr:finiteE}, including
+its sign. The equalities extend from pure tensors by
+Lemma~\ref{sr:tensor}. Here \(R_{C(a)}\) maps the initial
+level continuously into the chosen fine level by
+\eqref{sr:inside}, and both the jet labels and the
+polynomial terms are continuous on these fixed levels.
+The limiting argument after \eqref{sr:twtelescope} finishes
+the proof.
+\end{proof}
+
+\subsection{The closed pair and the restricted identity}\label{sr:closed}
+
+For the tests in \eqref{sr:FQ} write
+\[
+   \mathcal D_{j,U}(\gamma)=
+      i\big(\Theta_{F_{j,U}}(\gamma)-
+                     L(\gamma)\Theta_{Q_{j,U}}(\gamma)\big),
+     \qquad \mathcal A_j(\gamma)=i A_{<j}(\gamma).
+\]
+The sums before applying \(i\) converge absolutely and
+locally uniformly by Proposition~\ref{sr:tailsprop}.
+Their images are continuous and left automorphic.
+On finite arguments
+\(\mathcal D_{j,U}(\gamma)=\mathcal E_U(\Psi,\gamma)\)
+for a jump, by Corollary~\ref{sr:finite}.
+Theorem~\ref{sr:allfinite} gives zero for the total image.
+By uniqueness on finite arguments it is zero everywhere.
+Injectivity of \(i\) now proves closedness in \(B\).
+Also \(\mathcal A_j\) is independent of the realization,
+by the same uniqueness and the expression of all its
+finite values by the jump polynomials. This proves (a) of
+Definition~\ref{tr:hasseries} with \(\mathcal A=\mathcal A_0\)
+at \(k=r\).
+
+For \(D\prec U\) real choose \(C\) large enough that
+\(\srclip_{C\tau_U}(D)=D\).
+On finite arguments \eqref{sr:restrict} identifies
+\([D]\mathcal A_j(\gamma)\), \(j\) adapted, with the
+restricted expression \eqref{sr:finiteE}. By
+Corollary~\ref{sr:finite} the latter extends to
+\begin{equation}\label{sr:restrictedall}
+  [D]\mathcal A_j(\gamma)
+       = i'\Theta_H(\gamma)
+             -\frac{L(\gamma)}d Z
+                    [\lambda_U(\Psi,\gamma)D]C_{U,j}^{\,k-1},
+\end{equation}
+where \(H\) is the single restricted test constructed in
+\S\ref{sr:lift}. Both expressions are continuous and left
+automorphic, so the equality holds on the full group.
+This proves \eqref{tr:restrict}, and together with
+Corollary~\ref{sr:finite} proves all of (b).
+
+We record a consequence for later multiplication. If
+\(c_0\in\mathfrak a_U\), then
+\begin{equation}\label{sr:avoid}
+         c_0\mathcal D_{j,U}(\gamma)=
+          c_0[\lambda_U(\Psi,\gamma)J_{U,j}]p_k(U,j).
+\end{equation}
+Indeed \(c_0\) kills \(\srV_U^\infty\) and the logarithmic
+term on finite arguments. Use uniqueness once more.

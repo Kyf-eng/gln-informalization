@@ -1,0 +1,366 @@
+\subsection{Balance of the two faces}\label{tr:faces}
+
+This step explains the use of tests of width \(r+1\). Even though
+each section of each summand is an ordinary square test, summing
+the leading vanishing identities is dangerous. We shall move the
+summation into a right half-plane, exchange two sections and use a
+zero-free Euler product at the \emph{shifted} argument \(s+1\).
+
+For this subsection \(f\) is a rapidly decreasing cusp function
+satisfying \eqref{tr:ram} and the eigenvalue equations. Assume
+\begin{equation}\label{tr:common}
+       \operatorname{ord}_{w=s}\trT_F(w) f(g)\ge m
+                \quad\text{for every square test \(F\) and \(g\in G\)} .
+\end{equation}
+This holds for the two cusp functions in
+Proposition~\ref{tr:twotests}. In several identities we will allow
+an arbitrary rapidly decreasing cusp function \(b\) in place of
+\(f\). Write \(G^+=G_{r+1}\), \(v^+=v_{r+1}\),
+\(P=(I_r\mid0)\), and use the sections
+\[
+        S_i(F,h)=\partial_i\bigl(F(\cdot\,h)\bigr),\qquad
+        P_i(F,h,b;u)=P_{S_i(F,h),b}(u),\qquad h\in G^+ .
+\]
+Here \(F\) has width \(r+1\). Both sections are ordinary square
+tests in the sense of the Schwartz--Bruhat space. For \(h\) in
+a compact set the translates of a fixed test have common bounded
+finite level and uniformly bounded archimedean seminorms. The same
+holds after taking sections, by restriction or by integration
+against a sufficiently high decay exponent in the last column.
+
+\paragraph{Constant terms on a determinant slice.}
+Put \(a(u)=e^{u/n}\) at infinity and one at finite places.
+For \(x\in(\trA_E/E)^r\) take representatives in a bounded
+fundamental set. Define
+\[
+       H(u,\gamma,x)=a(u)
+            \begin{pmatrix}\gamma&x\\0&1\end{pmatrix},
+                  \qquad \gamma\in G^1 .
+\]
+We have
+\begin{align}
+ P_1(F,h,b;u)
+   &= e^u \int_{[\gamma]}\int_{(\trA_E/E)^r}
+           b(\rho(u)\gamma)
+            \Theta_F(H(u,\gamma,x)h)\,dx\,d\gamma ,
+                                      \label{tr:constantone}\\
+ P_i(F,h,b;u)
+   &= e^{-ru}v^+(h)^{-r}
+         P_{1-i}(\widetilde F,h^\vee,b^\vee;-u).
+                                      \label{tr:constantdual}
+\end{align}
+In the first integral the inner average is independent of the
+representatives. To prove the identity expand the rectangular
+theta sum, with indices \((T\mid y)\), into values of \(F\) at
+\[
+          (T\rho(u)\gamma\mid a(u)(T x+y))h .
+\]
+On each slice the sums are absolutely integrable by the lattice
+estimate as in Lemma~\ref{tr:thetaop}. In fact the components at
+finite places and their inverses are bounded uniformly on the
+chosen representatives for fixed \(h\), and the infinite norms
+and inverse norms are polynomial in \(R(\gamma)\) at fixed \(u\).
+For \(T\) invertible the sum over \(y\) and integral over \(x\)
+give the full additive integral in the last column times \(e^{-u}\).
+For a singular \(T\) one can again unfold the right orbit of \(T\).
+Indeed the average in \(x\) is unchanged by the rational change
+of variable \(x\mapsto\delta x\) for \(\delta\in\Gamma\).
+After unfolding, the test depends on \(\gamma\) only through
+\(T\gamma\). Thus the stabilizer argument of
+Lemma~\ref{tr:thetaop} applies, including orthogonality to constants
+for \(T=0\). This proves \eqref{tr:constantone}, since singular
+terms on the square side also pair to zero. For
+\eqref{tr:constantdual} use \eqref{tr:poisson} on the square
+matrix and the identity
+\[
+      \widetilde{S_i(F,h)}=
+              v^+(h)^{-r} S_{1-i}(\widetilde F,h^\vee),
+\]
+by Fourier inversion in the last column.
+
+Consider now a scalar closed pair of families of width \(r+1\)
+as in \eqref{tr:closed}. To avoid confusion with the rank, denote
+the integer layer by \(l\), and write \(F^-,F^+\) for the two
+families indexed by \(l<0,l\ge0\), with the other indices retained.
+Use \(P_i(F^\pm,h,b;u)\) for the sum of their individual periods.
+If \(h\) ranges over a fixed compact and \(b\) satisfies uniform
+bounds \eqref{tr:rapid}, then, with \(c=(r+1)/r\),
+\begin{align}
+    \sum_{G_0\in F^-} |P_i(G_0,h,b;u)|
+               &\ll_K e^{-Ku/n},
+                                         \label{tr:sparsep}\\
+    \sum_{G_0\in F^+} |P_i(G_0,h,b;u)|
+               &\ll_{K'} e^{(K'/n-r c)u}.
+                                         \label{tr:densep}
+\end{align}
+These bounds hold for all \(u\), with arbitrarily large allowed
+\(K,K'\), and likewise for \(Q\). Indeed
+\(v^+(H(u,\gamma,x))=e^{c u}\).
+For a compact set of \(h\), one can reduce the finite components
+of \(Hh\) by one of finitely many fixed rational left translations,
+as the finite data range over a compact set. Its resulting
+infinite norms and inverse norms are at most
+\(C e^{u/n} R(\gamma)^C\) and
+\(C e^{-u/n} R(\gamma)^C\) respectively.
+Apply \eqref{tr:tails} inside \eqref{tr:constantone} and
+\eqref{tr:reduction}--\eqref{tr:rapid} to integrate.
+In this calculation the sparse exponent is decreased by \(n\)
+and the dense exponent is increased by \(n\) to absorb the factor
+\(e^u\). For \(i=0\) use \eqref{tr:constantdual}, noting that
+by \eqref{tr:poisson} the Fourier transform interchanges sparse
+and dense estimates, with inversion of finite representatives.
+One can equivalently apply \eqref{tr:poisson} inside the transformed
+average. The resulting determinant weights cancel those from
+\eqref{tr:constantdual} and \eqref{tr:constantone}.
+The same argument gives bounds summable on the index set, uniformly
+for \(u\) in compact intervals.
+
+\begin{lemma}[Separation of the logarithm]\label{tr:separation}
+For every such \(b,h,u,i\),
+\[
+  P_i(F^-,h,b;u)+P_i(F^+,h,b;u)=
+  P_i(Q^-,h,b;u)+P_i(Q^+,h,b;u)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Denote the two sums by \(A_i(h)\) and \(B_i(h)\). We claim
+\[
+          A_i(h)=(c u+\log v^+(h))B_i(h).
+\]
+For \(i=1\), insert \eqref{tr:closed} in
+\eqref{tr:constantone}, using the absolute majorants above.
+For \(i=0\), transform using \eqref{tr:constantdual}. The
+transformed rectangular theta sums satisfy the same closure with
+a minus sign on the logarithm by \eqref{tr:poisson}. Both \(u\)
+and \(\log v^+(h)\) have changed sign, giving the claim.
+Replace \(h\) by \(\trdiag(I_r,d_0)h\) with \(d_0\) an id\`ele
+of norm different from one. Each sum is multiplied by the same
+\(|d_0|_{\trA_E}^{-ir}\), where \(i=0,1\), while the scalar
+\(cu+\log v^+(h)\) changes by the nonzero logarithm of that norm.
+Subtract to get the assertion.
+\end{proof}
+
+For either family \(F,Q\) set
+\[
+  A_i(F,h,b;w)=\int_{\trR} e^{wu}P_i(F^-,h,b;u)\,du .
+\]
+By the lemma we may use minus the upper half for \(u<0\).
+Thus \eqref{tr:sparsep} and \eqref{tr:densep} give an entire
+function of \(w\), continuous in \(h\), and locally uniform
+bounds for all its derivatives. If \(b\) varies holomorphically
+with another parameter, pointwise on \(G\), with uniform rapid
+bounds on compact parameter sets, the same is true of this integral
+by dominated integration. In particular, pointwise vanishing of
+\(b\) to order \(\ge m\) in that parameter passes to the integral.
+Indeed dividing by the \(m\)-th power of the parameter difference
+preserves the uniform rapid bounds on smaller disks by the maximum
+principle. For \(\trre w\) sufficiently large, a single fixed sparse
+exponent suffices at \(-\infty\), and an arbitrarily large one at
+\(+\infty\). We may then integrate the lower half term by term,
+giving
+\begin{equation}\label{tr:lowerexp}
+    A_i(F,h,b;w)=\sum_{G_0\in F^-}
+                  \trT_{S_i(G_0,h)}(w)b(1).
+\end{equation}
+The sum of absolute values is uniformly bounded for \(h\) in a
+compact set and for \(b\) with the fixed uniform rapid bounds.
+The exponents for the half-plane depend on the family, independently
+of \(b\).
+
+\paragraph{Exchange of sections.}
+Let \(K^+\) be the standard product maximal compact in \(G^+\),
+including the orthogonal and unitary groups at infinity. Give it
+Haar probability measure \(dh\). For two individual rectangular
+tests \(\Omega,\Phi\) and \(\trre w>r\) define
+\begin{align*}
+ J_w(\Omega,\Phi,b)
+    =\int_{K^+}\int_{G\times G}
+        &v(X)^w v(B)^{w+1}\,
+          S_1(\Omega,h)(X) S_0(\Phi,h^\vee)(B)\\
+        &{}\cdot b(X B^t)\,dX\,dB\,dh .
+\end{align*}
+Here \(b\) may be any bounded continuous function. This integral
+is absolutely convergent, even with absolute values inside the
+section integrals, by the uniform estimates on tests and the
+ordinary test integral for \(\trre w>r\). For matrices or functions
+use the superscript \(t\) for transpose or precomposition with
+transpose.
+
+\begin{lemma}\label{tr:exchange}
+We have \(J_w(\Omega,\Phi,b)=J_w(\Phi,\Omega,b^t)\).
+\end{lemma}
+\begin{proof}
+We give the measure argument since suppressing a determinant
+here would move the essential shift by one. Use Iwasawa integration
+in \(G^+\), with coordinates
+\[
+      h'=\begin{pmatrix}A&A x\\0&d_0\end{pmatrix}h,
+      \qquad dA\,dx\,d^\times d_0\,dh .
+\]
+These measures give Haar measure up to an overall scalar. On the
+parabolic the displayed measure is left invariant, since left
+multiplication changes \(x\) by a translation depending on
+\(A,d_0\). The compact factor supplies the usual quotient
+integration over the flag variety. Normalize Haar measure on
+\(G^+\) accordingly.
+
+Choose a nonnegative compactly supported function \(\chi_0\)
+on the id\`eles of integral one. Consider
+\[
+ \int_G\!\int_{G^+} v(g)^{w+1}\,b(g)
+       \Phi(P(h')^\vee)\Omega(gP h')\,
+                 \chi_0(\det h')\,dh'\,dg .
+\]
+In Iwasawa coordinates the two test arguments are
+\((A^{-t}\mid0)h^\vee\) and \((gA\mid gA x)h\).
+They are independent of \(d_0\), whose integral in the cutoff
+is one. Now put \(B=A^{-t}, X=gA\). This preserves product Haar
+measure, and \(g=XB^t\). Replacing \(Xx\) by the last column
+variable introduces \(v(X)^{-1}\), giving exactly \(J_w\).
+The calculation with absolute values establishes convergence.
+It also shows that the cutoff may depend on \(g\) provided its
+integral in \(d_0\) is still one.
+
+Change variables by the involution
+\[
+       (g,h')\longmapsto
+        \bigl(g^t,(\trdiag(g,1)h')^\vee\bigr).
+\]
+It preserves product Haar measure and exchanges the two test
+arguments. The determinant cutoff becomes
+\(\chi_0((\det g\det h')^{-1})\), still of integral one in \(d_0\).
+This proves the identity.
+\end{proof}
+
+To apply it, take \(S\) sufficiently large that \(f\) has the
+eigenvalue equations and all the rectangular tests in the families
+are ordinary outside \(S\). This simultaneous choice follows from
+the common finite level, excluding also the finitely many places
+where the chosen rational basis is not integral unimodular.
+Take \(\Phi\) ordinary outside \(S\), supported at infinity and
+at \(S\) near \(P\). For \(h\in K^+\) and \(B\in G(S)\) set
+\begin{align*}
+   h_B&=\trdiag(B^{-1},1)h,&
+   D_\Phi(h,B)&=v(B)\Phi(P h_B^\vee),\\
+   b_{h,w}&=\trT_{S_1(\Phi,h)^t}(w)f .
+\end{align*}
+In the superscript on \(S_1\) the transpose is applied to the
+square argument. If the support near \(P\) is sufficiently small,
+the support of \(D_\Phi\) in \(K^+\times G(S)\) is compact.
+Indeed \(P h_B^\vee=(B^t\mid0)h^\vee\). At each of the indicated
+places a compact set of rows of full rank near \(P\), multiplied
+by a compact set of invertible matrices, remains a compact set of
+rows of full rank. Intersect with rows having last column zero
+and project onto the first \(r\) columns. This bounds \(B\)
+in a compact subset of the invertible matrices. Outside \(S\)
+the finite components of \(B\) are already compact.
+
+\begin{proposition}[The shifted product]\label{tr:shifted}
+For either rectangular family \(F\) under consideration one has
+an identity of entire functions of \(w\),
+\begin{align}
+ &\int_{K^+} A_0(F,h^\vee,b_{h,w};w+1)\,dh \notag\\
+ &\hspace{8mm}=\trL^S(w+1)
+      \int_{K^+}\!\int_{G(S)}
+           D_\Phi(h,B)\, A_1(F,h_B,f;w)\,dB\,dh .
+                                              \label{tr:shifted-eq}
+\end{align}
+\end{proposition}
+\begin{proof}
+The left side is entire because the operators \(b_{h,w}\) have
+the uniform rapid bounds proved following
+Lemma~\ref{tr:thetaop}. The right side is entire by compact
+support and the period bounds. For \(\trre w\) sufficiently large
+expand each \(A_i\) by \eqref{tr:lowerexp}. The uniform absolute
+sum bounds justify integration of each series. It suffices to
+identify the two expressions for an individual test \(\Omega\)
+in the lower half.
+
+On the left this expression is
+\(J_w(\Phi,\Omega,f^t)\). Indeed the inner evaluation of
+\(b_{h,w}(B)\) involves \(f(B X^t)\) after transposing its
+integration variable. By Lemma~\ref{tr:exchange} it is
+\(J_w(\Omega,\Phi,f)\). In the latter integral transpose \(B\)
+to obtain, for fixed \(X,h\), the factor
+\[
+            \trT_{S_0(\Phi,h^\vee)^t}(w+1)f(X) .
+\]
+The test in this operator is ordinary outside \(S\), since \(h\)
+is compact integral at the finite places. Apply \eqref{tr:unr}.
+This extracts \(\trL^S(w+1)\) and leaves a \(B\)-integral over
+\(G(S)\). For fixed \(B\) replace \(X\) by \(X B^{-1}\).
+Then \(S_1(\Omega,h)(XB^{-1})=S_1(\Omega,h_B)(X)\), and the
+remaining powers of \(v(B)\) have exponent \(w+1-w=1\).
+The integral is exactly the individual term on the right.
+Analytic continuation proves \eqref{tr:shifted-eq}.
+\end{proof}
+
+\begin{theorem}[Face balance]\label{tr:faceproof}
+Under \eqref{tr:common} and \eqref{tr:strip}, for \(i=0,1\)
+both \(A_i(F,1,f;w)\) and \(A_i(Q,1,f;w)\) have order at least
+\(m\) at \(s\). In particular the periods of
+Proposition~\ref{tr:twotests} satisfy \eqref{tr:balance}.
+\end{theorem}
+\begin{proof}
+First consider \(i=1\), with \(F\) denoting either of the two
+families. This part uses only \(\trre s>(r-1)/2\).
+By \eqref{tr:common} each \(b_{h,w}(g)\) vanishes to order at
+least \(m\) at \(s\), so the left side of
+\eqref{tr:shifted-eq} does also. But
+\(\trre(s+1)>(r+1)/2\), so \(\trL^S(s+1)\ne0\).
+For \(j<m\) set
+\[
+                M(h)=\partial_w^j A_1(F,h,f;s)
+\]
+where this notation means the derivative in the last variable at
+\(s\). Differentiation in \eqref{tr:shifted-eq} after division
+by the nonvanishing factor yields
+\begin{equation}\label{tr:facedetect}
+             \int_{K^+}\!\int_{G(S)}
+                   D_\Phi(h,B)\,M(h_B)\,dB\,dh=0 .
+\end{equation}
+The function \(M\) is continuous, right invariant by the product
+of the standard compact groups off \(S\) at finite places, and
+\[
+     M\left(\begin{pmatrix}I_r&x\\0&d_0\end{pmatrix}h\right)
+                          =|d_0|_{\trA_E}^{-r} M(h) .
+\]
+The transformation law follows directly by translation and scaling
+of the last column in \(S_1\).
+
+Suppose \(M(1)\ne0\). At \(S\) and infinity every row matrix
+\(Y\) sufficiently near \(P\) has a continuous lift \(k(Y)\)
+near one with \(Pk(Y)^\vee=Y\). Append the last standard row to
+\(Y\) and apply inverse transpose. Consequently if \(P h_B^\vee\)
+is in these neighbourhoods then \(h_B\) on these places is
+\(\left(\begin{smallmatrix}I_r&x\\0&d_0\end{smallmatrix}\right)
+k(Y)\), by the stabilizer of \(P\). At all remaining places \(h_B\)
+is compact integral. Hence \(\trre(M(h_B)/M(1))>0\) for sufficiently
+small neighbourhoods, by the transformation law, right invariance
+and continuity. Choose \(\Phi\ge0\), positive at \(P\), supported
+on precisely such neighbourhoods at the specified places and
+ordinary elsewhere. Divide the integrand of \eqref{tr:facedetect} by
+\(M(1)\). Its real part is nonnegative and strictly positive on
+an open neighbourhood of \((1,1)\), of positive product measure.
+This contradicts \eqref{tr:facedetect}.
+
+For \(i=0\) use the Fourier transformed rectangular families,
+interchanging the two halves and changing the sign of the
+logarithmic family. They obey closure and the half bounds used in
+the first part by \eqref{tr:poisson}. By \eqref{tr:dualop} the
+common vanishing condition holds at \(r-s\) for \(f^\vee\) and
+\(\trre(r-s)>(r-1)/2\). Apply the case \(i=1\) there. By
+\eqref{tr:constantdual} and Lemma~\ref{tr:separation},
+\[
+        A_0(F,1,f;w)
+           =- A_1(\widetilde F_{\rm rev},1,f^\vee;r-w),
+\]
+where the lower half on the right is the transform of the original
+upper half. This applies to each family separately, ignoring an
+overall sign. It proves the desired vanishing also for \(i=0\).
+Finally the sparse face bound in the definition before
+\eqref{tr:balance} justifies summing the individual face periods
+on a fixed slice to obtain the period of the sum of theta functions.
+For \(f\) invariant by \(\rho\), differentiation of the entire
+function at \(s\) then gives the moments in \eqref{tr:balance}.
+\end{proof}

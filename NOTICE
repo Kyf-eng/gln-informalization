@@ -1,4 +1,4 @@
-GLn Informalization Project, open draft v0.1
+GLn Informalization Project, open draft v0.2
 
 Mathematical source
 Anonymous contributors, constantterm/gln, Lean 4 development.
@@ -13,3 +13,15 @@ anonymous contributors. No affiliation or endorsement is implied.
 
 OpenAI Codex assisted with the reconstruction, typesetting and source
 comparisons. The draft is open to correction and independent review.
+
+Changes in v0.2
+The book adds the discussion of two v0.1 reviews, a conditional
+deduction for partial Euler products and a four-step variation on
+the source perturbation. The short note shares that argument.
+J. M. Shunia gives a five-step version in Proposition 9.5 of
+https://hexagonmath.org/pdf/2612.11294v1
+
+Chapter 5 credits mathematical observations posted by @itzikgolo.
+Both comments disclosed assistance from ChatGPT.
+https://github.com/Kyf-eng/gln-informalization/issues/3#issuecomment-8202081612
+https://github.com/Kyf-eng/gln-informalization/issues/4#issuecomment-8202080428

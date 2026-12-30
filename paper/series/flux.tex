@@ -1,0 +1,262 @@
+\subsection{The sum of the jumps}\label{sr:flux}
+
+We next establish the global equations, beginning with
+\(\gamma=1\).
+A collection of classes, with one value \(f_{b,V}\) for
+each jump and a value \(f^{D,C}_{j,U}\) for each restricted
+polynomial, will be said to satisfy the summation identities
+at level \(M\) if
+\begin{align}
+             \sum_{b,V} f_{b,V}&=0,\label{sr:total}\\
+ [\srclip_{C\tau_U}(D)]\sum_{b<j,V} f_{b,V}
+                       &=f^{D,C}_{j,U}
+                         \qquad(j\ \text{adapted to}\ U).
+                                              \label{sr:restrict}
+\end{align}
+In these identities \(V\) ranges over the level \(M\) atlas
+and \(U\) may be any level \(M\) chart. The sums are
+unconditional. We will obtain absolutely summable sizes in
+the construction. The clipped divisor in \eqref{sr:restrict}
+allows the family to transform under refinement even for
+a divisor supported by one particular chart.
+
+\begin{proposition}[Unmoved and moved products]\label{sr:totalflux}
+For a fixed admissible \(\Psi\) of level \(M\) and a vector
+of moves \(a\) with \(e^{2|a_\nu|}\le M^2\), the polynomials
+\(\srP_U(a,\Psi)\) satisfy \eqref{sr:total} and
+\eqref{sr:restrict}.
+\end{proposition}
+\begin{proof}
+For each \(R\ge2\), use a common basic cutoff in every chart
+and form
+\[
+       B_R(b)=H_{\boldsymbol\kappa}(\Psi),\qquad
+                 \kappa_\nu=K(R,b,a_\nu).
+\]
+By construction of the basic cutoff,
+\begin{equation}\label{sr:plateau}
+ K(R,b+1,a_\nu)-K(R,b,a_\nu)
+       =\rho_R(B)(\chi_{b+1}-\chi_b)(\delta(B[a_\nu])) .
+\end{equation}
+The plateau \(\rho_R\) is exceptional, supported in full
+height polynomial in \(R\), and equal to one on balls of
+height \(\le R^*\). A move in either direction multiplies
+the height by at most \(M^2\), by the flow formula and
+\eqref{sr:form}. Thus some \(S(R)\ge R\), polynomial in
+\(R\), suffices for the weights of atlas charts of height
+\(\le S(R)\) to sum to one on all the moved balls in this
+support. Expanding a difference of products and using
+\eqref{sr:plateau} gives
+\begin{equation}\label{sr:whole}
+           B_R(b+1)-B_R(b)
+                 =\sum_{H_V\le S(R)} P^R_{b,V}.
+\end{equation}
+Here \(P^R_{b,V}\) is \eqref{sr:jump} with jump weight
+\(\rho_R N_{V,b,a_\nu}\) and with \(R\) in place of \(H_V\)
+in the basic cutoffs, keeping the local replacement of indices.
+Indeed whenever the jumping weight is nonzero both \(b\)
+and \(b+1\) are adapted. For pure tensors \eqref{sr:whole}
+is the identity obtained by moving the first factor, then
+the second, up to the last. Linearity of the regularized
+integrals includes the subtraction term and the jump has none.
+Lemma~\ref{sr:tensor} gives the general formula.
+
+If \(H_V\le R\), then \(P^R_{b,V}=\srP_V(a,\Psi)\) for
+the jump at \(b\). In fact the plateau is one on the
+support of the jump by applying the inverse move to a ball
+in the box. A nonzero jumping divisor implies that the
+chain meets \(V\), because a move translates time or is
+the identity. On this patch the other factors computed
+with either choice of height are exact. Locality proves
+the assertion on products and continuity extends it to
+\(\Psi\).
+
+For the remaining \(R<H_V\le S(R)\), the jump weight is
+basic uniformly at scale \(R\), and the other factors
+satisfy \eqref{sr:falls} with \(S_0=R\) and
+\(\Delta=\delta_V(x_*)\), by adaptedness. Thus
+Corollary~\ref{sr:fallscor}(ii) makes \(P^R_{b,V}\)
+negligible in \(R\), uniformly in \(b,V\). The very same
+argument at scale \(H_V\) without the plateau makes
+\(\srP_V(a,\Psi)\) negligible in \(H_V\). In particular
+the latter sizes are summable over \(b,V\) since a nonzero
+term requires adaptedness, and the atlas is counted.
+
+Now take \(R=q^m\) and sum \eqref{sr:whole} over
+\(-m\le b<m\). The error just estimated is negligible in
+\(R\) even after summation, by the polynomial count.
+The left side is \(B_R(m)-B_R(-m)\), which tends to zero
+by Corollary~\ref{sr:fallscor}(i) with \(S_0=R\) and
+\(\Delta=q^{\pm m}\). This proves \eqref{sr:total}.
+If instead we stop before \(j\) and multiply by
+\([\srclip_{C\tau_U}(D)]\), the lower term still tends to
+zero. For \(R\ge H_U\), the product with \(B_R(j)\)
+equals the restricted polynomial by the same comparison
+of exact cuts on the patch, since \(j\) is adapted there.
+This proves \eqref{sr:restrict}.
+\end{proof}
+
+\paragraph{Descent.}
+The summation identities are linear in the collection \(f\).
+Suppose they hold at a finer level \(M'\), divisible by \(M\),
+and every value at a chart \(V\) is annihilated by
+\(\mathfrak a_V\). Then they hold at level \(M\) for the sums
+over sheets, with \(D,C\) kept fixed. Indeed the unclean
+values are zero and every clean fine atlas chart has a unique
+coarser chart by reduction of the mark with the same box.
+Thus \eqref{sr:total} follows by grouping finite sets.
+For \eqref{sr:restrict} sum the fine restricted equations
+over the sheets of \(U\), where the same indices are adapted.
+The discrepancy
+\[
+        \srclip_{C\tau_U}(D)-
+                 \sum_{V\mid U}\srclip_{C\tau_V}(D)
+\]
+vanishes at every \(z>0\), by uniqueness of the sheet
+there and equality of times. Hence its class is supported
+on \(z=0\), and it annihilates every fine value. This
+proves descent.
+
+
+\subsection{Reduction to a single idèle}\label{sr:cocycle}
+
+For a finite idèle \(a\in\srA_{E,f}^\times\) put
+\(C(a)=\srdiag(1,\ldots,1,a)\), with trivial archimedean
+part. The hard local comparison, proved in the next subsections,
+is the following.
+\begin{proposition}[One-column identity]\label{sr:corner}
+For each admissible \(\Psi\), every level \(M\) as in
+Definition~\ref{tr:hasseries}, and every finite idèle \(a\),
+the classes \(\mathcal E_U(\Psi,C(a))\) in \eqref{sr:finiteE}
+satisfy \eqref{sr:total} and \eqref{sr:restrict}.
+\end{proposition}
+
+The following propagation argument uses no change of the
+base level in its conclusion.
+\begin{theorem}\label{sr:allfinite}
+Assuming Proposition~\ref{sr:corner}, the same summation
+identities hold for \(\mathcal E_U(\Psi,\gamma)\) for every
+finite \(\gamma\).
+\end{theorem}
+\begin{proof}
+First note that right translation of a test preserves
+admissibility. At the finite places its columns are changed
+by an invertible matrix, and the field Fourier transform
+changes by the inverse transpose with a nonzero scalar.
+At infinity any multiplier by a fixed field matrix is bounded
+in the chosen real coordinates. More explicitly each column
+after multiplication is a linear combination of the
+\(m(e_i)\)-multiples of the old columns. Applying this to
+the inverse transformation gives the quantitative condition
+with a modified constant.
+
+For \(\delta\in\srGL_k(E)\) and any sufficiently divisible
+level for \(\Psi,R_\delta\Psi\) define, for both kinds of
+polynomial, the class
+\[
+ \mathcal C_U(\delta,\Psi)=
+     \srV_U(\Psi)-\srV_U(R_\delta\Psi)
+                   +\frac{L(\delta_f)}d\srZed_U(\Psi).
+\]
+It is annihilated by \(\mathfrak a_U\).
+Moreover \(\srZed_U(R_\delta\Psi)=\srZed_U(\Psi)\)
+by \eqref{sr:spinZ} at level \(M\) for the test
+\(R_{\delta_\infty}\Psi\) with argument \(\delta_f\),
+and \eqref{sr:labelglobal} at \(1\). Thus
+\begin{equation}\label{sr:cocyclelaw}
+ \mathcal C_U(\delta\delta',\Psi)=
+    \mathcal C_U(\delta,R_{\delta'}\Psi)
+                     +\mathcal C_U(\delta',\Psi).
+\end{equation}
+At any base level \(M\) for \(\Psi\), choose a multiple
+\(M'\) accommodating \(R_\gamma\Psi\) and
+\(R_\delta R_\gamma\Psi\). We have
+\begin{equation}\label{sr:switch}
+ \mathcal E_U(\Psi,\gamma)=
+     \mathcal E_U(R_{\delta_\infty}\Psi,\delta_f\gamma)
+        +\sum_{\substack{V\mid U\\\mathrm{level}\ M'}}
+                          \mathcal C_V(\delta,R_\gamma\Psi).
+\end{equation}
+Indeed
+\(R_{\delta_f\gamma}R_{\delta_\infty}\Psi=
+R_\delta R_\gamma\Psi\).
+The label terms agree by \eqref{sr:labelglobal}, and the
+difference of the correction sums is the difference of the
+\(\srV\)'s in the formula. The extra term in the logarithm
+is \(L(\delta_f)/d\) times \(\mathcal N_U(\Psi,\gamma)\),
+which is the indicated sum by \eqref{sr:spinZ}.
+In particular for \(\gamma=1\) at a level accommodating both
+tests we get
+\[
+   \mathcal C_U(\delta,\Psi)
+      =\srP_U(\Psi)-
+            \mathcal E_U(R_{\delta_\infty}\Psi,\delta_f).
+\]
+
+Let \(\mathcal H\) consist of those \(\delta\) for which the
+collection of \(\mathcal C_U(\delta,\Psi)\) satisfies the
+summation identities for every admissible \(\Psi\) at all
+sufficiently divisible levels, meaning all multiples of
+some integer depending on \(\Psi,\delta\).
+Equation~\eqref{sr:cocyclelaw} makes this a subgroup, since
+finitely many divisibility requirements can be combined
+and the summation identities are linear. For a last-coordinate
+scaling by \(b\in E^\times\), membership follows from the last
+display and Propositions~\ref{sr:totalflux} and \ref{sr:corner}.
+For \(\delta\in\srGL_k(\srZ)\), \(L(\delta_f)=0\) and the
+theta label is unchanged by the global translation.
+In fact \(\delta\) permutes the torsion tuples in
+\eqref{sr:pull}, preserves the level window and commutes with
+the operation \(S_U\) on the left, so this follows by rational
+reindexing. Hence
+\[
+        \mathcal C_U(\delta,\Psi)=
+                    \srP_U(\Psi)-\srP_U(R_\delta\Psi)
+\]
+and Proposition~\ref{sr:totalflux} applies twice.
+Thus \(\mathcal H=\srGL_k(E)\). Permutations give all
+one-coordinate scalings and conjugating the elementary
+integral matrices by them produces every elementary matrix
+over \(E\). Gaussian elimination proves generation.
+
+Finally put \(a=\det\gamma\) and choose
+\(\delta\in\mathrm{SL}_k(E)\) so that
+\[
+             \delta_f\gamma=C(a)u
+\]
+with \(u\) in a sufficiently small open integral subgroup.
+Indeed approximate \(C(a)\gamma^{-1}\) by strong approximation
+for \(\mathrm{SL}_k\). For \(k=1\) take \(\delta=1\).
+To recall the elementary proof for \(k\ge2\), at each finite
+place eliminate a determinant-one matrix by elementary row
+operations. At integral places with integral inverse one can
+always pivot on a unit in the current column and use only
+integral coefficients. The determinant-one signed row swap and
+the paired scaling \(\srdiag(t,t^{-1})\) are elementary products,
+as is seen from
+\[
+    \begin{pmatrix}1&t\\0&1\end{pmatrix}
+    \begin{pmatrix}1&0\\-t^{-1}&1\end{pmatrix}
+    \begin{pmatrix}1&t\\0&1\end{pmatrix}
+        =\begin{pmatrix}0&t\\-t^{-1}&0\end{pmatrix}.
+\]
+Only finitely many elimination patterns occur. Concatenate
+them with zero coefficients off their respective sets of
+places, obtaining an elementary product over finite adeles.
+Approximate its coefficients by elements of \(E\) using
+additive approximation, which follows from the Chinese
+remainder theorem after clearing denominators.
+
+Choose the subgroup to act trivially on every finite test
+of level \(M_E M\), and to have \(L(u)=0\). This is possible
+by the finite lattice description of that level. It thus
+fixes both \(R_{\delta_\infty}\Psi\) and all its chart tests.
+The first term on the right of \eqref{sr:switch} equals
+\(\mathcal E_U(R_{\delta_\infty}\Psi,C(a))\) by
+\eqref{sr:finiteM}--\eqref{sr:finiteE}. The subgroup was
+chosen independently of \(\delta_\infty\).
+Proposition~\ref{sr:corner} treats this term. For the sum
+take \(M'\) sufficiently divisible for the cocycle with
+test \(R_\gamma\Psi\). Membership in \(\mathcal H\)
+and descent give the identities at \(M\), as required.
+\end{proof}

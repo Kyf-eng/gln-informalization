@@ -1,0 +1,317 @@
+\section{Polarizations on the two tubes}\label{tr:dictionary}
+
+We now pass from the integrals to the spaces of
+\S\ref{tr:frame}. There are two issues with this passage.
+The cost of making a function convex in Theorem~\ref{tr:ample}
+contains a whole adelic mass, whereas the definition
+\eqref{tr:std} involves only two zero terms. Furthermore, even
+if a large tube is needed for agreement of an approximation, the
+polarization for it must in one application belong to a space
+chosen in advance. We treat these issues separately.
+
+Use a fixed base level \(M\), \(M^2\ge3\), and
+\(S_t,E_t\) of Proposition~\ref{tr:stay}. Fix \(a\ge1\)
+integral, and use \(B_a=S_a\cup R S_a\).
+Write \(\trL_t^{(a)}\) for the spaces with this choice of
+\(B_a\). Thus \(\trL_t^{(1)}=\trL_t\).
+Throughout the section let \(\xi\) satisfy \(Z\xi=Z'\xi=0\),
+vertical vanishing as in Corollary~\ref{tr:vertical} and the
+two identities \eqref{tr:hodgeids} for some \(\eta\).
+These hypotheses are available from the moment calculation
+independently of the regularity results we prove here.
+The support argument for explicit classes in
+Corollary~\ref{tr:uniformhodge} uses only the slow change of
+scale and the support of the exceptional factor.
+
+\subsection{Comparison at a central time}
+
+Let \(N_1=(M_1,M_1)\) be a varying symmetric window.
+The parameters \(M_1,q^{|j|}\) are polynomially bounded in
+\(i\). The notation \(h_j(\phi),h_j^0(f)\) will mean
+\eqref{tr:cutmass}--\eqref{tr:cuthodge} in this window. Assume
+that the tests have polynomial bounds on all seminorms and
+\(\phi\) has level dividing \(M_1\). In particular, the same
+bounds hold for \(F_E\phi\), by the Fourier estimates for tests.
+Write \(V_t=V_{M_1,t}\) in this subsection.
+
+\begin{lemma}\label{tr:anchor}
+On \(B_a\) there is a choice of time \(\tau\in I_{M_1}\)
+central at some polynomially bounded radius, for which
+\begin{equation}\label{tr:anchorbound}
+ \left|h_j(\phi)-V_\tau(\phi)\right|+
+ \left|h_j^0(f)-f(0)\tau\right|
+   \le C i^C\big(z+E_{M_1,M_1}(i^{C_0})\big).
+\end{equation}
+The choice of \(\tau\) and its radius depend only on the
+window and \(B_a\), and \(C_0\) may also depend on the bound
+for \(q^{|j|}\), independently of the tests.
+In particular the differences are tubular.
+\end{lemma}
+\begin{proof}
+On \(B_a\) some full ball in \(N_1\) has polynomially bounded
+\emph{shape}. For the reflected tube use
+Lemma~\ref{tr:inverse}, and for changing windows use
+Lemma~\ref{tr:heights}. The shape condition holds on a set of
+positive length after a possible factor of two in the bound.
+Choose a time \(t_*\) there. On a sharp chain set \(\tau=t_*\).
+On a blurred chain use the earlier of \(t_*\) and the time at
+which the spread \(s(t)=\sqrt{\operatorname{tr}B'_t}\) equals
+one. Hence spacing at \(\tau\) follows from that at \(t_*\)
+and we have either polynomial spanning or spread one.
+This proves the centrality assertion.
+
+The cutoff in either difference is to be compared with
+\({\bf1}_{t\le\tau}\). Before \(t_*\) all balls have polynomial
+spacing. After \(t_*\) this still holds on the support of the
+cut by the density ratio argument of
+Proposition~\ref{tr:basic}, which for spacing only uses the
+shape at the reference time. Wherever the cut differs from the
+indicator and the spread is at most one, density has an
+inverse polynomial lower bound.
+Indeed a cut different from one gives such a bound to the left
+of \(\tau\). To its right, if \(\tau=t_*\), use monotonicity.
+If \(\tau<t_*\) this last argument applies only to the right
+of \(t_*\), and we set aside the whole interval
+\((\tau,t_*)\) in this case. There the spread exceeds one.
+It follows by Minkowski's theorem that where the cut differs
+and the spread is at most one, the ball has height at most
+\(i^{C_0}\) for a fixed \(C_0\) of the indicated dependence.
+
+Here are details of the mass bound needed in this comparison.
+At any polynomially spaced time, for \(v=k/M_1\) and
+\(y=gv+(B')^{1/2}w\), we have
+\[
+      Q[v]\le B[v]+|w|^2+|y|^2
+\]
+by minimizing over \(w\). In the \(k\)-th summand of
+\eqref{tr:ballsum} take out a factor
+\((1+\sqrt{Q[v]})^{-n-2}\), using decay of the test and
+half the Gaussian. These factors sum to a polynomial by
+packing. The remaining integral is bounded up to
+a polynomial by
+\[
+   \int e^{-\pi|w|^2/2}
+          (1+|gv+(B')^{1/2}w|)^{-2}\,dw
+                      \ll_n (1+s(t))^{-1}.
+\]
+Indeed the largest eigenvalue of \((B')^{1/2}\) is at least
+\(s(t)/\sqrt n\), and we can integrate first in that direction.
+This proves the same bound for \(m(\phi)\), including the
+polynomial torsion count, and for \(m^0(f)\).
+
+On the set of bounded height just obtained, integrate the
+polynomial bound. On the set with spread greater than one the
+integral of \(1/s(t)\) is \(z\), by \eqref{tr:flow}.
+Finally on \(t\le\tau\) the error
+\(m^0(f)-f(0)\) is bounded by a polynomial times \(s(t)\)
+by the mean value theorem, with integral \(O_{\rm pol}(z)\).
+This proves \eqref{tr:anchorbound}, using
+\eqref{tr:before} for the mass primitive. The comparison of
+stays at the beginning of \S\ref{tr:thininterval} proves
+the final assertion.
+\end{proof}
+
+Choose a real radial smooth bump \(b_0\), supported in the unit
+ball, with \(b_0(0)=1\) and \(\psi=\widehat b_0\ge0\),
+\(\psi(0)>0\). Take the normalized autocorrelation of a
+nonnegative nonzero radial bump supported in the half ball.
+The bump \(b_0\) may differ from \(\beta\) used to define \(x\).
+For a polynomially bounded \(\kappa\ge1\) set
+\[
+   f_\kappa(y)=(M_1\kappa)^n b_0(\kappa y),\qquad
+   P_\kappa=P_{M_1,\kappa}(\psi).
+\]
+The transform \(F_E\) sends \(\theta_{M_1,f_\kappa}\)
+to \(P_\kappa\), by the volume \(M_1^{-n}\) of the finite
+zero cell. Define
+\[
+       T_{-j,\kappa}=G_c(P_\kappa)-h_{-j}(P_\kappa).
+\]
+By Lemma~\ref{tr:halves} this is \(h_j(\theta_{M_1,f_\kappa})^R\)
+on the tube. In the notation here the superscript \(R\) acts
+on the chain.
+
+\begin{lemma}\label{tr:dualhalf}
+There exists a polynomial threshold for \(\kappa\) such that
+for \(\kappa\) at least that threshold
+\[
+       T_{-j,\kappa}-h^0_j(f_\kappa)^R\precsim_{B_a} z.
+\]
+For any \(f\) of the indicated growth
+\[
+       h_j^0(f)^R-f(0)h_j^0(\beta)^R\precsim_{B_a} z'.
+\]
+In the latter formula with \(M_1=M,\ j=0\) one can subtract
+a null family \(v\) so as to obtain
+\begin{equation}\label{tr:nullcorrection}
+            x_f^R-f(0)x^R-v\precsim_{B_a} z .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{tr:narrow} applies also when only a polynomial
+\emph{shape} bound is known at one time in \(N_1\). Indeed the
+proof for a cut used the height of the original ball solely
+to bound the shape of its mirror, and the shape suffices by
+Lemma~\ref{tr:inverse}. We have just established such a bound
+on \(B_a\). Choose \(\kappa\) above the inverse of the required
+support radius, and multiply the estimate for \(b_0(\kappa y)\)
+by \((M_1\kappa)^n\). The second bound follows from
+\eqref{tr:zerocost} applied to \(f-f(0)\beta\).
+
+For the last bound, take the difference \(w\) of the uniformly
+tame extensions of \(x_f^R\) and \(f(0)x^R\) from \(S_a\).
+The identities \eqref{tr:hodgeids} give \([w]\xi\simeq0\).
+Clip \(w\) at \(Jz'\), with \(J\) the polynomial bound from
+the second assertion. The clipped function \(v\) is uniformly
+tame and unchanged on \(S_a\), so \([v]\xi\simeq0\) by vertical
+vanishing. Hence \(v\) is null. On \(R S_a\) use
+\(z'\precsim_{R S_a}z\) for the difference and for \(v\).
+This proves \eqref{tr:nullcorrection}.
+\end{proof}
+
+\begin{proposition}\label{tr:translate}
+Take \(M_1=M,\ j=0\) in the preceding lemmas.
+There exist an integer \(t_0\), a polynomially bounded
+threshold \(b_*\ge1\), and times \(\tau\) on \(B_a\)
+central at \(b_*\), with the following property. If
+\(H\triangleright u\), both of polynomial size, and for
+some \(t\ge t_0\)
+\[
+       H-A_1\tau-A_2 V_\tau(P_\kappa)
+                   \precsim_{B_a} z+E_t
+\]
+with polynomially bounded \(A_1,A_2,\kappa\), \(\kappa\ge b_*\),
+then \(u\) is regular relative to \(\trL_t^{(a)}\).
+\end{proposition}
+\begin{proof}
+Use the times of Lemma~\ref{tr:anchor} and take \(b_*\)
+large enough for that lemma and Lemma~\ref{tr:dualhalf}.
+Choose \(t_0\) to cover the stay in \eqref{tr:anchorbound}.
+By that lemma \(\tau\) can be replaced by \(x\), and
+\(V_\tau(P_\kappa)\) by \(h_0(P_\kappa)\), modulo the same
+tubular bound. Subtract the unit \(A_2 G_c(P_\kappa)\)
+from \(H\), retaining domination and polynomial size by
+\eqref{tr:unitbound}. The result is, up to that tubular
+bound,
+\[
+             A_1 x-A_2 f_\kappa(0)x^R-A_2v
+\]
+by Lemma~\ref{tr:dualhalf}. This is the required polarization
+by \eqref{tr:std}. The exponent \(t_0\) here is independent
+of the polynomial growth of \(\kappa\).
+\end{proof}
+
+\subsection{Exceptional and exact divisors}\label{tr:regexact}
+
+Here are the precise two families used in
+\eqref{tr:explicitterm}. With the data polynomially bounded
+at their indicated scale \(l\), including each Schwartz
+seminorm of the tests, take
+\begin{itemize}
+\item for the exceptional factor, any of the three integrals in
+Theorem~\ref{tr:basicintegral} with an exceptional weight,
+\item for an exact factor, \(z\), or \(h_j(\phi)\) or
+\(h_j^0(f)\) at a symmetric level \(M_1\) as above.
+\end{itemize}
+The values of an exact cut integral off the tube play no role.
+The exceptional factor is zero off \(\Omega_{M,M}(l^C)\)
+for some fixed \(C\), by Lemma~\ref{tr:heights}.
+Assume \(l=l_i\to\infty\) with \(l_i^d=O_d(i)\) for each
+\(d\ge1\). For the total with no test only polynomial growth
+in \(i\) will be needed in the next statement.
+
+\begin{proposition}\label{tr:regreps}
+The following hold uniformly in the additional indices of
+these families.
+\begin{enumerate}[label=(\roman*)]
+\item An exceptional factor is approximately regular relative
+to \(\trL_\infty^{(a)}\) and tubular on \(B_a\).
+\item An exact factor \(v\) has regular representatives \(u,w\)
+relative to \(\trL_\infty^{(a)}\) with
+\[
+       u\simeq_{S_a}v,\qquad
+        u^R-w\precsim_{B_a} z+z'+E_t
+\]
+for some fixed \(t\).
+\item There exist regular representatives as in
+\eqref{tr:hodgecomp} with \(S_a,B_a\) in place of \(S,B\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use Theorem~\ref{tr:ample} at scale \(i\) with base
+\(N_0=(M,M)\) and \(\psi\) as above. Take \(b\) large enough
+for Proposition~\ref{tr:translate}, and increase it by any
+required polynomial. Every resulting \(u\) is regular by
+that proposition. For mass integrals the single bound
+\(B\) on growth of the tests can be taken to be \(i\), since
+at each order \(d\) a polynomial in \(l_i\) is \(O_d(i)\).
+This remains true after Fourier transformation. For
+\(P_\kappa\) with arbitrary polynomial growth in \(i\),
+use instead \(B=1+\kappa\), by direct differentiation.
+
+In (i), \(K(0)=0\) and every time at which \(K\ne0\)
+is central by an increase of \(b\), since the height
+is polynomially bounded. Assertions (ii) and (iii) of
+Theorem~\ref{tr:ample} give the tubular bound at chains
+where such a time exists and agreement up to negligible error
+everywhere. On the remaining chains the integral vanishes.
+Use Theorem~\ref{tr:basicintegral} for uniform tameness.
+This argument applies directly to a total at scale \(i\).
+
+For (ii), first let \(v=h_j(\phi)\) or \(h_j^0(f)\).
+We claim the existence of a regular \(u\) such that
+\begin{equation}\label{tr:good}
+    u\simeq_{S_a}v,\qquad
+                     u-v\precsim_{B_a}z+E_t
+\end{equation}
+for some \(t\). Use the basic cut of Proposition~\ref{tr:basic}
+with zero move, taking the size large enough to give exact
+agreement on the chains in \(S_a\), by change of window.
+Use the time \(\tau\) of Lemma~\ref{tr:anchor} in this window
+for all of \(B_a\). Taking \(b\) large enough, the second
+assertion of Theorem~\ref{tr:ample} compares \(u\) there with
+\(V_\tau(\phi)\) or \(f(0)\tau\), since \(K(0)=1\). The lemma
+proves the second estimate of \eqref{tr:good}. On a chain of
+\(S_a\) take a time of polynomial height. Any time when
+the exact cut differs from one which is earlier than this time
+has polynomial spacing, bounded blur and an inverse polynomial
+density lower bound. It therefore has polynomial height.
+Consequently all changes from one have a preceding or equal
+central time at some polynomial radius, and we take \(b\)
+large enough for this as well. This proves the first estimate
+by Theorem~\ref{tr:ample}(iii). This argument also applies to
+\(h_j(P_\kappa)\) with polynomial \(\kappa\ge1\), and hence
+to \(T_{j,\kappa}\) by subtraction from a unit.
+
+For \(v=h_j(\phi)\) we have
+\(v^R=G_c(F_E\phi)-h_{-j}(F_E\phi)\)
+on \(B_a\) by Lemma~\ref{tr:halves}. Apply \eqref{tr:good}
+to this latter expression, using regularity of the unit.
+Its regular representative gives \(w\), since the reflection
+of a tubular bound is weak. For \(v=h_j^0(f)\) use instead
+the regular representative of
+\[
+               \frac{f(0)}{f_\kappa(0)}T_{-j,\kappa}.
+\]
+For sufficiently large polynomial \(\kappa\) the difference
+between this function and \(v^R\) is bounded on \(B_a\)
+by a polynomial times \(z+z'\), by the first two assertions
+of Lemma~\ref{tr:dualhalf}. Finally for \(v=z\) take
+\(u=z,\ w=0\).
+
+For (iii) take \(M_1=M,\ j=0\). Use the regular representatives
+in \eqref{tr:good} for \(x\) and \(T_{0,\kappa}/f_\kappa(0)\),
+with \(\kappa\) as above. Since \(f_\kappa(0)\ge1\),
+Lemma~\ref{tr:dualhalf}, including \eqref{tr:nullcorrection},
+gives precisely \eqref{tr:hodgecomp} with test \(f_\kappa\),
+after scaling the null family by \(1/f_\kappa(0)\).
+\end{proof}
+
+In particular \eqref{tr:charts} and the two assumptions for
+Lemma~\ref{tr:refl} hold, using \eqref{tr:coverproof} and (i)
+for the sum of chart times. Chart times multiplied by bounded
+jets, with norms polynomial in chart height, have the same
+approximate regularity by the insertion of the jet into
+the basis sum in \S\ref{tr:cuts}. The estimates before
+Lemma~\ref{tr:trade} follow with \(a=1\), since
+\(l_i^C=o(i)\) for every fixed \(C\).

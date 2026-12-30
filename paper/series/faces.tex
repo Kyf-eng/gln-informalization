@@ -1,0 +1,478 @@
+\subsection{Computing the two faces}\label{sr:faces}
+
+Take \(k=r\), fix a real Schwartz function \(\phi\) in \(n\)
+variables and choose \(\epsilon=0\) or \(1\). Write
+\[
+       \psi_l=\big(\phi\, c_{l,0}\big)^{[\epsilon]},\qquad
+       \Psi^+=\Psi\otimes\psi_M .
+\]
+Thus the test in the new column is
+\[
+ \psi_l(x,y)=
+  \begin{cases}
+    \phi(x)\,\mathbf1_{l\widehat{\srZ}^{\,n}}(y)
+                                           &\epsilon=0,\\
+    \operatorname{Re}\widehat\phi(x)\,l^{-n}
+                 \mathbf1_{l^{-1}\widehat{\srZ}^{\,n}}(y)
+                                           &\epsilon=1 ,
+  \end{cases}
+\]
+where \(x\) is real and \(y\) finite. Put
+\(f_0=\phi,\ f_1=\operatorname{Re}\widehat\phi\).
+These tests are fixed by every integral invertible substitution
+on the finite coordinates. The enlarged test \(\Psi^+\) is
+admissible in width \(k+1\). For both support conditions and
+the quantitative archimedean condition the first \(k\) columns
+already suffice. Construct the closed pair \(F^+,Q^+\)
+in some \(B^+\) with injection \(i^+\) by \eqref{sr:FQ}.
+Its two faces have the sparse bounds by
+Proposition~\ref{sr:tailsprop}.
+
+We describe the calculation on a fixed pair \(j,U\).
+Abbreviate
+\[
+     H_U^\epsilon=H_{U,\epsilon,j}(\phi),\qquad
+     E_U^\epsilon=E_{U,\epsilon,j}(\phi),\qquad
+     t_U^\epsilon=\begin{cases}1&\epsilon=0,\\
+                               |T|&\epsilon=1.
+                         \end{cases}
+\]
+The superscript on \(H_U^\epsilon\) distinguishes the divisor
+from the height \(H_U\). Use the tame extensions of the Hodge
+cuts of \eqref{sr:H} from the set of chains meeting some
+full ball of height \(\le2H_U\) in the window. This choice
+includes the entire patch. We recall explicitly the bounds
+from the Hodge multiplier construction used here.
+The extensions from height \(R\) of the exact cuts in
+\eqref{sr:H} with index \(b\) are uniformly tame at scale
+\(\max(2,R,M^2,q^{|b|})\). On the first side one may take
+the basic cutoff at height \(\max(R,q^{|b|})\) and integrate
+the zero mass. On the second side use the negative of the
+extension for the mirror Hodge cut. The divisors \(E_U^\epsilon\)
+are uniformly tame for bounded families of charts at their
+given scale, by the exceptional zero and dual mass estimates.
+They satisfy \(E_U^\epsilon\prec U\) with polynomial bound.
+For the zero mass this follows from \(\|\phi\|_\infty\),
+and for the dual mass also from the determinant gain in
+\eqref{sr:atomsharp} applied to the mirror at zero.
+The indices in \eqref{sr:H} are the locally replaced ones,
+so the bounds for \(H_U^\epsilon,E_U^\epsilon\) at a fixed
+level are polynomial in \(H_U\), uniformly in \(j\).
+
+Let \(v_U^\epsilon\) be a jet equal, on matrix coordinates
+of the box when it contains a sharp point, to
+\[
+                   t_U^\epsilon\phi(0)|\det g|^{-\epsilon}.
+\]
+This can be obtained by a smooth cutoff away from the
+singular matrices since all those coordinates are invertible
+on such a box. If there is no sharp point set \(v_U^\epsilon=0\).
+Make the same choice on sheets, which have trivial torsion
+as does their base. Denote its evaluation by \(v_U\).
+On sharp passages it is \(\phi(0)\) or \(\phi(0)\delta_U\).
+
+\begin{lemma}\label{sr:hodgeslope}
+The triple \([H_U^\epsilon],C_{U,j},v_U\) satisfies
+\eqref{sr:slant} and \eqref{sr:shift} with the analogous
+fine triple. On the sharp part
+\(E_U^\epsilon=v_U J_{U,j}\). On \(z>0\) the divisor
+\(E_U^\epsilon\) is the sum of the corresponding divisors
+on the sheets.
+\end{lemma}
+\begin{proof}
+In the sharp case \(m_0(\mathfrak b,\phi)=\phi(0)\) and
+\(m_1(\mathfrak b,\phi)=\delta(\mathfrak b)\phi(0)\)
+since \(B=B'=0\) in the full block. This proves the
+assertion about \(E_U^\epsilon\) there. The sheet assertion
+holds on blurred chains by uniqueness of the sheet, as the
+full real block and hence both masses are unchanged there.
+Also the exact Hodge cuts agree between the two levels on
+blurred chains, on either side, by level invariance.
+
+On the sharp patch \(H_U^0=\phi(0)X_{U,j}\). For the other
+side choose a test \(\beta\) supported in the finite zero cell
+of level \(M\) and an arbitrarily small real ball, with
+\(\beta(0)=1\). On the mirror the mass of \(\beta\) is
+one throughout the part seen by the reflected cut. Indeed
+the annihilator of the lattice of the passage has real parts
+in \(M^{-1}g_U^{-t}\srZ^n\), by testing on the vectors with
+finite cell zero and real part \(M g_U z_1,\ z_1\in\srZ^n\).
+All its nonzero real parts have a common lower length bound
+over the box, and nonzero finite torsion at real zero misses
+the chosen cell. The mirror balls earlier than the reflected
+passage are subgroups of this lattice in the window.
+The reflected cut vanishes after that passage, by adaptedness
+at the reciprocal density. Thus \eqref{sr:reflect} gives
+\[
+ H_U^1=\phi(0)\big(h(\chi_{\bar j_U},\beta^\natural;c)
+                               -\mathfrak G(\beta^\natural)\big)
+                             \quad\text{on the sharp patch}.
+\]
+On the original passage the mass of \(\beta^\natural\)
+is \(\delta_U\) by \eqref{sr:flipmass}. Hence the intercept
+for this expression is locally trivial by the sharp slope
+theorem and the Green relation. This proves \eqref{sr:slant}.
+
+For a clean chart and one of its sheets choose the same
+sufficiently narrow \(\beta\) for both levels. The coarser
+finite zero cell suffices also on the sheet, since the
+annihilator of a clean passage has no nonzero torsion at
+real zero. The ordinary change of level in the proof of
+Lemma~\ref{sr:slope} applies to \(\beta^\natural\),
+and the two Green terms cancel. This gives the pointwise
+difference \(v_U(X_{V,j}-X_{U,j})\) on the sharp patch
+of the sheet \(V\), as on the first side. Use the
+supported slope formula for \eqref{sr:shift}.
+\end{proof}
+
+\paragraph{Raising the level of the added column.}
+Let \(\Xi\) be any fixed-width test in the first \(k\)
+columns in lattice coordinates. Put \(w=\theta^0_U(\Xi)\),
+and abbreviate
+\[
+       X=C_{U,j},\quad X'=C_{U,j+1},\quad
+       p_s=p_s(U,j),\quad J=J_{U,j}.
+\]
+For the restriction at \(j+1\) use \(D=E_U^\epsilon\)
+and choose \(C\) so big that clipping does not change it
+on \(U\). Write \(\srW_U^+\) for \eqref{sr:W} at width
+\(k+1\) for the jump at \(j\), and
+\(\srW_U^{\rm res}\) for \eqref{sr:W} at width \(k\)
+for this restriction. Our next identity is
+\begin{equation}\label{sr:raising}
+   \lim_{l\to\infty} t_U^\epsilon
+                   \srW_U^+(\Xi\otimes\psi_l)
+       =[H_U^\epsilon]\srW_U(\Xi)+\srW_U^{\rm res}(\Xi)
+\end{equation}
+along multiples of \(M\) and the level of \(\Xi\).
+
+
+We first prove the exact identity for Hodge factors which
+controls the subtraction terms of \eqref{sr:Wagain}. For
+a jet \(w\) fixed on a chart and its sheets put
+\[
+ \begin{aligned}
+    B_U(w)&=[w_U v_U J]p_{k+1},\\
+    R_U(w)&=[H_U^\epsilon][w_U J]p_k
+                    +[w_U E_U^\epsilon](X')^k-B_U(w).
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{sr:twice}
+                    R_U(w)=\sum_{V\mid U}R_V(w)
+\end{equation}
+at any finer level. In fact \(p_{k+1}=X p_k+(X')^k\).
+For the \(k\) terms from \(X p_k\), compare
+\([H_U^\epsilon][w_U J]\) times each monomial of \(p_k\)
+with \([v_U w_U J]X\) times that monomial. These are
+the differences of the form \([E_U]u-[F_U]x\) in the
+proof of Proposition~\ref{sr:refine}, with the Hodge
+triple and the remaining cut factors with slope one.
+For the last term compare
+\([w_U E_U^\epsilon](X')^k\) with
+\([v_Uw_U J](X')^k\), using \(E_U^\epsilon=v_U J\)
+on the sharp part. All these differences add over sheets
+by exactly the same proof, using Lemma~\ref{sr:hodgeslope}
+and equality of jet evaluations on a sheet. This proves
+\eqref{sr:twice}, including when there are no sheets.
+
+Write
+\[
+       A_V(\Xi)=\prod_{\nu=1}^k A_{V,j+1}(0,\eta_\nu)
+             \qquad\text{if } I_V\Xi=\bigotimes_\nu\eta_\nu ,
+\]
+extended by Lemma~\ref{sr:tensor}. For every multiple
+\(l\) under consideration the right side of
+\eqref{sr:raising} equals
+\begin{equation}\label{sr:raiseexp}
+ \begin{split}
+ B_U(w)+\sum_{\substack{V\mid U\\\mathrm{level}\ l}}
+    \big(&[H_V^\epsilon]\srP_V(I_V\Xi)
+          +[E_V^\epsilon]A_V(\Xi)-B_V(w)\big).
+ \end{split}
+\end{equation}
+To see this expand the right side of \eqref{sr:raising}
+using \eqref{sr:W}. Its two coarse jet terms together equal
+\(B_U(w)+R_U(w)\). Use \eqref{sr:twice}.
+In the remaining sum of corrections one may replace
+\([H_U^\epsilon]\) by \([H_V^\epsilon]\) when multiplying
+\(\srV_V(I_V\Xi)\). The difference belongs to
+\(\mathfrak a_V\), by agreement on the blurred patch.
+One may likewise replace the restricted divisor
+\(\srclip_{C\tau_V}(E_U^\epsilon)\) in the restricted
+\emph{correction} by \(E_V^\epsilon\).
+They agree for \(z>0\) since there the sheet sees the
+entire passage and its full time, or both are zero.
+Their discrepancy \(D_1\prec V\) vanishes for \(z>0\),
+so the difference of the corrections is zero by
+\eqref{sr:slant} applied to \(D_1\), with \(c=1\).
+The jet terms at \(V\) now cancel with the first two
+terms of \(R_V(w)\), giving \eqref{sr:raiseexp}.
+
+We compare this expression to
+\(t_U^\epsilon\srW_U^+(\Xi\otimes\psi_l)\).
+First the jet in the new column has the limit
+\begin{equation}\label{sr:lastjet}
+   t_U^\epsilon\theta^0_U(\Xi\otimes\psi_l)
+                                \longrightarrow w\,v_U^\epsilon
+                      \quad\text{on the box}.
+\end{equation}
+Here convergence of the values suffices, with error negligible
+in \(l\), and the jet norms have polynomial growth.
+If there is no sharp point both sides are zero. Otherwise
+the sum at \(g\) for the new column is
+\(\sum_{m\in\srZ^n}\phi(lgm)\) on the first side and
+\(|\det g|^{-1}\sum_{m\in\srZ^n}\phi(lg^{-t}m)\)
+on the second by Poisson summation and evenness of the sum.
+The zero vector gives the asserted value and all others
+give a negligible error by the common inverse matrix bound
+on the box. Jet norm bounds follow from
+Lemma~\ref{sr:spreadbound} and finite lattice summation,
+or by differentiating these sums on the support of the
+cutoff. By locality the resulting error after labelling
+the jumping divisor and multiplying by \(p_{k+1}\)
+is negligible. The same calculation applies simultaneously
+on all sheets, which have the same box. It yields precisely
+the \(B_U(w)\) and \(-B_V(w)\) terms in \eqref{sr:raiseexp}.
+
+For the polynomial terms these sheets are clean, so
+\(t_U^\epsilon=1\) whenever the sum is nonempty.
+For a pure tensor as above, \(I_V\) leaves \(\psi_l\)
+unchanged, and the jump polynomial of width \(k+1\)
+on \(V\) is
+\[
+       A_{V,j}(0,\psi_l)\srP_V(I_V\Xi)
+                     +[D_{V,j}(\psi_l)] A_V(\Xi).
+\]
+Apply Lemma~\ref{sr:near} on \(V\) with
+\(\theta=\phi\,c_{l,0}\), \(T=l/(8H_U)\) and height \(l\).
+For either mark \(c_V,c_V^{-t}\) a nonzero index
+\(v\) giving the zero cell must be divisible by \(l^2\).
+Thus \(Q_U^{\pm1}[v/l]\ge l^2/H_U\), proving
+\eqref{sr:miss}. In the first product there is a supported
+jump divisor in each summand, so \eqref{sr:nearhalf}
+allows replacement of the first factor by
+\([H_V^\epsilon]\). In the second product
+\eqref{sr:nearstep} allows replacement of the jump by
+\([E_V^\epsilon]\). All the other factors grow polynomially
+in \(l\). This gives the other two sheet terms of
+\eqref{sr:raiseexp}, up to negligible errors.
+
+All estimates just made are uniform over separated tests
+of a fixed level with bounded seminorms of every order,
+and the number of sheets grows polynomially in \(l\).
+For general \(\Xi\) take the expansion \eqref{sr:expansion}
+and sum errors with coefficients \(|c_\rho|^\alpha\).
+At each fixed \(l\) all terms define continuous maps by
+Lemma~\ref{sr:tensor}. Thus \eqref{sr:raising} follows,
+as does \eqref{sr:lastjet} after applying any of the
+labelled jump operations used here.
+
+\paragraph{Evaluation and integration as limits.}
+We explain why the limit just computed indeed computes the
+face, although the operator producing \(F^+\) can mix all
+archimedean variables. For finite \(\gamma\), set
+\(\Xi=R_{U,\gamma}\Pi_U\Psi\) in \eqref{sr:raising}.
+Take either \(T=G_U^+\) or \(T=(L'_U)^+ S_U\) in width
+\(k+1\). Let \(Y^+\) be the corresponding straightened test
+in \eqref{sr:FQ}. Then in the Banach space \(B^+\),
+\begin{equation}\label{sr:faceapprox}
+     \Theta_{\partial_\epsilon Y^+}(\gamma)=
+         \lim_{l\to\infty} t_U^\epsilon\,
+              \Theta_{T(\Xi\otimes\psi_l)}(1).
+\end{equation}
+We apply \(T\) slice by slice on the right. It is defined
+on all slices occurring there, since they are scalar
+multiples of \(\Phi\otimes f_\epsilon\) for slices
+\(\Phi\) of \(\Pi_U\Psi\). These belong to the enlarged
+slice space. Indeed at finite last coordinate zero the
+pulled test has real slice
+\(t_U^\epsilon c^{(\epsilon)}_{M,0}(0)\,
+\Phi\otimes f_\epsilon\), with a nonzero scalar, where
+\(c^{(0)}=c,\ c^{(1)}=c'\).
+
+To prove \eqref{sr:faceapprox}, commute the face through
+straightening, using the product formula for the integration
+case. The finite right translation in the first \(k\)
+columns becomes \(R_{U,\gamma}\) as in \eqref{sr:stcommute}.
+In the last column, evaluation at zero of the pulled finite
+zero cell gives one, since only the zero torsion residue
+contributes. In the integration case the pulled finite
+factor is \(|T_0|c'_{M,0}\), of integral \(|T_0|\), where
+\(T_0\) denotes the datum's torsion subgroup. Thus the
+remaining real expression for each first-column rational
+tuple with slice \(\Phi\) and real coordinates \(x\)
+is \(t_U^\epsilon\) times evaluation at zero or integration
+in \(y\) of \(G(x,y)=T(\Phi\otimes f_\epsilon)(x,y)\).
+On the right of \eqref{sr:faceapprox} the corresponding
+expressions before this scalar are
+\[
+          \sum_{m\in\srZ^n} G(x,lm),\qquad
+            l^{-n}\sum_{m\in\srZ^n} G(x,m/l),
+\]
+respectively. Both tend to the indicated quantities with
+rapid error, by Schwartz decay in the first case and
+ordinary Poisson summation in the last variable in the
+second. The estimates include arbitrary negative powers
+of \(1+|x|\). The remaining rational coordinates have
+a fixed common denominator and there are only finitely
+many slices, so the limits pass through the sum.
+This proves \eqref{sr:faceapprox}.
+
+
+\paragraph{The two product rules.}
+For a fixed pair put \(\lambda=\lambda_U(\Psi,\gamma)\) and
+\(Z_0=Z,\ Z_1=Z'\). We claim
+\begin{align}
+ i^+\Theta_{\partial_\epsilon Q^+_{j,U}}(\gamma)
+   &=\frac{\phi(0)}d Z_\epsilon \mathcal D_{j,U}(\gamma),
+                                               \label{sr:faceQ}\\
+ i^+\big(\Theta_{\partial_\epsilon F^+_{j,U}}(\gamma)
+       -L(\gamma)\Theta_{\partial_\epsilon Q^+_{j,U}}(\gamma)\big)
+   &=[H_U^\epsilon]\mathcal D_{j,U}(\gamma)
+           +[E_U^\epsilon]\mathcal A_{j+1}(\gamma).
+                                               \label{sr:faceF}
+\end{align}
+For an inactive pair both are zero on each side. Otherwise
+\(j,j+1\) are adapted to \(U\). Denote the restricted test
+at \(j+1\) used in \eqref{sr:raising} by \(H_{\rm res}\),
+with injection \(i'\). Before inserting the logarithm we have
+\begin{align*}
+ i^+\Theta_{\partial_\epsilon F^+_{j,U}}(\gamma)
+      &=[H_U^\epsilon]i\Theta_{F_{j,U}}(\gamma)
+                        +i'\Theta_{H_{\rm res}}(\gamma),\\
+ i^+\Theta_{\partial_\epsilon Q^+_{j,U}}(\gamma)
+      &=d^{-1}Z[\lambda v_U J]p_k .
+\end{align*}
+For finite \(\gamma\) the first identity is
+\eqref{sr:faceapprox} and \eqref{sr:raising}, using
+\eqref{sr:solvesformula} on all three tests.
+For the second, \eqref{sr:faceapprox} followed by
+\eqref{sr:lastjet} evaluates the logarithmic map
+as in \eqref{sr:Qlabel}. Here we use the relation of the
+spun jet to \(\lambda\) in \eqref{sr:charttheta}. All terms
+are continuous and left automorphic so the formulas hold
+on the whole group.
+
+Both \(Z\) and \(Z'\) belong to \(\mathfrak a_U\).
+For \(Z'\) use the reflected prime representative and the
+fact that a chain with \(z>0\) meeting this full chart has
+\(z'>0\) by full-ball reflection. Thus \eqref{sr:avoid}
+applies with either coefficient. On sharp passages \(v_U\)
+has the value \(\phi(0)\delta_U^\epsilon\), so
+\(Z[\lambda v_U J]=\phi(0) Z_\epsilon[\lambda J]\)
+by \eqref{tr:fibre} and locality. This gives
+\eqref{sr:faceQ}. For \eqref{sr:faceF} use
+\eqref{sr:restrictedall} at \(j+1\) with \(D=E_U^\epsilon\).
+The coefficients of \(-L(\gamma)/d\) match because
+\[
+ \begin{aligned}
+ [H_U^\epsilon] Z[\lambda J]p_{k-1}
+           +Z[\lambda E_U^\epsilon](X')^{k-1}
+  &= Z[\lambda v_U J]
+               \big(Xp_{k-1}+(X')^{k-1}\big)\\
+  &= Z[\lambda v_U J]p_k .
+ \end{aligned}
+\]
+Here the first term uses \eqref{sr:slant} of
+Lemma~\ref{sr:hodgeslope} and the second uses equality
+on the sharp locus. This also works for \(k=1\), with
+\(p_0=0\).
+
+\paragraph{A summable product rule.}
+Summing \eqref{sr:faceQ} over \(j<0,U\) gives the first
+part of \eqref{tr:bigface} by Proposition~\ref{sr:tailsprop}.
+To sum \eqref{sr:faceF} we must let the range of validity
+of the Hodge cut tend to infinity. We give the convergence
+argument since the Hodge function itself need have no class.
+
+Write \(h_j^\epsilon\) for the exact function in
+\eqref{sr:H} with \(j\) in place of \(\bar j_U\).
+Here the dual function uses the ordinary mirror of the
+chain. Thus \(h_0^0=x_\phi\), whereas
+\(h_0^1=-x_{\phi\circ J_E}^R\) if \(R c=J_E c^\vee\)
+as in \S\ref{tr:places}. Indeed \(J_E\) preserves the density
+and transforms the Gaussian at zero by pushforward.
+To get \eqref{tr:bigface} for a prescribed test on the second
+side, apply the construction with that test composed with \(J_E\).
+This is an involution preserving the value at zero, so the
+coefficient in \eqref{sr:faceQ} is unchanged.
+Let \(u_T\) be a tame extension of
+\(h_0^\epsilon\) from \(\Omega(T)\) in the window of level
+\(M\), with uniform bounds at scale \(T\), as at the
+beginning of this subsection. For \(\gamma\) fixed put
+\(T_{b,V}=\mathcal D_{b,V}(\gamma)\).
+Its size is negligible in \(H_V\), and remains summable
+after insertion of any fixed power of \(H_V\) by
+Corollary~\ref{sr:negligible} and the counting of active pairs.
+For a tame \(D\),
+\begin{equation}\label{sr:patchkill}
+        D=0\ \text{on the patch of }V
+                  \quad\Longrightarrow\quad [D]T_{b,V}=0 .
+\end{equation}
+Indeed \([D]\in\mathfrak a_V\). Apply \eqref{sr:avoid} and
+locality with the factor supported by \(V\).
+
+Fix a nonzero \(T_{b,V}\) with \(b<0\). For \(b\le j<0\)
+we have \(q^{|j|},q^{|j+1|}\le q^{|b|}\le H_V^*\), with
+the star as in \S\ref{sr:local}, by adaptedness at \(b\).
+On the patch of \(V\),
+\begin{equation}\label{sr:hodgestep}
+         h_{j+1}^\epsilon-h_j^\epsilon
+             =\sum_{U:\ H_U\le P(H_V)} E_{U,\epsilon,j}(\phi)
+\end{equation}
+for a fixed increasing polynomial \(P\). All larger chart
+terms vanish there. For the first side the difference is
+the integral of the rise times \(m_0\), since the subtractions
+cancel. On the second side the negative sign in \eqref{sr:H}
+gives the difference of cuts \(\chi_{-j}-\chi_{-j-1}\)
+on the mirror. Both differences vanish at zero density.
+Under reflection the full intervals correspond up to null
+sets, the densities are reciprocal, and the complementary
+cut identity turns this last difference into
+\(\chi_{j+1}-\chi_j\). The Jacobian is
+\(\mu_{\mathfrak b}\), giving exactly \(m_1\).
+On the original chain every ball with nonzero rise lies
+on the plateau of \eqref{sr:plateau} for \(R=H_V\),
+since both basic cuts equal the exact ones along this chain.
+Its height is polynomial in \(H_V\), and so are the heights
+of all charts having positive weight there. Resolving the
+identity by the atlas gives \eqref{sr:hodgestep}.
+
+Consider now the series with terms
+\[
+       [E_{U,\epsilon,j}(\phi)]T_{b,V},
+                \qquad b\le j<0.
+\]
+By \eqref{sr:patchkill} and \eqref{sr:hodgestep} a fixed
+\(b,V\) contributes only \(H_U\le P(H_V)\), hence
+polynomially many \(j,U\) in \(H_V\). The multipliers
+have polynomially bounded size on this range. Thus the
+series is absolutely summable. Summing over \(j,U\)
+first gives
+\[
+  \big([u_{2H_V}]-[H_{V,\epsilon,b}(\phi)]\big)T_{b,V}
+\]
+by telescoping on the patch, since the extensions agree
+with the indicated exact cuts there. Summing over \(b,V\)
+first gives \([E_{U,\epsilon,j}(\phi)]\mathcal A_{j+1}(\gamma)\).
+Consequently the sum of the right side of \eqref{sr:faceF}
+over \(j<0,U\) is
+\[
+       \sum_{b<0,V}[u_{2H_V}]T_{b,V}
+                  = \lim_{T\to\infty}[u_T]\mathcal A_0(\gamma).
+\]
+In fact the individual products with \([u_T]\) are stationary
+for \(T\ge2H_V\) by \eqref{sr:patchkill}, and for \(T\le2H_V\),
+\(T\ge2\), the same polynomial majorant in \(H_V\) applies
+to \([u_T]\). This proves the limit by dominated convergence.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{sr:series}]
+The sum of the left side of \eqref{sr:faceF} equals the
+second right side in \eqref{tr:bigface} by the sparse bounds.
+This proves (c) of Definition~\ref{tr:hasseries} for the
+same \(\mathcal A=\mathcal A_0\) as in \S\ref{sr:closed},
+where (a) and (b) were proved. The test and its level
+throughout were arbitrary subject to the specified
+admissibility and divisibility conditions.
+\end{proof}

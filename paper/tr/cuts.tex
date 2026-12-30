@@ -1,0 +1,421 @@
+\section{Extending the cut integrals}\label{tr:cuts}
+
+The integrals \eqref{tr:cutmass}--\eqref{tr:cuthodge} on the tube
+have two possible sources of bad behaviour. As a chain tends to
+one of lower rank, very short vectors can occur while its density
+remains small. In addition a perfectly good full chart provides
+no upper bound for the blur of its mirror. We deal with the first
+difficulty by changing the cutoff away from a specified region,
+and the second by approximating an archimedean zero term by a
+whole adelic mass on finer and finer levels.
+
+\subsection{Basic and exceptional weights}
+
+In this section a polynomial bound refers to an arbitrary scale
+\(R\ge2\), allowing any extra parameters. All window sizes are
+polynomially bounded. We use \(N=(D,M)\) and \(L=DM\) again.
+A ball is \emph{moderate at radius \(b\)} if
+\begin{equation}\label{tr:moderate}
+  \sqrt{\operatorname{tr} B'}\le b,\qquad
+  \ell(k):=\big(B[k/D]+|gk/D|^2\big)^{1/2}
+                 \ge b^{-1}\quad(0\ne k\in\trZ^j).
+\end{equation}
+No restriction on torsion occurs here. At a polynomial radius
+these are equivalent, up to polynomial losses, to spacing and a
+blur bound. Indeed
+\[
+      Q[k/D]\le\ell(k)^2\le(1+\|B'\|_{\rm op})Q[k/D].
+\]
+
+Fix a smooth function \(u\) on the nonnegative reals with values
+in \([0,1]\), equal to one on \([0,1]\) and zero on
+\([2,\infty)\). Put \(v(s)=u(2s)(1-u(32s))\). Use the preliminary
+cut
+\begin{equation}\label{tr:roughcut}
+ \kappa_b(\mathfrak b)=
+        u(\operatorname{tr}B'/b^2)\,
+           u\left(2\sum_{k\in\trZ^j}\sum_{a\in T}
+                                          v(b^2\ell(k)^2)\right).
+\end{equation}
+The sum is finite and invariant under frame changes. This cut
+equals one on balls moderate at \(b\), and vanishes off the
+balls moderate at \(2b\). If a nonzero vector has length
+\(<1/(2b)\), one of its positive multiples has length between
+\(1/(4b)\) and \(1/(2b)\), hence contributes one to the sum.
+The empty real rank and purely finite vectors cause no problem
+since \(v(0)=0\).
+
+Consider the following algebra of families of weights on balls,
+formed by a fixed finite number of additions and multiplications.
+Use as generators
+\begin{enumerate}[label=(\roman*)]
+\item polynomially bounded constants and preliminary cuts
+\(\kappa_b\) for \(b\ge1\) polynomially bounded,
+\item sums of polynomially many functions on full frames at fixed
+finite data, each summed over all bases giving that datum.
+Here the unsummed functions are \(C^2\) near each valid frame,
+polynomially bounded through order two on valid frames, and
+zero unless the frame has polynomially bounded height.
+\end{enumerate}
+The height condition applies to the given basis in (ii). Thus
+each sum is polynomially bounded by comparison of forms as in
+\S\ref{tr:boxes}. A weight is \emph{basic} if nonzero only at
+balls moderate at some polynomial radius. It is
+\emph{exceptional} if nonzero only at balls of polynomially bounded
+height. Exceptional weights are basic.
+
+In particular \(\omega_U\), for charts of polynomially bounded
+height from our atlas or their sheets, is exceptional. One may
+multiply it inside its defining basis sum by a function \(f\)
+of the frame which has a \(C^2\) extension with polynomial bounds
+through order two on the box. To justify extension at the boundary,
+multiply by the smooth bump defining \(\omega_i\), which is
+supported strictly inside the real coordinate cube. Bounds are
+only needed on valid frames. The extension can be taken zero
+away from a neighbourhood of the box by an additional smooth
+cutoff equal to one near the compact box. On valid frames this
+additional cutoff makes no contribution to the bounds. On chains
+the resulting weight has integral \(\trE_U(f)\) by uniqueness.
+
+Write \(\mathfrak b[a]\) for the move of a ball by the rule
+\((B,B')\mapsto(e^{-2a}B,e^{2a}B')\), with \(g\) and the finite
+datum fixed. It corresponds on a blurred chain to replacing \(t\)
+by \(t+za\). On a sharp ball it is the identity. If
+\(e^{2|a|}\le T\), the form changes by a factor between \(1/T\)
+and \(T\) in the order of quadratic forms, and the blur increases
+by at most \(T\). For polynomially bounded \(T\), frame weights
+(ii) remain exceptional after a move by the linearity of the
+substitution. Any exceptional weight can be multiplied by
+\(\chi_j(\delta(\mathfrak b[a]))\) if \(q^{|j|}\) is also
+polynomially bounded. Indeed insert a sum of atlas weights complete
+on its support by \eqref{tr:atlaspartition}, now multiplying
+each inserted weight inside its basis sum by the cut. On the
+resulting boxes all matrix entries, the inverses of the positive
+forms \(Q\), and their moved counterparts have polynomial bounds.
+Matrix inversion, determinants and the positive square root
+therefore give the required \(C^2\) bounds by differentiation.
+
+\begin{proposition}[Changing a cut outside the tube of interest]
+\label{tr:basic}
+For \(H\ge1\), let \(T=(\max(2,H)\max(2,L))^{n+1}\).
+There are weights \(\kappa_b\) and \(0\le P_H\le\kappa_b\)
+depending only on \(H,N,n\) such that
+\begin{equation}\label{tr:plateau}
+ K(H,j,a)(\mathfrak b)=\kappa_b(\mathfrak b)-P_H(\mathfrak b)
+                    +P_H(\mathfrak b)\chi_j(\delta(\mathfrak b[a]))
+\end{equation}
+is basic at scale \(T\) when \(q^{|j|},e^{2|a|}\le T\).
+The plateau \(P_H\) is exceptional at this scale and is one at
+height at most \(T\). The basic cut equals one on the origin ball.
+On \emph{every} ball of a chain in \(\Omega_{D,M}(T)\) the basic
+cut is exactly the indicated moved density cut. The parameter
+range for \(j\) includes every adapted index of a chart of height
+at most \(H\).
+\end{proposition}
+\begin{proof}
+A nonzero moved cut implies \(\delta\le T^{n+2}\), by the
+density comparison following from the form bounds for the move.
+A moved cut different from one implies \(\delta\ge T^{-n-2}\).
+A central frame of height at most \(H\) has
+\(H^{-n/2}\le\delta_*\le L^n H^{n/2}\), giving the adapted range.
+
+First choose \(b\) polynomial in \(T\) so that \(\kappa_b=1\)
+whenever the ball is \(T\)-spaced with blur at most \(T\),
+and also at every time of density \(\le T^{n+2}\) on the specified
+chains. For this second condition take a reference time of height
+\(\le T\). Earlier balls inherit the spacing and blur bounds by
+subgroup inclusion on a sharp chain, and by monotonicity of the
+two forms \(Q,B'\) on a blurred chain. At later times of the specified
+density the density ratio to the reference is polynomially bounded.
+On a sharp chain this bounds the index, so gives a spacing bound
+by multiplying vectors by that index. On a blurred chain it
+bounds the ratio of the determinants of the two ordered forms \(Q\).
+Hence each generalized eigenvalue of the later form relative to
+the earlier is bounded below by an inverse polynomial.
+Moreover \eqref{tr:densityflip} shows that
+\(\det(1+B'_{\rm later})/\det(1+B'_{\rm earlier})\) is at most the
+square of the density ratio, by monotonic decrease of the
+mirror blur matrix. This bounds the later blur.
+
+Among balls moderate at \(2b\) those which are \(T\)-spanning
+or have density \(\ge T^{-n-2}\) have height at most a polynomial
+\(J\) in \(T\). Indeed in the density case the determinant is
+bounded above, and polynomial spacing gives spanning by Minkowski's
+second theorem. Increase \(J\) to at least \(T\) and take
+\(P_H=\kappa_b\sum_{U\in\mathcal C_{D,M}(2J)}\omega_U\).
+This is exceptional and equals \(\kappa_b\) in the two cases
+just described, whether the ball is moderate at \(2b\) or not.
+If \(L<3\) the same basis sums work without the uniqueness
+assertion for chart coordinates. On the specified chains,
+a cut different from one gives \(P_H=\kappa_b\) and a nonzero
+cut gives \(\kappa_b=1\). These two implications prove the
+identity in all cases. The assertions about the weights now
+follow from the algebra above.
+\end{proof}
+
+\subsection{The weight theorem and its consequences}
+
+For a function \(W\) of balls let \(0\) denote the ball of rank
+zero with trivial torsion and zero blur, and put
+\begin{equation}\label{tr:total}
+ \langle W\rangle_N(c)
+ =\int_{\trR}\big({\bf1}_{I_M}(t)W(\mathfrak b_t)
+                         -{\bf1}_{t\le0} W(0)\big)\,dt .
+\end{equation}
+We use \(h(K,\phi)\) for \(\langle K m(\phi)\rangle_N\),
+with \(m\) the sum \eqref{tr:ballsum}, and \(h^0(K,f)\)
+for \(\langle K m^0(f)\rangle_N\), with \(m^0(f)=\int f\,d\gamma_{B'}\).
+Thus \eqref{tr:cutmass} and \eqref{tr:cuthodge} are special
+cases. A test fits a window if its finite support and constancy
+are as prescribed by that window.
+
+\begin{theorem}[Basic weights]\label{tr:basicintegral}
+On the places of Proposition~\ref{tr:setting}, for a basic family
+\(K\), the integrals
+\[
+             \langle K\rangle_N,\quad h(K,\phi),\quad h^0(K,f)
+\]
+converge absolutely, for real Schwartz tests with \(\phi\)
+fitting \(N\). For every \(k\ge1\) the three functions have
+approximation bounds \eqref{tr:tameapprox} of order \(k\) at most
+\[
+           C R^C,\qquad C R^C p_l^\infty(\phi),\qquad
+                            C R^C p_l^\infty(f),
+\]
+respectively, for suitable \(C,l\) depending on \(k\) and the
+basic family. The last seminorm uses the real variables alone.
+\end{theorem}
+
+We use this theorem first and give the construction of its
+approximants separately. Its estimates involve the cost of making
+a function convex by adding another function. A size bound on the
+integral alone would not suffice.
+
+\begin{corollary}\label{tr:chartintegrals}
+The exact integrals \(h(\chi_j,\phi)\), \(h^0(\chi_j,f)\) on
+\(\Omega_{D,M}(R)\), with \(q^{|j|}\) polynomially bounded, admit
+extensions with the same form of bounds. One may also use
+\(\Omega_{D',M'}(R)\) at other polynomially bounded window
+parameters. In addition \(\trE_U(f)\) is uniformly tame for
+the box functions of the preceding subsection, so in particular
+\(\tau_U\) is uniformly tame. If \(w\in\trJ\) and \(D_0\prec U\)
+then \(w_U D_0\prec U\), and \(w\mapsto[w_U D_0]\) is continuous.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{tr:basic} with \(H\) enlarged polynomially.
+For changing windows compare both with a common multiple by
+Lemma~\ref{tr:heights}. The chart assertion follows from the
+frame weight for \(f\) and \eqref{tr:total}. For \(w\) in the
+unit ball, \(\tau_U w_U\) is such a chart integral, uniformly.
+Use Lemma~\ref{tr:ops} with denominator \(\tau_U\) and factors
+\(D_0,\tau_U w_U\). The formula also holds when \(\tau_U=0\).
+The class bound on the unit ball gives continuity by linearity.
+\end{proof}
+
+\begin{lemma}[Patching by rapid approximation]\label{tr:glue}
+Let \(g\) be a real function prescribed on \(S\subset P\), all
+depending on parameters of scale \(R\). Suppose \(v,d\) are
+uniformly tame with \(d\ge0\) and \(|v-g|\le d\) on \(S\).
+For each integer \(m\ge2\) let \(u_m\) be uniformly tame at scale
+\(Rm\), and suppose for every \(A\) that
+\[
+       |u_m-g|\le C_A R^{C_A}m^{-A} h
+             \quad\text{on } S\cap\{d>0\}.
+\]
+Then \(g\) extends to a uniformly tame function at scale \(R\).
+\end{lemma}
+\begin{proof}
+Put \(v_m=v+\trclip_d(u_m-v)\). By Lemma~\ref{tr:ops} these
+are uniformly tame at scale \(Rm\) and now the displayed
+estimate holds for \(v_m\) throughout \(S\). Let
+\(\epsilon_m=\inf_{A\ge0} C_A R^{C_A}m^{-A}\), taking integral
+\(A\), and form
+\[
+       v_2+\sum_{m\ge2}
+             \trclip_{2\epsilon_m h}(v_{m+1}-v_m).
+\]
+The series converges in \(|\cdot|_h\) and telescopes on \(S\).
+For order \(k\), the terms have order \(2k+2\) bounds
+\(O((Rm)^C)\) for some \(C\). For the approximation parameter
+\(J\ge1\) retain \(m\le 2J^{1/(2C+2)}\) and use the order
+\(2k+2\) approximants there at parameter \(J^{1/2}\). Their
+total size and cost are \(O(R^C J)\), and their total error is
+\(O(R^C J^{-k})\). The discarded series has error \(O(R^{C'}J^{-k})\)
+by choosing \(A>1+k(2C+2)\).
+\end{proof}
+
+\subsection{The mirrored zero term}\label{tr:mirrorzero}
+
+We give the estimates needed for the reflected half and jump.
+Set \(N=(M,M)\). For a real Schwartz function \(f\), let
+\(\theta_{M,f}\) have real part \(f\) at the finite cell of zero
+and vanish on all other cells. For a full ball define
+\[
+     m^1(f)=\Delta\int f\,d\gamma_{\widetilde B'},
+       \qquad \widetilde B'=(A^{-t})_{22},
+       \qquad \Delta=|T|(\det A)^{-1/2},
+\]
+where \(A\) has the block form of Lemma~\ref{tr:flipidentity}.
+This definition applies to actual balls on a chain, even with
+torsion. Use zero off full balls. Invariantly the integral of
+\(W m^1(f)\), for an exceptional weight \(W\), is the integral
+of \(m^0(f)\) on the corresponding mirror times with \(W\)
+pulled back by time reversal. It is finite by
+Lemma~\ref{tr:inverse} and the Jacobian relation on each given
+chain. In detail, the density is bounded on the support and
+\(\Delta\) either equals it or is constant on the chain. The
+support has finite length.
+
+\begin{lemma}\label{tr:narrow}
+Suppose \(M,q^{|j|}\) are polynomially bounded at scale \(R\).
+Use either the exact cut \(\chi_{-j}\) on \(c^\vee\) for
+\(c\in\Omega_{M,M}(R)\), or a polynomially bounded weight
+supported on mirror times corresponding to heights at most
+\(R\) on \(c\). In the second case take weight zero off the
+mirror full interval. Throughout its nonzero set the mirror has
+spacing at an argument \(J\) polynomially bounded in \(R\), up to
+null sets. If \(\beta\) is bounded by one and supported in a
+sufficiently small ball of inverse polynomial radius, the weighted
+integral of
+\begin{equation}\label{tr:narrowdiff}
+        m^\vee(\theta_{M,\beta})-(m^0)^\vee(\beta)
+\end{equation}
+is \(O(R^C\min(z,z'))\), also with absolute values inside.
+\end{lemma}
+\begin{proof}
+For the cut take a full reference time of height \(\le 2R\)
+where the mirror formula holds. Such a choice is possible by
+right constancy on sharp passages and continuity on blurred
+ones. The mirror shape there has a polynomial bound by
+Lemma~\ref{tr:inverse}. Earlier mirror times inherit spacing
+and at later times of the cut the density ratio to the reference
+is polynomially bounded. This gives spacing by the same index
+or determinant argument as for Proposition~\ref{tr:basic}.
+For the second weight use Lemma~\ref{tr:inverse} directly.
+
+In a sharp ball, every real nonzero point has length
+\(\ge1/(M\sqrt J)\) and exactly one point at real zero has
+finite residue zero. This proves the assertion there. On a
+blurred chain let \(s_0\) be the upper end in mirror time of
+the open nonzero cut, or the essential supremum of the support
+of the weight in the second case. The assertion is empty for
+support of measure zero. This end is finite, by growth of
+density for the cut and bounded shape in the other case. At
+\(s_0\) the mirror form is \(J\)-spaced by continuity, and
+\(\widetilde\delta(s_0)\) has a polynomial lower bound. For
+the cut, use that it is one below the lower edge of the
+transition interval. In view of \eqref{tr:densityflip},
+\[
+       \Delta\,\det(1+\widetilde B'_{s_0})^{-1/2}
+            \le 1/\widetilde\delta(s_0)\ll R^C .
+\]
+
+Use the mirror coordinates at \(s_0\), dropping tildes in the
+next calculation. At \(s=s_0-a z'\), \(a\ge0\), an atom of
+index \(k\ne0\) contributes a Gaussian integral over \(w\)
+with \(x=k/M\), argument \(y=gx+e^{-a}(B')^{1/2}w\) and cost
+\[
+  e^{2a}B[x]+|w|^2
+     \ \ge\ e^{2a}
+        \left(B[x]+\left|(1+B')^{-1/2}(gx-y)\right|^2\right)
+     \ \ge\ e^{2a}\big(\sqrt{Q[x]}-|y|\big)_+^2 .
+\]
+The integrand contains the exponential of \(-\pi\) times this
+cost. Restrict \(|y|\le1/(2M\sqrt J)\). Retain half the cost
+and sum the other half over \(k\ne0\). The number of vectors
+of \(Q[k/M]^{1/2}\le u\) is \(O_n((1+M\sqrt J u)^n)\) by
+packing disjoint balls. Thus the sum is bounded by
+\(C_A R^{C_A}e^{-Aa}\) for every fixed \(A\), by bounding the
+exponential by a sufficiently high inverse power. Integrating
+the retained Gaussian with \(|y|\le1\) costs at most
+\(C_n\det(1+e^{-2a}B')^{-1/2}\). Diagonalize \(B'\), integrate
+in \(y\) where the dilated eigenvalue is at least one and use
+the Gaussian elsewhere. This factor is at most one up to a
+constant, and is also \(O(e^{na}\det(1+B')^{-1/2})\).
+Integrate \(a\ge0\) with \(A>n\), and restore the tildes.
+The first estimate gives the bound with \(z'\), and the
+second gives the bound with \(z\) since \(z'=\Delta z\).
+\end{proof}
+
+We will also use two consequences of this proof. First, in a
+blurred chain with a polynomial spacing bound at a last time,
+take a larger level \(L_1\) divisible by \(M\). A point in the
+zero cell now has \(x=L_1 k\), \(k\in\trZ^n\), since the mark
+is invertible. If \(L_1\ge4m\sqrt J\) with \(m\ge2\), the
+nonzero terms for a function bounded by one supported on
+\(|y|\le m\) have integral \(O_A(R^{C_A}m^{-A}z')\) for every
+\(A\). Indeed \(\sqrt{Q[L_1 k]}\ge4m\) for \(k\ne0\), so the
+same exponential estimate applies with this separation and no
+determinant factor. Second, for any Schwartz \(b\) with \(b(0)=0\)
+the absolute integral of its zero term in mirror time, over any
+subset, is
+\begin{equation}\label{tr:zerocost}
+ \le z'\sup_{v\in\trR^n}\int_{\trR}|b(e^a v)|\,da
+                            \ll z' p_2^\infty(b).
+\end{equation}
+Indeed parametrize the Gaussian by one fixed random vector and
+split the radial integral at radius one. The sharp case is zero.
+
+\begin{proposition}\label{tr:dualextensions}
+Assume Theorem~\ref{tr:basicintegral}. For \(M,q^{|j|}\)
+and all fixed Schwartz seminorms of \(f\) polynomially bounded,
+the function \(h^0(\chi_{-j},f;c^\vee)\) on \(\Omega_{M,M}(R)\)
+has a uniformly tame extension. For weights of the form
+\(\omega_U F\), where \(F\) is inserted in the basis sum with
+the \(C^2\) bounds above, \(\langle\omega_U Fm^1(f)\rangle_N\)
+is uniformly tame on \(P\). In particular the two extensions
+in \eqref{tr:hodgeids} exist, also for an arbitrary fixed
+polynomial enlargement of the tube.
+\end{proposition}
+\begin{proof}
+For the half integral we have a uniformly tame extension of
+\[
+ h(\chi_{-j},\theta_{M,b};c^\vee)
+       =G_c(F\theta_{M,b})-h(\chi_j,F\theta_{M,b};c)
+\]
+whenever \(b\) has polynomial Schwartz bounds, by
+Lemma~\ref{tr:halves} and Corollary~\ref{tr:chartintegrals}.
+Indeed the first term is a unit, uniformly bounded in the
+height norm by a fixed test gauge. Take \(b=f(0)\beta\) for a
+smooth compactly supported bump of value one as in
+Lemma~\ref{tr:narrow}. By that lemma and \eqref{tr:zerocost},
+the difference from the desired expression is bounded by
+\(C R^C z'\) on the prescribed set. These give \(v,d\) of
+Lemma~\ref{tr:glue}.
+
+For \(u_m\) take the same reflected half at level \(L_1\)
+with \(b=f\), choosing \(L_1\ge4m\sqrt J\) polynomial in \(Rm\).
+Use the preceding extension with the change of window in
+Corollary~\ref{tr:chartintegrals}. On the set where \(z'>0\)
+the cut and zero term are independent of the level. Multiply
+\(f\) by a smooth cutoff to \(|y|\le m\), equal to one on
+\(|y|\le m/2\). For this part use the enlarged level estimate
+following Lemma~\ref{tr:narrow}. The remaining function
+vanishes at zero and every fixed seminorm is \(O_A(R^{C_A}m^{-A})\)
+for all \(A\). For its zero term use \eqref{tr:zerocost}.
+For its half integral use the reflected formula, where Fourier
+transform at level \(L_1\) and the bounds of
+Theorem~\ref{tr:basicintegral} at order one cost only a fixed
+polynomial in \(Rm\). This proves rapid approximation relative
+to \(h\) since \(z'\ll h\).
+
+For the weighted integral take instead
+\(v=\langle\omega_U F m(F_{\rm Four}\theta_{M,b})\rangle_N\)
+where \(F_{\rm Four}\) denotes the ordinary real Fourier transform
+and \(b=f(0)\beta\). The time reversal \eqref{tr:mpoisson} gives
+the second case of Lemma~\ref{tr:narrow}, so \(d=C R^C z'\)
+still works. For \(u_m\) take the sum of the analogous expressions
+at \(L_1\), with \(b=f\), over the sheets of \(U\), using the
+same real function \(F\). For an unclean chart take the empty
+sum. These are uniformly tame at scale \(Rm\), since the number
+of sheets is polynomially bounded. Wherever the target or
+the approximants can be nonzero with \(z'>0\), the chain is in
+the tube and blurred. Each contributing ball has exactly one
+lift of its mark, preserving both the box coordinates and the
+clock. The same two estimates as before therefore apply, now
+with a weight polynomially bounded on the lifted support. The
+mass estimate for the tail uses the weighted basic integral on
+each sheet. This proves the second claim by Lemma~\ref{tr:glue}.
+The last follows on replacing \(f\) by \(f\circ J_E\) and using
+Corollary~\ref{tr:chartintegrals} for the first extension.
+\end{proof}

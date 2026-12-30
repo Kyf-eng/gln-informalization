@@ -1,0 +1,314 @@
+\subsection{The contribution from the zero atom}\label{sr:zeroatom}
+
+The extra column in a face calculation will be the finite cell
+of zero multiplied by a real Schwartz function \(f\). It is
+important to let the level grow while keeping \(f\) fixed. The
+estimate below includes a second case in which the zero cell is
+absent altogether. The latter gives the rapid bounds required in
+Lemma~\ref{sr:converse}.
+
+We use the ordinary mirror chain \(c^\vee\), before any change
+of variables by \(J_E\), and
+\(\theta^{[0]}=\theta,\ \theta^{[1]}=\theta^\natural
+=\operatorname{Re}\widehat\theta\) for real tests.
+On full balls in a chain write
+\[
+ D_{\mathfrak b}=\begin{pmatrix} B&g^t\\-g&B'\end{pmatrix},
+ \qquad
+ \widetilde B'=(D_{\mathfrak b}^{-t})_{22},
+ \qquad \mu_{\mathfrak b}=\frac{|T_0|}{\sqrt{\det D_{\mathfrak b}}}.
+\]
+The block is invertible with positive determinant on such balls,
+by the reflection theorem for full balls. The quantities
+\[
+   m_0(\mathfrak b,f)=\int f\,d\gamma_{B'},\qquad
+   m_1(\mathfrak b,f)=\mu_{\mathfrak b}
+                             \int f\,d\gamma_{\widetilde B'}
+\]
+are independent of the choice of frame. A basis change affects
+\(D_{\mathfrak b}\) by integral unimodular congruence on the first
+block. Put
+\begin{align}
+ H_{U,0,j}(f)&=h^0(\chi_{\bar j_U},f;c),
+  &H_{U,1,j}(f)&=-h^0(\chi_{-\bar j_U},f;c^\vee),
+                                      \label{sr:H}\\
+ E_{U,\epsilon,j}(f)&=
+       \langle N_{U,j,0}\,m_\epsilon(\cdot,f)\rangle .
+                                      \label{sr:E}
+\end{align}
+Here an exact cut on a chain means the cut on its density, with
+window \(M\). We only prescribe \eqref{sr:H} on the patch.
+Whenever its class is taken, a tame extension of the indicated
+function is used. The factor \(N\) in \eqref{sr:E} restricts to
+full balls, with value zero off them. The signs in \eqref{sr:H}
+make the jump on the dual side \emph{positive}, because reflection
+reverses the order of the cut indices.
+
+\begin{lemma}[Discarding the nonzero atoms]\label{sr:near}
+Use a polynomially bounded family of clean charts of levels \(M\),
+with height parameter \(R_0\ge2\). Suppose \(T\ge2\),
+\(R_0\ll T^C\), and the real column test \(\theta\) of level
+\(M\) satisfies \eqref{sr:steady}. Set \(f=\theta_0\), its
+archimedean slice at finite zero. If the finite mark is \(c_U\),
+assume
+\begin{equation}\label{sr:miss}
+ \begin{cases}
+  \theta_{c_U v}=0&
+       \text{for \(v\in\srZ^n\setminus\{0\}\) with
+                        \(Q_U[v/M]<8T\), if \(\epsilon=0\)},\\
+  \theta_{c_U^{-t}v}=0&
+       \text{for \(v\in\srZ^n\setminus\{0\}\) with
+                        \(Q_U^{-1}[v/M]<8T\), if \(\epsilon=1\)}.
+ \end{cases}
+\end{equation}
+For a uniformly tame supported \(D\prec U\) the expressions
+\begin{align}
+ [D]\big(A_{U,j}(0,\theta^{[\epsilon]})
+                          -[H_{U,\epsilon,j}(f)]\big),
+                    \label{sr:nearhalf}\\
+ [D_{U,j}(\theta^{[\epsilon]})]-[E_{U,\epsilon,j}(f)]
+                    \label{sr:nearstep}
+\end{align}
+are negligible at height \(R_0\), provided the chosen extensions
+and the \(E\)'s are uniformly tame. If \(f=0\), one may of course
+use zero for both.
+\end{lemma}
+
+\begin{proof}
+Recall the full-ball change of variables of
+Lemma~\ref{tr:flipidentity}. At almost every time
+in the patch the mirror ball at the reflected time has form
+\(Q_x^{-1}\), mark \(c_U^{-t}\) and trivial torsion. Its density
+is the reciprocal, and its \(B'\) is \(\widetilde B'\).
+On the sharp part these assertions follow by taking the
+annihilator of the marked lattice. On the blurred part the forms
+are the blocks of \(D_{\mathfrak b}^{-t}\), and the mark is the
+reduction of the inverse transpose of the integral lift. The
+change of variables and the mass identity give
+\begin{equation}\label{sr:flipmass}
+  m_{\mathfrak b}(\theta^\natural)
+             =\mu_{\mathfrak b}\,m_{\mathfrak b^\vee}(\theta).
+\end{equation}
+For the cuts the reflected halves formula reads
+\begin{equation}\label{sr:reflect}
+ h(\chi_{\bar j_U},\theta^\natural;c)=
+       \mathfrak G(\theta^\natural)-
+                          h(\chi_{-\bar j_U},\theta;c^\vee).
+\end{equation}
+In particular the Green term gives a tame unit divisor. This
+identity follows by splitting each half at a full time, using
+complementary cuts at reciprocal densities and the full-ball
+Jacobian \(\mu_{\mathfrak b}\) between the two split points.
+The terms up to the two split points sum to \(\mathfrak G\)
+by the reflection identity for accumulated masses.
+
+For \eqref{sr:nearhalf} work on the original or the mirror
+chain as appropriate. Take as reference a regular time in the
+passage, reflected in the second case. The ball there has no
+torsion, has \(2H_U\)-spacing and misses the nonzero atoms of
+squared length \(<4T\) in the test, by \eqref{sr:miss}
+and box comparison. These properties persist at earlier times
+by the inclusions of marked atoms. At a later time for which
+the corresponding cut is nonzero the density ratio to the
+reference is less than
+\[
+                 (26/25)(3/2)(101/100)<2
+\]
+by adaptedness, also on the mirror. In the sharp case the
+index is therefore one. In the blurred case the forms can
+decrease by a factor at most four, by Lemma~\ref{sr:compare},
+and the mark is unchanged. Thus at all times in the cut there
+is \(8H_U\)-spacing and every nonzero atom with test slice
+present has squared length \(\ge T\).
+
+Truncate the archimedean variable of \(\theta\) by a smooth
+cutoff supported in \(|u|_2\le\sqrt T/2\) and equal to one in
+\(|u|_2\le\sqrt T/4\). For this part, the difference between
+the mass and the zero term in the regularized cut integral has
+no subtraction at \(0\). On a sharp chain it vanishes identically.
+On a blurred chain write \(z_*\) for its time scale. At \(t-z_*a\),
+\(a\ge0\), with \(t\) any time in the cut, the calculation at
+the first end of Proposition~\ref{sr:endprop} applies to all
+nonzero terms with \(S=T\). In fact for these terms the
+unmoved form at \(t\) has squared length at least \(T\).
+The sum of absolute contributions is bounded by
+\(R_0^{O(1)}e^{-T/4-a}\). Exhausting from the upper end gives
+\(R_0^{O(1)}z_* e^{-T/4}\) for the integral.
+
+Every fixed seminorm of the remainder is negligible, by
+\eqref{sr:steady} and the lower bound on \(T\).
+The same holds after taking \(\natural\), since the cost
+is polynomial in \(M\). Its mass integral divided by the
+place height is negligible on the patch, by the tame bound for
+the basic extension of the exact cut, using \eqref{sr:reflect}
+and the Green bound on the mirror side. For its slice \(f_1\)
+at zero one has \(f_1(0)=0\). On the sharp part the zero
+contribution is therefore zero. For a blurred chain the
+absolute integral of this contribution is bounded by
+\[
+  z_* \sup_{v\in\srR^n}\int_{\srR}|f_1(e^a v)|\,da
+       \ \ll\ z_* \left(\|\nabla f_1\|_\infty+
+                  \sup_u (1+|u|_2)^2 |f_1(u)|\right).
+\]
+Indeed use the Gaussian parametrization in \eqref{sr:atom}
+and split each radial integral at radius one. Both time
+scales are bounded by a constant times the place height.
+Now apply locality, Lemma~\ref{tr:locality}, to the difference
+on the patch after subtracting the unit in \eqref{sr:reflect}
+when necessary. This proves \eqref{sr:nearhalf}.
+
+For \eqref{sr:nearstep}, the only additional issue is the factor
+\(\mu_{\mathfrak b}\) in \eqref{sr:flipmass}. It need not be
+bounded by the chart height. We give a direct estimate.
+For any \(N\), the absolute contribution of one atom with
+\(x=v/M\) in \eqref{sr:atom} is at most
+\begin{equation}\label{sr:atomsharp}
+ C_N p_{2N+2n+2}^\infty(\theta)\,
+       (1+Q[x])^{-N}\det(1+B')^{-1/2}.
+\end{equation}
+In applying \eqref{sr:cost}, retain the factors
+\(e^{-\pi |W|_2^2/2}\) and
+\((1+|gx+(B')^{1/2}W|_2^2)^{-n-1}\). Diagonalize \(B'\).
+On coordinates with eigenvalue \(\lambda\ge1\) integrate using
+the second factor, changing variables by the square root and
+translation. On the remaining coordinates use the Gaussian.
+This gives \(\prod_{\lambda\ge1}\lambda^{-1/2}\), within a
+dimensional factor of the determinant bound.
+Now
+\[
+ \det D_{\mathfrak b}\,\det(1+\widetilde B')
+  =\det(D_{\mathfrak b}+\srdiag(0,I))
+  =\det(1+B')\det Q .
+\]
+The first equality is the determinant identity for adding a
+matrix on the last block, the second is the Schur complement.
+Consequently
+\(\mu_{\mathfrak b}\det(1+\widetilde B')^{-1/2}\le
+\delta(\mathfrak b)\), which is polynomially bounded on the box.
+Use \eqref{sr:atomsharp} on the appropriate side and sum over
+nonzero atoms by \eqref{sr:pack}, with squared lengths
+\(\ge4T\). For each \(N\) this gives
+\(O_N(R_0^{C_1}T^{-N})\), with \(C_1\) independent of \(N\).
+Integrating against \(N_{U,j,0}\) costs at most \(\tau_U\),
+which is polynomially bounded times the place height. This
+proves \eqref{sr:nearstep} by locality.
+\end{proof}
+
+\begin{proposition}[Estimates for finite probes]\label{sr:rapidW}
+Fix an archimedean Schwartz function \(\Phi\) in \(k\) columns.
+Take either the jump polynomials for atlas charts at a fixed
+level \(M\), with arbitrary \(j\), or a single restricted
+polynomial and chart. For the jumps require that the support
+of \(\widehat\Phi\) satisfy the quantitative archimedean
+condition after application of \(J_E\).
+Set \(H=\max(2,H_U,q^{|j|})\). Then for all multiples \(l\)
+of \(M\), the two families
+\[
+       \srW_U(\Phi c_{l,u}),\qquad
+       \srW_U(\Phi c'_{l,u})
+\]
+are rapid at height \(Hl\) in
+\(\inf_{v\in\srZ^{nk}}w_U^\pm(u+lv)\), respectively.
+\end{proposition}
+
+\begin{proof}
+Use the notation
+\[
+       \sigma_U(w)=[w_U D_U]X_U,\qquad
+       \sigma'_U(w)=Z[w_U D_U]Y_U/d .
+\]
+Here \(w\in\srJ\), so \(w_U\) denotes evaluation as in
+\eqref{sr:chartlabel}. For \(\Xi=\Phi c_{l,u}\) or
+\(\Phi c'_{l,u}\) formula \eqref{sr:W} reads
+\begin{equation}\label{sr:Wagain}
+ \srW_U(\Xi)=\sum_{V\mid U}\srP_V(I_V\Xi)
+    +\sigma_U(\theta_U^0(\Xi))
+    -\sum_{V\mid U}\sigma_V(\theta_U^0(\Xi)).
+\end{equation}
+There are polynomially many sheets in \(l\). The terms are
+polynomially bounded at height \(R_0=Hl\), by the estimates for
+\eqref{sr:locals}, the jet bounds and Lemma~\ref{sr:tensor}.
+For instance each finite probe is bounded by one and has at most
+\(l^{2nk}\) slices. The operations \(\sigma_U,\sigma'_U\)
+are bounded on jets of norm at most one by a polynomial,
+by the uniform tame bound for labelled divisors. Rescaling
+the jet gives an additional factor \(\|w\|^\alpha\).
+
+Write
+\[
+        b=\sum_{\nu=1}^k\inf_{v\in\srZ^n}
+                      Q_U^{\pm1}[u_\nu+lv].
+\]
+We first prove rapidity in \(1+b\). As in
+Corollary~\ref{sr:fallscor}(iii), it suffices to prove
+negligibility on \(R_0\le(1+b)^L\) for each fixed \(L>0\).
+There one column has all representatives of squared length
+at least \(b/k\). Take \(T=b/(8k)\), omitting a bounded range.
+On a clean sheet \(V\) of level \(l\), expand \(\Phi\) by
+\eqref{sr:expansion}. Each finite probe separates into
+columns as well. Take real and imaginary parts of these
+column tests as necessary. Their fixed seminorms are bounded
+uniformly in the expansion index, also after applying \(I_V\).
+
+For the selected column, let \(\eta\) be any resulting real
+test after the inverse substitution \(I_V\). In the first case
+the slice of \(\eta\) at \(c_V v\) can be nonzero only for
+\(v/l\in u_\nu+l\srZ^n\). Thus \eqref{sr:miss} holds for
+\(\theta=\eta,\epsilon=0\) and even its zero slice is zero.
+In the second case use \(\theta=\eta^\natural,\epsilon=1\).
+By \eqref{sr:probe}, after the Fourier transform the finite
+support is on the two cells of \(\pm u_\nu\) transformed by
+the inverse transpose of the lifted mark. In particular the
+slice of \(\theta\) at \(c_V^{-t}v\) can be nonzero only
+for \(v/l\in\pm u_\nu+l\srZ^n\). The same conclusion holds
+with \(Q_U^{-1}\) in place of \(Q_U\), and \(\theta\)
+satisfies \eqref{sr:steady}. Since
+\((\eta^\natural)^\natural\) is the even part of \(\eta\),
+it gives the same cut and jump divisors.
+
+In a term of the polynomial in which the selected column
+jumps, apply \eqref{sr:nearstep}. Otherwise apply
+\eqref{sr:nearhalf} with the supported divisor given by the
+jump in another column, or by the restricted divisor.
+All remaining factors have polynomial bounds uniform in the
+expansion index. Summing the negligible estimates with
+weights \(|c_\rho|^\alpha\) proves negligibility of the
+polynomial terms in \eqref{sr:Wagain}.
+
+The jet terms require only an estimate of values throughout
+the box in addition to their polynomial norm bound. When
+the jet is nonzero, \((g,0,0)\) belongs to the box for every
+\(g\) arising there. In the first case the value is
+\[
+                 \sum_{v\in\srZ^{nk}}\Phi(g(u+lv)).
+\]
+In the second case ordinary Poisson summation gives
+\[
+     |\det g|^{-k}\sum_{v\in\srZ^{nk}}\widehat\Phi(g^{-t}(u+lv)).
+\]
+The relevant forms \(g^tg\) and \((g^tg)^{-1}\) are comparable
+to \(Q_U\) and \(Q_U^{-1}\). Packing and Schwartz decay bound
+these sums by \(O_N(R_0^{C_2}(1+b)^{-N})\), with \(C_2\)
+independent of \(N\). The labelled divisors are therefore
+negligible in size relative to the place height, so their
+classes are negligible by locality.
+
+It remains to prove rapidity in \(1+\beta_U\), which is
+bounded in the single restricted case. The jet terms vanish
+unless \(\beta_U\) is bounded. A jump summand in the polynomial
+is zero unless \(j,j+1\) are adapted to the box. When they
+are adapted, all its weights satisfy \eqref{sr:falls} with
+\(\Delta=\delta_U(x_*)\), \(S_0=2H_U\), and the jumping
+weight is supported in the chart. Every real slice of the
+test \(I_V\Xi\) in the archimedean variables is a scalar
+multiple of \(\Phi\). Thus the archimedean condition on the
+transform is unchanged. Apply Corollary~\ref{sr:fallscor}(iii)
+to this full test. This proves the remaining estimate.
+Combining the two bounds gives the proposition.
+\end{proof}
+
+In particular the hypothesis on \(\Phi\) holds for each slice
+of an admissible \(\Psi\), and for sums of its slices in
+\eqref{sr:pull}. Indeed finite Fourier inversion expresses their
+real Fourier transforms as linear combinations of finite
+slices of the full ordinary transform.

@@ -1,0 +1,179 @@
+\subsection{Computing the intersection of the two moments}
+\label{tr:computing}
+
+For a clean chart let \(A_U,B_U\) denote the classes of tame
+divisors equal on its sharp part to the times \(a_U,b_U\). The
+degree of a divisor \(D\prec U\) in this chart is the signed
+quantity
+\begin{equation}\label{tr:chartdegree}
+         d_U(D)=N\bigl(Z[D](A_U B_U)^{r-1}\bigr) .
+\end{equation}
+By locality it is independent of the representatives. We assign
+degree zero to unclean charts. The geometric assumptions used in
+the next calculation are
+\begin{align}
+   Z[D] B_U^r&=0 ,
+             \label{tr:exit}\\
+   Z[D][u]&=Z[w_U D][y]\quad
+       \text{if \(u=w_U y\) on the sharp part of \(U\)} .
+             \label{tr:slope}
+\end{align}
+In \eqref{tr:slope} the functions \(u,y\) are tame and \(w_U\)
+is an allowed chart multiplier. The identity is a slope rule
+for classes. It would be incorrect to infer it merely from the
+linearity of the class map.
+
+A function \(\Phi:G\to\trC\) is represented on a clean chart if
+a continuous function \(f_U\) of the real lattice matrix on the
+sharp part gives its values at every \(g\) represented there and
+\(D_U\prec U\) exists with \(D_U=\tau_U f_U\) on the sharp part.
+Take continuity here to mean that \(f_U\) extends continuously to
+the compact set of sharp matrix coordinates of the chart.
+Set
+\[
+                  I(\Phi)=\sum_{U\ {\rm clean}} d_U(D_U)
+\]
+when all such representatives exist and the sum converges
+absolutely. Again the value is unambiguous. Each sharp point on
+a clean chart has a representative in \(G\), and \(Z\) is supported
+on the sharp locus. We will require the two properties of
+\(I\) preceding Proposition~\ref{tr:recurrence}, imposing in
+property (i) the additional condition that \(\Phi'\) decays faster
+than any power of the chart height at sharp points of positive
+chart time. The construction uses signed degrees and this particular
+domain for \(I\), without assuming an identification with a Haar
+integral.
+
+\begin{lemma}[The kernel of a single step]\label{tr:localdegree}
+On a clean chart, take \(j\le-2\) and two jet multipliers \(v_U,w_U\)
+and put \(D=v_U w_U J_{U,j}\). For any tame \(x_U\) representing
+\(x^{(0)}\) on the sharp part, the number
+\[
+              N\bigl(Z[D][x_U]^{r-1} D_{U,j}\bigr)
+\]
+is the chart degree for the function
+\[
+              K_j(|\det g_U|)\,v_U w_U
+\]
+of the lattice matrix. Here \(D_{U,j}\) is the sum of powers in
+Definition~\ref{tr:hasseries}(b).
+\end{lemma}
+\begin{proof}
+Only sharp points with \(\chi_j(\delta_U)\ne\chi_{j+1}(\delta_U)\)
+can contribute. If no such points occur the degree is zero.
+Otherwise both indices are adapted, since for
+\(j_U=\lfloor\log_q\delta_*\rfloor\) only the indices
+\(j_U-1,j_U,j_U+1\) can give a nonzero jump. At each contributing
+point \(\delta_U<(26/25)q^{j+1}\le(26/25)q^{-1}<25/26\).
+Thus \(\chi_0(\delta_U)=1\). We can replace \([x_U]\) by \(B_U\)
+in this calculation. Indeed \eqref{tr:samecuts} permits replacement
+of index zero by the adapted index clipped to the chart, and
+\eqref{tr:cuttime} then gives the exit time.
+
+For \(k=j,j+1\), the difference of the cut time and \(b_U\)
+on the sharp part is
+\((1-\chi_k(\delta_U))(a_U-b_U)\).
+Apply \eqref{tr:slope} and multiply by \(B_U^{r-1}\). By
+\eqref{tr:exit} we obtain
+\[
+     Z[D] B_U^{r-1} C_{U,k} =
+       Z[(1-\chi_k(\delta_U))D] B_U^{r-1} A_U .
+\]
+This calculation works for every successive weighted divisor
+\(D\prec U\). Put \(t_k=1-\chi_k(\delta_U)\).
+In the term of \(D_{U,j}\) indexed by \(h\), the weighted
+divisor at the end is \(t_{j+1}^h t_j^{r-1-h} D\).
+The original jump is \(\tau_U(t_j-t_{j+1})\) on the sharp part,
+so summing gives the weight
+\[
+       (t_j-t_{j+1})\sum_{h=0}^{r-1}t_{j+1}^h t_j^{r-1-h}
+                   = t_j^r-t_{j+1}^r=K_j(|\det g_U|).
+\]
+The remaining classes are \((A_U B_U)^{r-1}\), as required.
+\end{proof}
+
+\begin{proposition}\label{tr:fullpairing}
+Suppose the analytic and geometric hypotheses used up to this point
+hold for two data satisfying \eqref{tr:duality}, with \(W\)
+nonzero somewhere and \(s\) as in \eqref{tr:strip}. Assume in
+addition the following chart bounds.
+\begin{enumerate}[label=(\roman*)]
+\item The jets \(w^U\) of \eqref{tr:far} for the two data have
+polynomial growth in chart height.
+\item For fixed \(j,\gamma\) the values
+\(\Theta_\Psi(g,\gamma)\) decrease faster than any power of the
+chart height on sharp lattices represented by \(g\) with
+\(\tau_U>0\) and \(K_j(v(g))\ne0\).
+\end{enumerate}
+Then the two classes of Proposition~\ref{tr:momentclasses}
+satisfy \eqref{tr:pair}.
+\end{proposition}
+\begin{proof}
+Take in turn
+\[
+ \begin{array}{c|cc}
+        X & b & \kappa\\ \hline
+        \xi^* & 0 & 1\\
+        \mathcal R\xi' & 2\trre s-r &(-1)^{r-1}.
+ \end{array}
+\]
+In either case \(ZX=0\), by conjugation or reflection of the
+fibre identities. The order \(r-1\) label of \(X\) on each
+sharp clean chart is \(B_b(g)\) of
+Proposition~\ref{tr:recurrence}, by conjugation of \eqref{tr:far}
+or Lemma~\ref{tr:dualweight}. In particular \(X\) satisfies the
+hypothesis on \(X\) in \eqref{tr:flux}, using the fixed class
+\(Y=[x_U]^{r-1}\) on each chart.
+
+Take the realization in Definition~\ref{tr:hasseries}(b) and
+apply the continuous linear functional
+\(T(y)=N(X\,iy)\). Set
+\[
+    \mathcal G(\gamma)=N(X\mathcal A(\gamma)),\qquad
+              A_i(\gamma)=T(F_{[-1-i]}(\gamma)).
+\]
+By \eqref{tr:logterm} all logarithmic terms vanish after this
+projection. Thus \(\mathcal G=\sum_i A_i\) pointwise by absolute
+convergence at fixed \(\gamma\).
+Lemma~\ref{tr:tailslemma} proves the integrability and moment
+conditions of Proposition~\ref{tr:recurrence}. In particular
+\(M_{m-1}(\mathcal G)=N(X\xi)\).
+
+For an index \(j\le-2\), \eqref{tr:flux} gives
+\begin{equation}\label{tr:pairterm}
+ T(\Theta_{F_{j,U}}(\gamma))=
+ N\bigl(X[(\mathcal T_U(\gamma))_U J_{U,j}]D_{U,j}\bigr).
+\end{equation}
+Apply the label of \(X\) to the divisor in brackets and then
+Lemma~\ref{tr:localdegree}. This produces the chart contribution to
+\eqref{tr:steps}. Unclean charts contribute zero, by the label and
+Lemma~\ref{tr:rigid}. The sum is absolutely convergent by
+\eqref{tr:tails}. The additional decay condition for property (i)
+of \(I\) follows from the two chart bounds, since for a fixed
+\(j\) the kernel restricts \(v\) to a compact subset of
+\((0,\infty)\).
+
+For \(j=-2\) we may take \(M_m\) inside the sum over \(U\)
+in \eqref{tr:pairterm}, by Lemma~\ref{tr:tailslemma}. On the right
+the evaluation of a jet, multiplication inside the brackets by
+\(J_{U,j}\), passage to the class and the indicated intersection
+together give a continuous linear functional on \(\trJ\).
+We can therefore replace \(\mathcal T_U(\gamma)\) by
+\(M_m(\mathcal T_U)\), whose evaluated value is \(W(g)\).
+Another application of Lemma~\ref{tr:localdegree} proves
+\eqref{tr:step-lead} with absolute convergence.
+For the first row of the table, \(\trre s<r/2\) rules out resonance.
+The second row is resonant. Proposition~\ref{tr:recurrence} proves
+both assertions.
+\end{proof}
+
+Combining Proposition~\ref{tr:fullpairing} with
+Theorem~\ref{tr:nopair} now excludes a pair of analytic data with
+\eqref{tr:strip} and \eqref{tr:duality} whenever all the stated
+inputs hold. In this application the vertical condition is provided
+by Corollary~\ref{tr:vertical}, the Hodge identities by
+Corollary~\ref{tr:uniformhodge}, and the order-zero label by
+\eqref{tr:fibre}. This isolates the two directions of the proof.
+One must construct such analytic data from an ordinary zero.
+Independently, one must establish the geometric and series inputs
+without appealing to the exclusion of zeros.

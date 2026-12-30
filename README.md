@@ -1,50 +1,57 @@
 # Reading the Grand Riemann Hypothesis in Lean
 
-**[Read the 44-page draft](GLn-v0.1.pdf) · [Pick a review task](review/README.md) · [Report a problem](https://github.com/Kyf-eng/gln-informalization/issues/new/choose) · [Find a Lean source](index/README.md)**
+**[Read the 8-page note](output/pdf/four-steps.pdf) · [Open the 258-page draft](output/pdf/GLn-v0.2.pdf) · [Check one argument](review/README.md) · [Find a Lean source](index/README.md)**
 
-Can a one-sided upper bound on primes rule out a zero that makes the prime count *smaller*? Can the Hodge sign survive an error in primitivity? These are two questions from the anonymous [`constantterm/gln` development](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) we are working through in ordinary mathematical language.
+Can an isotropic class pair nontrivially with a second class that satisfies a weaker condition? One argument in the anonymous [`constantterm/gln` proof](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) excludes this by changing the polarization twelve times. [J. M. Shunia, Proposition 9.5](https://hexagonmath.org/pdf/2612.11294v1#page=30) uses five equal steps. **v0.2 proposes four unequal steps** for this one orthogonality test.
 
-**v0.1 is an open, AI-assisted research draft.** We give arguments under explicit hypotheses. The geometric existence results and the complete Grand Riemann Hypothesis remain outside this release. No chapter has been independently refereed.
+The difficulty is visible in a single coefficient. The second step can produce $\varepsilon^{-3}$ where a [source lemma](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/AllRanks/HodgeSign/ComplexClasses.lean#L35-L36) allows at most one in absolute value. Scale the entire test vector by $\varepsilon^3$. The mixed term now has exponent 11, every cost exponent is at least 12, and all inner coefficients meet the original bound. [Check the calculation and its limits](review/four-steps.md).
 
-## Check one argument
+**Scope.** This is an open, AI-assisted reconstruction. The short note assumes a sign estimate and divisor presentations. The longer argument for partial Euler products takes numerical data on chains and an unramified Ramanujan bound as inputs in rank at least two. The full Grand Riemann Hypothesis remains outside this release. The new arguments have no independent human referee or Lean verification here.
 
-You can help without installing Lean, using Git, or reading the whole paper. Choose a question and leave a [review](https://github.com/Kyf-eng/gln-informalization/issues/new?template=review.md) with the page or label and your reasoning. A calculation that fails is especially useful.
+## Help with one check
 
-| If you know… | Start here | What to check |
+No Lean setup is needed. Pick an ID, follow its discussion link and leave a calculation, counterexample or the first step you could not justify. [All 12 questions and links to start a thread](review/README.md).
+
+| ID | Start here | Question |
 |---|---|---|
-| Convex geometry | [Lemma 1.4.1, p. 9](paper/sign/primitive.tex#L25) | Does a separation argument give a finite sum or only a limit? |
-| Analytic number theory | [Lemma 4.1.5, p. 38](paper/hecke.tex#L214) | Does a Fourier projector isolate the desired residue with the correct sign? |
-| Intersection theory | [Equation (2.3.3), p. 24](paper/powers/assembly.tex#L98) | Check the three-fibre computation in the quotient ring. |
-| Lean | [Theorem 1.1.3, p. 4](paper/sign/statement.tex#L148) | Compare the hypotheses and quantifiers with [the upstream definitions](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/AllRanks/HodgeSign/Defs.lean). |
+| [R09](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R09+in%3Atitle) | [Note, Lemma 5](paper/v02/scaling.tex) | Does the common scaling preserve both presentations and their outer bound? |
+| [R10](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R10+in%3Atitle) | [Note, Proposition 6](paper/v02/certificate.tex) | Can any four increments beat the relative margin $1/5$ under these three cost bounds? |
+| [R11](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R11+in%3Atitle) | [Book, Proposition 6.1.11](paper/tr/frame.tex#L88) | Does enlarging the fourth divisor preserve every earlier domination? |
+| [R12](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R12+in%3Atitle) | [Book, Theorem 7.2.11](paper/tr/partial.tex) | Where is the unramified Ramanujan bound used? |
 
-[See all tasks, suggested checks and discussion links →](review/README.md)
+A reader has already helped improve the draft. Chapter 5 develops two checks by [@itzikgolo](https://github.com/itzikgolo) on the [numerical kernel](https://github.com/Kyf-eng/gln-informalization/issues/3#issuecomment-8202081612) and [a sharp finite replication bound](https://github.com/Kyf-eng/gln-informalization/issues/4#issuecomment-8202080428). Both comments disclose ChatGPT assistance. [See what changed](index/feedback.md).
 
-## What the draft covers
+## Reading the book
 
-| Printed pages | Argument | Main dependency |
+Printed page numbers appear below. The viewer counts five extra front pages. The short note and Chapter 6 share their mathematical source files.
+
+| Pages | Chapters | What to read |
 |---|---|---|
-| 1–15 | [Quantitative Hodge sign](index/sign.md) | Powers and boundedness of fibre intersections |
-| 16–25 | [Products and independent lines](index/powers.md) | Product formula, top-degree vanishing, localized Lefschetz rule and finite realization |
-| 26–34 | [Local vanishing and Hilbert tests](index/null.md) | Small motion of twists, Hypothesis 3.1.5 |
-| 35–40 | [Hecke zeros](index/hecke.md) | One-sided estimates over specified number fields |
+| 1–40 | 1–4 | [Sign](index/sign.md), [powers](index/powers.md), [local tests](index/null.md) and [a Hecke zero criterion](index/hecke.md) from [v0.1](GLn-v0.1.pdf) |
+| 41–42 | 5 | [Two checks from the discussion](paper/v02/feedback.tex) |
+| 43–59 | 6 | [Four polarizations](paper/tr/polarisation.tex), [common scaling](paper/v02/scaling.tex), [the margin](paper/v02/certificate.tex) and the passage to two classes |
+| 60–94 | 7 | [Moments and partial Euler products](index/transfer.md), including the conditional theorem on p. 93 |
+| 95–187 | 8–10 | [Chains, charts and approximation](index/transfer.md), including the numerical input on p. 111 |
+| 188–243 | 11 | [The class-valued generating series](index/series.md) |
+| 244–252 | 12 | [The boundary argument](index/edge.md) and [the final deduction](paper/tr/assembly.tex) |
 
-Chapters 1–3 work backwards from a sign inequality to some of its geometric inputs. Chapter 4 stands alone. The [source map](index/README.md) lists the two branches of the original theorem and the parts still to reconstruct.
+The [focused review](review/four-steps.md) covers the short argument. The remaining chapters are open for mathematical review. [Report a possible gap](https://github.com/Kyf-eng/gln-informalization/issues/new/choose).
 
-## Build and contribute
+## Reproduce the checks or build the papers
 
-The complete LaTeX source for this draft is in [paper/](paper/main.tex). With [Tectonic](https://tectonic-typesetting.github.io/) installed, run the following from the repository root.
+Run the following from the repository root. The scalar checks use Python 3.9+ and its standard library. Compilation uses [Tectonic](https://tectonic-typesetting.github.io/).
 
 ```sh
+python checks/check.py
 cd paper
-tectonic main.tex
+tectonic four-steps.tex
+tectonic GLn-v0.2.tex
 ```
 
-The result is `paper/main.pdf`. For a correction, a missing proof or a source comparison, see [CONTRIBUTING.md](CONTRIBUTING.md). Small, independently checkable contributions are welcome.
+These commands build PDFs under `paper/`. The release copies are under [output/pdf](output/pdf/). The older `paper/main.tex` builds v0.1. See the [check guide](checks/README.md) for what the script can establish and [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a fix.
 
-## Credit and related work
+## Credit
 
-The original mathematical arguments and Lean development belong to the anonymous authors and contributors of [`constantterm/gln`, revision `9924a353b78b`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/README.md). This independent project used OpenAI Codex to trace dependencies, reconstruct arguments and draft the exposition. The separation proof in §1.4 and the organization of the residue argument in §4.1 are expository alternatives to be checked.
+The original mathematical development belongs to the anonymous contributors to [`constantterm/gln` at `9924a353b78b`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). This independent project used OpenAI Codex to trace dependencies, reconstruct proofs and check selected steps. The unequal increments, common scaling and margin analysis are additions to this exposition. [Andrew Sutherland's verification materials](https://math.mit.edu/~drew/gln/) concern the upstream Lean project. They do not certify the reconstruction.
 
-Joseph M. Shunia's [*The anonymous proof of the Grand Riemann hypothesis*](https://hexagonmath.org/pdf/2612.11294v1#page=3) gives a complementary account, especially §§1.3 and 6. Andrew Sutherland's [independent verification record](https://math.mit.edu/~drew/gln/) concerns the original Lean files. It does not certify these notes.
-
-[Apache License 2.0](LICENSE) · [Attribution and changes](NOTICE) · [How to cite this draft](CITATION.cff)
+[Apache License 2.0](LICENSE) · [Attribution and changes](NOTICE) · [Citation](CITATION.cff) · [Version notes](CHANGELOG.md)

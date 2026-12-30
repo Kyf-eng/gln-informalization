@@ -1,0 +1,265 @@
+\subsection{Counting the matrices in the two tails}\label{sr:tails}
+
+A subtle point in using \eqref{sr:decay} is that the varying norm
+can make certain long rational vectors cheap. We show that the
+\emph{whole} matrix, together with its field multiples, cannot
+be cheap unless the reduced chart lies in a bounded set. We
+first check why the field multiples suffice even when a finite
+mark is singular.
+
+Say a function of adelic matrices is regular if it vanishes at
+any \(X\) for which some \(b\in\srQ^{1\times n}\setminus\{0\}\)
+satisfies
+\begin{equation}\label{sr:singular}
+                  b\,m(e_i) X=0\qquad(1\le i\le d).
+\end{equation}
+We require this only for straightened tests. At any place
+\eqref{sr:singular} implies that the corresponding columns fail to
+generate the ambient module over the local algebra of \(E\).
+Indeed they and all their \(m(e_i)\)-multiples are contained in
+a proper hyperplane.
+
+\begin{lemma}\label{sr:regular}
+On every active pair, both tests \(F_{j,U},Q_{j,U}\) of
+\eqref{sr:FQ} are regular, and so are their field Fourier
+transforms. If the first \(k-1\) columns of \(\Psi\) satisfy
+the same finite spanning condition as the full set on its
+support, the original two tests are regular as functions of
+these \(k-1\) columns for each fixed last column. Regularity
+of the original tests holds also for the unprojected jet test
+\(\operatorname{st}_U S_U\Pi_U\Psi\) whenever a fixed chain
+meets \(U\).
+\end{lemma}
+\begin{proof}
+Choose a fixed chain meeting the chart. At one of the two
+primes, away from the leg, there is an integral lift \(l\)
+of the finite mark with \(l\alpha_U\) commuting with \(m(E)\),
+and the torsion subgroup vanishes at that prime. Suppose
+\eqref{sr:singular} holds. Any nonzero slice of
+\(\Pi_U\Psi\) at the finite argument \(\alpha_U X_f\) would
+require a nonzero value of \(\Psi\) on a cell containing
+\(l\alpha_U X_f\) at this prime. If \(\alpha_U X_f\) does not
+belong to the level window the slice is already zero.
+But the matrix at that prime is the image of a proper
+submodule of the column space under an \(E\)-linear map,
+so it still fails to generate. This contradicts the support
+condition on \(\Psi\). Applying any linear map on the real
+slices preserves this zero. The same reasoning with the
+first \(k-1\) columns proves the assertion for faces.
+
+Write \(\alpha_U^\#=\alpha_U^{-t}J_E\).
+The field transform of \(\operatorname{st}_U\Xi\) is the
+ordinary transform of \(\Xi\) evaluated at \(\alpha_U^\# X\),
+by the product formula for the rational matrix \(\alpha_U\).
+On a clean chart choose the invertible integral lift \(l\)
+of (iii) in \S\ref{sr:labels}. A nonzero finite Fourier
+coefficient of \(\Pi_U\Psi\) at \(\alpha_U^\# X_f\), as a
+function of the real variables, implies a nonzero value of
+the field transform of \(\Psi\) with finite part
+\[
+            J_E l^{-t}\alpha_U^{-t} J_E X_f .
+\]
+Indeed first apply finite substitution and then use injectivity
+of real Fourier transformation on the coefficient.
+The matrix multiplying \(X_f\) commutes with \(m(E)\),
+by \eqref{tr:fieldtranspose} and commutation for \(l\alpha_U\).
+Hence this is impossible under \eqref{sr:singular}.
+A zero finite Fourier coefficient stays zero under the
+slice map, since the finite transform is a finite sum with
+scalar coefficients. This proves both assertions about
+transforms on a clean chart.
+
+On an unclean chart both tests come from the jet test by
+\(L_U,L'_U\), by \eqref{sr:unclean}. It suffices to prove
+that the transformed jet vanishes upon evaluation at each
+\(g_U\) on the patch. Indeed the products with \(J_{U,j}\)
+then vanish, so injectivity of \(i\) gives zero after
+both jet maps. Put \(g=g_U\). If the cutoff in
+\eqref{sr:spread} is nonzero, \(g\) is invertible.
+The real transform after evaluation uses the argument
+\(g^{-t}\alpha_U^{-t}J_E X_\infty\) in the transforms of
+the original slices, up to scalar factors. But
+\(J_E(g\alpha_U)^{-t}J_E\) commutes with \(m(E)\).
+Thus \eqref{sr:singular} and the quantitative archimedean
+condition imply that the field transform of \(\Psi\)
+vanishes here in field coordinates for \emph{every}
+finite argument. Finite Fourier inversion makes each of the
+transformed real slices zero. This proves the lemma.
+\end{proof}
+
+For counting we use the larger set of pairs \((j,U)\) such
+that a fixed chain meets \(U\), and somewhere in the box the
+atlas weight and the rise at \(j\) are simultaneously nonzero.
+We do not require this last point to be on the chosen chain.
+We then have
+\begin{equation}\label{sr:comparej}
+ \tfrac12 q^j\ \le\ |T|(\det Q_U)^{-1/2}
+                      \ \le\ 2q^j .
+\end{equation}
+Indeed use adaptedness at a nonzero rise and box comparison.
+In particular there are boundedly many such \(j\) per chart.
+The number of charts of height at most \(R\) is polynomial in
+\(R\) at fixed \(M\).
+
+\begin{lemma}[Short spanning matrices]\label{sr:short}
+For pairs as above let \(Q=Q_U\) on \(j\le j_0\) and
+\(Q=Q_U^{-1}\) on \(j\ge j_0\), treating each half separately.
+Fix a number \(a\ge n\) of columns. For \(Z_0\in\srZ^{n\times a}\)
+of rank \(n\), put \(L_0=\sum_\nu Q[(Z_0)_\nu]\). Then
+\[
+    L_0\ge c>0,\qquad
+    H_U\ll(1+\beta_U+L_0)^C.
+\]
+The set of triples \((j,U,Z_0)\) is counted at height
+\(2+\beta_U+L_0\).
+\end{lemma}
+\begin{proof}
+In either half \(\det Q\gg1\) by \eqref{sr:comparej}
+and \(1\le |T|\le M^{2n}\). Choose \(n\) independent
+columns. Their determinant has absolute value at least one.
+Hadamard's inequality for their Gram matrix gives
+\(L_0^n\ge\det Q\).
+
+There is an integral basis of lengths \(\ll_n\sqrt{L_0}\)
+for the \(Q\)-norm. One proof takes a shortest nonzero lattice
+vector and projects orthogonally along it. This vector is
+primitive, the projected lattice is discrete of rank one
+less, and the projected spanning set still has lengths
+\(\le\sqrt{L_0}\). Induct and lift each basis vector by
+choosing a component along the first vector at most half
+its length. In this basis the largest eigenvalue of \(Q\)
+is \(O_n(L_0)\). Its least eigenvalue is bounded below by
+a constant times \((1+L_0)^{1-n}\), by the determinant.
+In the inverse-form case the inverse transpose of this
+basis gives corresponding polynomial bounds on \(Q_U\)
+and its inverse. Therefore a unimodular change of basis
+puts \(Q_U\) and \(Q_U^{-1}\) in polynomial bounds in
+\(1+L_0\) in both cases.
+
+At the point of nonzero atlas weight use the same change
+of basis. Form comparability preserves those bounds, and
+the other height coordinate, the largest eigenvalue of
+\(B'\), is bounded by \(\beta_U+O_n(1)\) since \(B'\)
+is unchanged by this basis change and the point is in the
+box. The atlas bounds \(H_U\) by twice the resulting height,
+proving the second estimate. Finally \(Q\ge H_U^{-1}I\)
+in the original coordinates, so the entries of \(Z_0\)
+are bounded by \(\sqrt{H_U L_0}\). Counting integral matrices,
+charts and \(j\)'s gives polynomial growth, hence the summability
+of a sufficiently large negative power by dyadic decomposition.
+\end{proof}
+
+\begin{proposition}\label{sr:tailsprop}
+Both families in \eqref{sr:FQ} satisfy \eqref{tr:tails}.
+Under the additional support condition in Lemma~\ref{sr:regular},
+their two faces satisfy the sparse bound with width \(k-1\).
+All these estimates hold after weighting the summands by
+any fixed power of \(H_U\).
+\end{proposition}
+\begin{proof}
+We first prove the sparse estimate in general form. Let
+\(\Xi=\Xi_{j,U}\) be of fixed level, with the first estimate
+of \eqref{sr:decay}, and suppose
+\[
+                  X\longmapsto \Xi(A_U X)
+\]
+is regular. Here the frame \(A_U\) is rational with both
+denominators bounded, and
+\(\mathcal A_i=A_U m(e_i)A_U^{-1}\) has operator norm
+\(\ll1\) in the \(Q\)-norm, where \(Q\) is as in
+Lemma~\ref{sr:short}. Suppose \(\gamma\) is reduced at the
+finite places. For a nonzero term in the sum over
+\(T_1\in E^{r\times k}\) write \(Y=A_U(T_1\gamma)\)
+in rational coordinates. Then \(T_1\) has a fixed common
+denominator, since \(Y\) has bounded finite denominators
+and so do \(A_U^{-1}\), the entries of \(\gamma^{-1}\)
+in the field basis, and the field structure constants.
+Moreover the rational matrices \(m(e_i)T_1\), concatenated
+in columns, have row rank \(n\). A nonzero rational row
+annihilating these columns would annihilate every
+\(m(e_i)(T_1\gamma)\), contrary to regularity.
+
+Choose a common positive integer \(D_1\) such that all
+matrices
+\[
+          Z_0=D_1\big(A_U m(e_i)T_1\big)_{i=1}^d
+\]
+have integral entries. They have rank \(n\), and the assignment
+is injective for fixed \(U\) by the block for \(e_1=1\).
+Put \(L_1=\sum_\nu Q[(Y_\infty)_\nu]\).
+We have
+\begin{equation}\label{sr:length}
+                 L_0\ll R_-(\gamma)^2 L_1 .
+\end{equation}
+Indeed to recover \(T_1\) multiply \(T_1\gamma\) on the
+right by \(\gamma^{-1}\). Each column in the \(i\)-th block
+of \(Z_0\) is therefore a sum of a fixed number of vectors
+\(\mathcal A_i\mathcal A_b(Y_\infty)_\nu\) with coefficients
+\(O(R_-(\gamma))\). Apply the operator bounds and the triangle
+inequality in the \(Q\)-norm.
+
+As \(L_0\ge c\), even when \(R_-(\gamma)<1\) we obtain
+\[
+  1+\beta_U+L_0\ll
+       (1+\beta_U)L_0\ll R_-(\gamma)^2(1+\beta_U+L_1)^2 .
+\]
+Use the rapid estimate at order \(2K\). This gives
+\[
+ \|\Xi(Y)\|\ll_K H_U^{C_4} R_-(\gamma)^{2K}
+                                  (1+\beta_U+L_0)^{-K}.
+\]
+Sum over all integral matrices \(Z_0\) of the indicated size
+and full row rank. By Lemma~\ref{sr:short} the coefficients
+of \(R_-(\gamma)^{2K}\) are summable over \(j,U\) for all
+sufficiently large \(K\), also with any prescribed additional
+power of \(H_U\). This proves the first bound for
+\(Q=Q_U,\ A_U=\alpha_U\) on the lower half, by
+Lemma~\ref{sr:regular} and frame property (ii).
+
+For the upper half apply the same proof to the ordinary
+Fourier transform of \(\Xi\) with
+\(Q=Q_U^{-1},\ A_U=\alpha_U^\#\).
+The new \(\mathcal A_i\)'s are the transposes of the old
+ones because \(J_E m(e_i)J_E=m(e_i)^t\). The operator
+bounds thus pass to the dual norm. The test after this
+change of frame is the field transform, which is regular
+by Lemma~\ref{sr:regular}. Poisson summation gives
+\[
+       \Theta_F(\gamma)=v_k(\gamma)^{-r}
+                      \Theta_{\widehat F_{\!E}}(\gamma^{-t})
+\]
+for the field transform \(\widehat F_{\!E}\), and likewise
+for the other family. The change of variables on \(r\)
+rows accounts for the determinant power. This yields
+the second estimate of \eqref{tr:tails}.
+
+For the faces, setting the last column equal to zero
+preserves the first estimate of \eqref{sr:decay}.
+Integration over that column commutes with straightening,
+by the product formula. It preserves the estimate up to
+a fixed polynomial cost, since for \(b\ge1\)
+\[
+     \int_{\srR^n}(b+Q_U[y])^{-N-n}\,dy
+                         \ll_n H_U^{n/2} b^{-N}
+                  \quad(N\ge0)
+\]
+by scaling, and the finite support has uniformly bounded
+measure. Both face tests are regular by the assertion about
+the first \(k-1\) columns. The sparse proof applies.
+\end{proof}
+
+\begin{corollary}\label{sr:negligible}
+For fixed \(\gamma\), both theta summands of \eqref{sr:FQ}
+are negligible at height \(H_U\), uniformly in \(j,U\).
+For fixed \(j,\gamma\) the unprojected jets
+\(\srT_U(\Psi,\gamma)\) are negligible in \(H_U\)
+on the larger set of pairs preceding Lemma~\ref{sr:short}.
+\end{corollary}
+\begin{proof}
+Reduce \(\gamma\) by a left rational translation. The first
+assertion follows by absolute summation with any prescribed
+power of the height on each half. For the jets apply just
+the sparse proof on \(j\le j_0=j\), using
+Lemma~\ref{sr:spreadbound} for the estimate and
+Lemma~\ref{sr:regular} for regularity.
+\end{proof}

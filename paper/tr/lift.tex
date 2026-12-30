@@ -1,0 +1,232 @@
+\subsection{An arithmetic frame on a whole chart}\label{tr:lift}
+
+Let \(\mathfrak o=\{a\in E:m(a)\in M_n(\trZ)\}\), an order
+in \(E\). Call a rational field action \(\varrho:E\to M_n(\trQ)\)
+compatible with a chart if it satisfies the real equations
+\eqref{tr:fieldform} at some coordinate of the box for some
+infinite place, sends \(\mathfrak o\) to integral matrices,
+and satisfies \eqref{tr:framefinite} with \(L\) in place of
+\(M^2\), including preservation of \(T\). For the finite datum
+also impose the following condition. For some prime \(p\) and
+every \(b\mid L\) prime to \(p\),
+\begin{equation}\label{tr:pure}
+             ck\in T\quad\Longrightarrow\quad
+                    k\in b\trZ^n,\qquad k\in\trZ^n ,
+\end{equation}
+where a column lift of \(c\) is used. This holds on a clean
+chart. For any chart met by a sharp chain, lift the vector with
+real coordinate \(gk/D\) and zero residue. Its finite part lies
+in \(M\widehat{\trZ}^{\,n}\). Divide by \(b\) in the translation
+group, using Lemma~\ref{tr:clock}. The result still lies in
+the support window, giving the assertion by injectivity of \(g\).
+Thus on charts met by fixed chains compatible actions exist
+by Corollary~\ref{tr:frames}, whose argument for the finite
+datum works verbatim with \(L=DM\).
+
+\begin{lemma}\label{tr:arithrigid}
+There is an integer \(M_1>0\), depending only on the field,
+rank and fixed basis, such that for \(M_1\mid L\) there is at
+most one compatible action. For any such action and \(a\in E\)
+one has
+\begin{equation}\label{tr:quadcontrol}
+        Q_y[\varrho(a)v]\le C_a Q_y[v]
+                 \qquad\text{throughout the box},
+\end{equation}
+with constant independent of its height.
+\end{lemma}
+\begin{proof}
+At a compatible point write \(A=m_\infty(a)\), \(P=1+B'\)
+and \(P_1=\varrho(a)\). The equation for \(B'\) gives
+\(APA^t\le C_a P\), so \(A\) is bounded in the \(P^{-1}\) metric.
+Use \(gP_1=Ag\) and the equation for \(B\) to prove
+\eqref{tr:quadcontrol} there, then use \eqref{tr:boxest}.
+Also
+\[
+          v^t BP_1 v=\sigma B[v],
+                   \qquad \sigma=\trre w(a),
+\]
+where \(w\) here denotes an embedding representing the place.
+This follows by applying the quadratic identity to \(1+a\) and
+subtracting the identities for \(1\) and \(a\).
+
+Suppose two compatible actions give \(P_1,P_2\) at \(x_1,x_2\)
+for a fixed \(a\in\mathfrak o\). Choose the order so that
+\(\sigma_2\ge\sigma_1\). Let
+\(Q=Q_{x_1}\), \(D_1=P_2-P_1\). Columns of \(D_1\) are
+annihilated by \(c\) modulo \(T\), hence divisible by every
+\(b\) as in \eqref{tr:pure}. For large enough \(b\) the
+operator \(D_1/b\) has norm less than one in the \(Q\) metric
+by \eqref{tr:quadcontrol}. Thus \(D_1\) is nilpotent by the
+integral eigenvalue-product argument used in
+Lemma~\ref{tr:unique}.
+
+For \(Q[v]=1\), the vectors \(v,P_i v\) have Euclidean length
+\(O_a(\sqrt H)\). Writing \(B_i,g_i,B'_i\) for the two
+coordinates, we have
+\begin{align*}
+  v^t B_1 D_1 v&=(\sigma_2-\sigma_1)B_1[v]+O_a(H^{-2}),\\
+  g_1D_1 v&=(g_1-g_2)P_2 v+A(g_2-g_1)v=O_a(H^{-5/2}).
+\end{align*}
+These bounds use the entry differences \(O(H^{-3})\) of the
+box. Since \(\|(1+B'_1)^{-1}g_1v\|\le1\), we obtain
+\(v^t Q D_1 v\ge-C_a H^{-2}\).
+Thus the symmetric part \(S\) of \(U_1=Q^{1/2}D_1Q^{-1/2}\)
+satisfies \(S\ge-C_a H^{-2}1\). Its trace is zero, so all its
+eigenvalues have size \(O_a(H^{-2})\). Writing \(K\) for the
+skew part, we have
+\[
+          0=\operatorname{tr} U_1^2
+                  =\|S\|_{\rm HS}^2-\|K\|_{\rm HS}^2 .
+\]
+Consequently \(\|D_1\|_{\rm op}\ll_a H^{-1}\). For large
+enough \(b\) this forces \(D_1=0\), uniformly in \(H\).
+Use a fixed rational basis in \(\mathfrak o\) and take
+\(M_1=2^k3^k\) with both prime powers sufficiently large for
+all basis elements. At least one is prime to the prime in
+\eqref{tr:pure}. This proves uniqueness.
+\end{proof}
+
+\begin{lemma}\label{tr:smallbasis}
+For a compatible action one can choose \(\alpha_U\in\trG_n(\trQ)\)
+depending only on the box and action, with
+\[
+    \varrho(a)\alpha_U=\alpha_U m(a)\quad(a\in E).
+\]
+Both \(\alpha_U,\alpha_U^{-1}\) have entries of size polynomial
+in \(H\) and denominators dividing a common integer independent
+of the chart.
+\end{lemma}
+\begin{proof}
+Take the integral basis \(b_i\) and successive minima in the
+proof of Lemma~\ref{tr:heights} for \(Q_*\). Select a basis over
+\(E\) of \(\trQ^n\) by going through \(b_i\) in order, retaining
+each vector independent over \(E\) of its predecessors.
+The \(j\)-th retained index \(i_j\) is at most \(d(j-1)+1\),
+since \(j-1\) vectors span a rational space of dimension at
+most \(d(j-1)\).
+Choose a common integer \(D_0>0\) with \(D_0 e_i\in\mathfrak o\)
+for the basis of \eqref{tr:basis}. Send the standard \(E\)-basis
+of \(E^r\) to \(D_0 b_{i_j}\), extending \(E\)-linearly. Its
+rational matrix \(\alpha_U\) has integral columns
+\(\varrho(D_0 e_i)b_{i_j}\) of \(Q_*^{1/2}\)-length
+\(O(\lambda_{i_j})\) by \eqref{tr:quadcontrol}. They have
+Euclidean size \(O(H)\), and
+\[
+       0<|\det\alpha_U|\sqrt{\det Q_*}
+         \ll \prod_{j=1}^r\lambda_{i_j}^{\,d}
+         \le\prod_{i=1}^n\lambda_i\ll\sqrt{\det Q_*}.
+\]
+Therefore the integral determinant takes only finitely many
+values. The adjugate formula gives the asserted bounds for
+the inverse. Fix one such choice for each box and action.
+\end{proof}
+
+Choose the field level \(M_E\) to be a common multiple of
+\(M_1\), \(6\) and the denominator in Lemma~\ref{tr:smallbasis}.
+When \(M_E\mid M\) we use its frame \(\alpha_U\) on every
+chart admitting a compatible action. On other charts choose the
+identity when a matrix is needed. In particular \(g_U\alpha_U\)
+commutes with \(m_\infty(E)\) throughout every patch of fixed
+chains.
+
+\begin{proposition}\label{tr:finlift}
+Suppose \(M_E\mid M\) and a fixed chain meets \(U\).
+There is a lift \(l\) of its finite mark to an integral matrix
+over \(\widehat{\trZ}\) with \(l\alpha_U\) commuting with the
+finite action of \(E\) away from the exceptional rational
+prime. In the blurred case this holds everywhere. On every clean
+chart one can take \(l\) invertible integral and commuting after
+multiplication by \(\alpha_U\) at \emph{all} finite places.
+Consequently every sharp point on a clean chart has an adelic
+representative \(g_0\in G\) as in \S\ref{tr:jump}.
+\end{proposition}
+\begin{proof}
+The blurred case follows from \eqref{tr:fieldform}. In the sharp
+case write \(g=g_U\) and \(H_t\) for the corresponding group.
+Lift the columns \((g_i/D,c_i)\) to \(H_t\) and multiply by
+\(D\). This gives vectors \((g_i,l_i)\in D H_t\) with integral
+finite coordinates reducing to \(c_i\) modulo \(L\).
+For \(a\in\mathfrak o\), each column of
+\(m_f(a)l-l\varrho(a)\) is the finite part of a purely finite
+member of \(D H_t\), since the real parts cancel. Thus it
+vanishes away from the exceptional prime. This proves the
+first statement by clearing denominators. Also \(T\) is primary
+at that prime since it comes from purely finite vectors.
+
+When \(T=0\) we explain why the intertwining can be made exact
+at every prime dividing \(L\). Inside \(D H_t\) take the
+\(\mathcal O_E\)-module generated by the \(n\) chosen lifts.
+Its projection to the real coordinates is finitely generated
+and torsion free, hence projective over the Dedekind ring
+\(\mathcal O_E\). Choose an \(\mathcal O_E\)-linear section.
+Applying it to the \(g_i\) gives columns with finite parts
+\(\widetilde l_i\) satisfying
+\(m_f(a)\widetilde l=\widetilde l\varrho(a)\) first on
+\(\mathfrak o\), thus on \(E\).
+
+Each difference \(\widetilde l_i-l_i\) is purely finite in
+\(D H_t\), hence supported at the exceptional prime \(p\).
+If \(p\mid L\) it must be integral at \(p\). Otherwise an
+integral power of \(p\) multiplying it would give an integral
+primitive vector there with nonzero reduction modulo \(L\),
+contrary to \(T=0\). Once integral, its reduction modulo \(L\)
+also vanishes by the same torsion condition. Thus
+\(\widetilde l\) works at every prime dividing \(L\), including
+when \(p\nmid L\) since the difference is then zero there.
+If the mark is invertible, these matrices are integral units at
+those primes. At all remaining primes choose \(\alpha_U^{-1}\),
+an integral unit by the choice of field level. Combining the
+choices gives the required \(l\).
+
+In this case \((g,l)\alpha_U\) belongs to the centralizer of
+\(E\) in \(\trG_n(\trA_{\trQ})\). This is exactly the image of
+\(G\), by extending scalars in the rational endomorphism
+algebra \(\operatorname{End}_E(E^r)\). It gives the desired
+representative.
+\end{proof}
+
+For sharp clean frames of the same marked lattice, a rational
+change of basis leading to an \(E\)-linear representative is
+determined modulo \(\trG_r(E)\). In fact suppose
+\((g,l_1)\beta\) is such a representative with
+\(\beta\in\trG_n(\trQ)\) and \(l_1\) any integral invertible
+lift. The action \(\beta m(a)\beta^{-1}\) is compatible, since
+it is intertwined with \(m(a)\) by \(g\) and \(l_1\).
+For \(a\in\mathfrak o\) the finite intertwining ensures integrality
+of the rational action and \eqref{tr:framefinite}.
+By Lemma~\ref{tr:arithrigid} it equals \(\varrho\), and
+\(\beta^{-1}\alpha_U\) is \(E\)-linear. This statement concerns
+the rational change of basis. A change of the finite lift may
+also change the representative by a finite congruence element.
+
+\paragraph{Sheets.}
+Increase \(D,M\) to multiples \(D',M'\). A clean chart \(U'\)
+for the finer window is a sheet over the clean chart \(U\) if it
+has the same box and its mark reduces to that of \(U\).
+Whenever \(U'\) is met by a fixed chain, so is \(U\) at the
+corresponding time and with the same real coordinates.
+For a blurred chain this follows directly from the finite
+matrix \(l\). On a sharp chain the congruence for a finer
+vector to belong to the coarser support window is divisibility
+of its finer residue by \(D'/D\). Invertibility of the finer
+mark makes this equivalent to divisibility of its integral
+index by \(D'/D\). Dividing that index and the mark value by
+this factor gives the coarser lattice and the reduced mark.
+The time change has speed one there, by
+\eqref{tr:speed} and triviality of the finer torsion.
+Proposition~\ref{tr:finlift} gives a common lift for both
+charts with the finer action. That action is compatible also
+with the coarser chart, so uniqueness and the convention of
+Lemma~\ref{tr:smallbasis} give
+\(\alpha_{U'}=\alpha_U\).
+On the prime fibre with \(p\nmid D'M'\), all full balls are
+clean at both levels, by torsion support and \eqref{tr:pure}.
+Each coarser occurrence then lifts to exactly one sheet, because
+the finer lattice admits a basis reducing to the specified
+coarser one. More explicitly, use any basis of the finer real
+projection, take the resulting coarser basis as above, and
+correct the former by the integral change between the two
+coarser bases. The weight is unchanged. The clocks agree there
+for the entire sharp chain by \eqref{tr:speed}, since the
+finer torsion vanishes in every rank. These observations are
+valid even before choosing finite adelic representatives.

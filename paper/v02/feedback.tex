@@ -1,0 +1,97 @@
+\chapter{Two checks on the sign argument}\label{v:comments}
+
+Two questions about Chapter~\ref{ch:sign} can be answered without
+further geometric input. The first concerns the order in which two
+vanishing statements are used. The second asks how much one loses by
+making only finitely many copies. We give our derivations of the
+observations posted by
+\href{https://github.com/itzikgolo}{\texttt{@itzikgolo}} in
+\href{https://github.com/Kyf-eng/gln-informalization/issues/3\#issuecomment-8202081612}{R03}
+and
+\href{https://github.com/Kyf-eng/gln-informalization/issues/4\#issuecomment-8202080428}{R04}.
+The comments acknowledge assistance from ChatGPT. The finite bound
+below is an addition to the argument in \cite{gln}.
+
+\section{Which vanishing statements allow multiplication?}\label{v:r03}
+
+In Lemma~\ref{sg:ratio} we use two different objects from
+Definition~\ref{sg:null}. Local vanishing is membership in an ideal.
+The numerical kernel \(K\) is only a real subspace. Work first in
+the quotient ring \(A\) by the global vanishing ideal and suppress
+brackets. Write \(Q=H+B\) and \(R=\sum_j T_j\psi_j\), keeping
+\(\rho\) arbitrary. The construction of the \(T_j\) gives
+\(DT_j=0\), \(B(T_j-Y_j)=0\), and \(\sum_jT_j=D-B\).
+Since \(0\le T_j\le Y_j\), local vanishing of \(H\psi_j-\xi\)
+on the support in \eqref{sg:stringeq} gives
+\(T_j(H\psi_j-\xi)=0\) in \(A\) by rule (ii). Thus in \(A\)
+\[
+ DR=0,\qquad HR=(D-B)\xi,\qquad
+ BR=B\sum_j Y_j\psi_j=\rho B\xi .
+\]
+Since \(H\xi=0\), subtraction yields
+\[
+ (Q+D)(\xi-R)=(2-\rho)B\xi.
+\]
+At ratio two this vanishes globally. On \(\{D>0\}\), the function
+\(D'\) is zero and \(H\) is generically nonnegative. Thus \(B\)
+vanishes there. Multiplying by \(\xi\) uses the local ideal,
+so \(Q\xi=0\) there. Lemma~\ref{sg:extL}, with
+\(\Omega=Q+D,\ \phi=\xi-R,\ q=\xi\), gives
+\(D\xi(\xi-R)\in K\). But
+\[
+                D\xi(\xi-R)=D\xi^2-\xi(DR)=D\xi^2
+                \qquad\text{in }A.
+\]
+The equality uses \(DR=0\) in the ring. The final inference uses
+only equality of the two classes, since \(K\) contains the global
+ideal. There is no multiplication of an element known only to be
+in \(K\).
+
+\section{Replication with a fixed number of copies}\label{v:r04}
+
+Use the last step of \S\ref{sg:correction} before the change
+\(H\mapsto2H\). Suppose that the preceding estimate holds with
+the same \(K_r r\) for every finite presentation. Let
+\(w_j=|\alpha_j|\sqrt{\delta_j}\), \(W=\sum_{j=1}^s w_j\).
+Keep every row. A degree of zero need not imply that the class is
+zero. Splitting row \(j\) into \(m_j\ge1\) equal copies preserves
+the class and changes its contribution to the sum of squares to
+\(m_j(w_j/m_j)^2=w_j^2/m_j\). The number of rows is now
+\(T=\sum_j m_j\). After division by the common prefactor the loss is
+\[
+                  F(m)=(T+1)\sum_j w_j^2/m_j.
+\]
+
+\begin{proposition}[Finite replication]\label{v:replicate}
+For integers \(T\ge s\ge1\), positive integer multiplicities
+and nonnegative weights,
+\[
+ \left(1+\frac1T\right)W^2
+   \ \le\ \min_{\sum m_j=T} F(m)
+   \ \le\ \frac{T+1}{T-s+1}W^2.
+\]
+The right constant is sharp over such weight vectors.
+\end{proposition}
+\begin{proof}
+Cauchy--Schwarz applied to \(\sqrt{m_j}\) and
+\(w_j/\sqrt{m_j}\) proves the lower bound. If \(W=0\), all losses
+vanish. Otherwise let \(c=T-s+1\). Give row \(j\) initially
+\(\max(1,\lceil cw_j/W\rceil)\) copies. The excess over
+\(cw_j/W\) is at most one everywhere and strictly smaller on
+a positive row. The sum of the initial multiplicities is therefore
+strictly below \(c+s=T+1\). Add the remaining copies arbitrarily.
+Now \(w_j^2/m_j\le Ww_j/c\) for each row. This gives the upper
+bound. For \((W,0,\ldots,0)\) at most \(c\) copies can be allocated
+to the first row, and allocating all \(c\) attains the bound.
+\end{proof}
+
+Taking \(T\to\infty\) for fixed \(s\) gives infimum \(W^2\).
+An empty family has loss zero directly. As a check with a zero
+weight, for \((0,1,2)\) and \(\epsilon=1/t\), \(t\) a positive
+integer, Chapter~\ref{ch:sign} gives \(m=(1,t+1,2t+1)\). Hence
+\[
+ F=(3t+4)\left(\frac1{t+1}+\frac4{2t+1}\right)
+      =9+\frac{12t+11}{(t+1)(2t+1)} .
+\]
+Sharpness here refers only to the allocation of copies in this
+scalar estimate.

@@ -1,0 +1,613 @@
+\subsection{When a product of cuts is negligible}\label{sr:ends}
+
+An estimate for a whole matrix test cannot in general be obtained
+by bounding its columns independently. The two prime conditions
+and the quantitative spanning condition enter through the choice
+of a column, which may depend on the chain and on the test. We
+give the argument in detail. Besides controlling the two ends
+of the global telescope, it will give decay in the blur coordinate
+\(\beta_U\) of \eqref{sr:weights}.
+
+\paragraph{Ball estimates.}
+We use \eqref{tr:ballsum} for a fixed chain, allowing
+rank \(m\le n\). Its real matrix \(g\) is now \(n\) by \(m\).
+The form \(Q=B+g^t(1+B')^{-1}g\) is positive definite on
+\(\srR^m\), \(B,B'\) are positive semidefinite, and the mass of
+a level \(M\) test is
+\begin{equation}\label{sr:atom}
+ m_{\mathfrak b}(\theta)=
+ \sum_{v\in\srZ^m,\ y\in T_0}
+ e^{-\pi B[v/M]}
+      \int\theta_{cv+y}(gv/M+u)\,d\gamma_{B'}(u).
+\end{equation}
+Here \(T_0\) is the torsion subgroup and \(\gamma_C\) is the
+Gaussian probability with Fourier transform
+\(e^{-\pi C[\xi]}\), including for singular \(C\).
+On a sharp chain \(B=B'=0\). On a blurred chain \(T_0=0\),
+and \(c\) is the reduction of an
+\(n\)-by-\(m\) matrix \(l\) over \(\widehat{\srZ}\) with an
+integral left inverse. In the latter case one can use the same
+\(g,l\) at all times, with \(B,B'\) varying by the indicated
+flow.
+
+Say a ball is \(R\)-spaced if \(Q[v]\ge R^{-1}\) for nonzero
+\(v\in\srZ^m\), and \(R\)-spanning if \(m=n\) and there are
+\(n\) independent integral vectors with \(Q[v]\le R\). The blur
+is \(\|B'\|_{\rm op}\). These conventions refer to the integral
+vectors before division by \(M\). At \(R\ge M^2\), spacing
+gives the count
+\begin{equation}\label{sr:pack}
+     \#\{(v,y):Q[v/M]\le u^2\}\le
+                    M^{2n}(1+2M\sqrt R\,u)^m .
+\end{equation}
+Indeed disjoint balls of radius \((2M\sqrt R)^{-1}\) in the
+\(Q\)-norm about those points fit inside the correspondingly
+enlarged ball, with multiplicity at most \(|T_0|\).
+Also, writing \(u=(B')^{1/2}W\) with standard Gaussian
+\(W\) of density \(e^{-\pi |W|_2^2}\), one has
+\begin{equation}\label{sr:cost}
+   Q[x]= B[x]+\min_w\big(|gx+(B')^{1/2}w|_2^2+|w|_2^2\big).
+\end{equation}
+This follows by completing the square or diagonalizing \(B'\).
+Thus for every \(N\) an individual term of \eqref{sr:atom} is
+bounded in absolute value by
+\[
+       C_N p_{2N}^\infty(\theta)(1+Q[v/M])^{-N}.
+\]
+In fact the factor \((1+Q[v/M])^N\) is absorbed by the three
+weights in \(B[v/M]\), \(|gx+(B')^{1/2}W|_2^2\) and
+\(|W|_2^2\). We give the same estimates for level \(M\)
+throughout. The Fourier transform preserves level \(M\), and
+its fixed slice seminorms cost at most \(M^n\) times higher
+slice seminorms, by the finite transform and the usual real
+Schwartz estimates.
+
+Time order gives integral embeddings of the free atom coordinates
+with nonincreasing \(Q\)-length and nondecreasing torsion order,
+and \(B'\) increases in the order of forms. In particular spacing
+propagates backwards, spanning forwards. On a blurred chain
+advancing by \(za\), \(a\ge0\), takes \(Q\) to \(Q_a\)
+with \(e^{-2a} Q\le Q_a\le Q\), by \eqref{sr:form}.
+We shall need the following more precise estimate when density
+changes little.
+
+\begin{lemma}\label{sr:compare}
+Let a full ball at \(t\) have density at most \(A_0\) times that
+at \(s\), \(A_0\ge1\). Then the ball at \(s\) is full,
+and \(R\)-spanning at \(t\) implies \(A_0^2 R\)-spanning at \(s\).
+Conversely \(R\)-spacing at \(s\) implies \(A_0^2 R\)-spacing at
+\(t\), and blur \(\le R\) at \(s\) gives blur
+\(\le2A_0^2 R\) at \(t\), for \(R\ge1\).
+\end{lemma}
+\begin{proof}
+There is only a claim to prove when \(s<t\).
+At a sharp chain the two lattices have index at most \(A_0\).
+Multiplication by this index embeds the larger lattice into the
+smaller, with the asserted loss in squared lengths.
+For a blurred chain the ratio of the determinants of \(Q_s,Q_t\)
+is at most \(A_0^2\). Since \(Q_s\ge Q_t\), this gives
+\(Q_s\le A_0^2 Q_t\) by considering the eigenvalues.
+Write \(B,B'\) for the two forms at \(s\).
+For \(\sigma\ge1\), the expression
+\[
+ \det(1+\sigma B')\det\big(\sigma^{-1}B+
+                              g^t(1+\sigma B')^{-1}g\big)
+\]
+decreases with \(\sigma\). For \(B>0\) the block determinant
+identity writes this as
+\(\det B\det(\sigma^{-1}I+B'+gB^{-1}g^t)\), and adding
+\(\epsilon I\) to \(B\) proves the general case by continuity.
+At \(\sigma=e^{2(t-s)/z}\) this bounds the ratio of the
+determinants of \(1+B'_t,1+B'_s\) by \(A_0^2\). Apply the same
+eigenvalue argument to these increasing forms.
+\end{proof}
+
+\paragraph{Field multiples.}
+Fix a common integer denominator \(D_0>0\) so that all
+\(A_i=D_0m(e_i)\) have integral entries, \(1\le i\le d\).
+The elements \(D_0 e_i\) are integral by their characteristic
+polynomials in the faithful representation. For later use we make
+explicit three consequences of the fixed-chain condition.
+\begin{enumerate}[label=(\roman*)]
+\item The core of the chain is stable under \(A_i\). On a sharp
+chain each group \(H_t\) is stable under \(A_i\) as well.
+A purely finite element of \(H_t\) vanishes off the leg prime.
+\item For a blurred chain choose the rational action on its
+free coordinates. The corresponding matrices \(P_i\) satisfy
+\(lP_i=A_i l,\ gP_i=A_i g\) and, for one archimedean place \(w\),
+\[
+ P_i^t B P_i=s_i B,\qquad A_i B'A_i^t=s_i B',
+                    \qquad s_i=|D_0 e_i|_w^2 .
+\]
+Here \(|\cdot|_w\) is the ordinary real or complex modulus.
+In particular \(P_i\) is integral since \(l\) has an integral
+left inverse at every prime.
+\item There is a uniform \(K\ge d,1\) with
+\[
+      |A_i x|_2^2\le K|x|_2^2,\qquad
+      Q[P_i v]\le K Q[v],\qquad A_i B'A_i^t\le K B'.
+\]
+The last two inequalities are for blurred chains. To check the
+middle one, take \(K\) bounding all \(s_i\) and squared operator
+norms of \(A_i\). Then \(A_i(1+B')A_i^t\le K(1+B')\),
+which also gives
+\(A_i^t(1+B')^{-1}A_i\le K(1+B')^{-1}\).
+\end{enumerate}
+In (i) and (ii) we use \eqref{tr:fieldshift} and
+Proposition~\ref{tr:place}, including \eqref{tr:fieldform}. The dependence on the chain in
+(ii) is harmless precisely because there are only finitely many
+choices for \(w\).
+
+\paragraph{Using both support conditions.}
+Write
+\[
+      H_{\boldsymbol\kappa}(\Psi)
+        =\prod_{\nu=1}^k [h(\kappa_\nu,\phi_\nu)]
+       \quad\text{if }\Psi=\bigotimes_\nu\phi_\nu ,
+\]
+extended by Lemma~\ref{sr:tensor}.
+We consider families indexed by a height \(R_0\ge2\). Assume
+\(M\) is bounded polynomially in \(R_0\), the real weights
+\(\kappa_\nu\) are uniformly basic at that height, and
+\begin{equation}\label{sr:steady}
+        p_l^\infty(\Psi)\le C_l R_0^{C}
+                   \qquad\text{for all \(l\), with a single \(C\)} .
+\end{equation}
+In particular the weights are bounded by some \(R\ge M^2\)
+polynomial in \(R_0\), and are nonzero only on \(R\)-spaced
+balls by the moderation bound for basic weights. The uniform tame
+bounds and Lemma~\ref{sr:tensor} make \(H_{\boldsymbol\kappa}(\Psi)\)
+polynomially bounded. To see uniformity of the seminorm order,
+the tame estimate for each basic weight uses a fixed finite
+seminorm for each fixed accuracy in the tame norm. Alternatively,
+if the bound by a polynomial times one fixed seminorm failed,
+one could choose normalized inputs bounded in every seminorm but
+with outputs exceeding successively larger powers of \(R_0\),
+contrary to uniform tameness.
+
+Call a chain relevant if it sees a nonzero value of each
+\(\kappa_\nu\), possibly at distinct times. A missing weight has
+\(\kappa_\nu(0)=0\) by convergence of its regularized integral
+and has identically zero weighted mass integral.
+
+\begin{proposition}[The two ends]\label{sr:endprop}
+Let \(T\ge1\) satisfy \(R_0\ll T^C\) for some fixed \(C\).
+Each of the following hypotheses implies that
+\(H_{\boldsymbol\kappa}(\Psi)\) is negligible at height \(R_0\).
+Conditions at times concern all relevant fixed chains and need
+only hold for sufficiently large \(T\).
+\begin{enumerate}[label=(\roman*)]
+\item The finite support of \(\Psi\) satisfies the spanning
+condition at two distinct primes. Whenever some
+\(\kappa_\nu(B_t)\ne0\), the ball is not \(M^2 T\)-spanning.
+\item The field transform of \(\Psi\) satisfies the quantitative
+archimedean condition with a common constant. In addition either
+the finite support of that transform satisfies spanning at two
+distinct primes, or some \(\kappa_\nu(0)=0\).
+Whenever some \(\kappa_\nu(B_t)\ne\kappa_\nu(0)\), either the
+blur is \(>T^2\), or the ball fails \(M^2 T\)-spacing and the
+stated finite condition on the transform holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We may decrease \(T\) to a sufficiently small fixed positive
+power of \(R_0\), up to a fixed factor. This only weakens the
+hypotheses. Below we work with \(S=T/K^3\) and assume it large.
+
+\emph{Localization of the test.}
+In (i) use \(\Psi\), and in (ii) its inverse ordinary Fourier
+transform \(\Xi\), so \(\Psi=\widehat\Xi\). Each satisfies
+\eqref{sr:steady}, after increasing \(C\) by a fixed amount.
+On each finite cell use a smooth partition of unity in each
+real column by translates of a fixed function on cubes of
+sufficiently small fixed diameter. Expand each resulting piece
+on a slightly larger cube in a Fourier series, and multiply the
+series by a product of cutoffs equal to one on the smaller cube
+and supported inside the larger cube. Taking real and imaginary
+parts columnwise gives real separated tests
+\(\theta_1,\ldots,\theta_k\), each supported in its finite
+residue \(y_\nu\) and the larger real cube. Repeated integration
+by parts, with the real cell centres included in the Schwartz
+weight, bounds the coefficients by
+\[
+             C_N R_0^{C}(1+|m|+|\xi|)^{-N}
+\]
+for all \(N\), with \(m,\xi\) the centre and frequency indices.
+Each fixed seminorm of the column factors grows polynomially in
+\(1+|m|+|\xi|\). These bounds justify the series in the class
+algebra as in Lemma~\ref{sr:tensor}. In particular we may discard
+indices with \(1+|m|+|\xi|>c\sqrt S\) at negligible total cost,
+for any fixed \(c>0\). This follows by summing the bound to power
+\(\alpha\), with polynomial losses for the factors and level and
+at most \(M^{2nk}\) cells. For the remaining terms we take \(c\)
+small enough that
+\begin{equation}\label{sr:cubes}
+     \theta_\nu(x)\ne0\quad\Longrightarrow\quad
+           4|x_\infty|_2^2\le S,\qquad x_f\in y_\nu/M+
+                                              M\widehat{\srZ}^{\,n}.
+\end{equation}
+Only polynomially many terms remain.
+
+A nonzero coefficient ensures that the matrix test is nonzero
+somewhere in the original product of cubes and finite cells.
+In case (i), for either prime \(\ell\) and each nonzero
+\(w\in\srQ_\ell^n\), there is a column \(\nu\) such that
+\begin{equation}\label{sr:independent}
+   \text{for every \(x_f\) in that cell, some \(i\) satisfies }
+                             w^t A_i x_\ell\ne0 .
+\end{equation}
+Otherwise one could assemble one bad representative from each
+cell, contradicting the support condition. In case (ii), whenever
+the finite condition is imposed, the same assertion holds with
+\(x_\ell^t A_i w\ne0\). Indeed \(\Xi(X)\) is the field transform
+at \(-J_E X\), and \(J_E m(a)=m(a)^t J_E\).
+For the same reason the quantitative archimedean condition implies
+in (ii) that for every \(v\ne0\) some \(i,\nu\) satisfy
+\begin{equation}\label{sr:transverse}
+  |v|_2^2\le S(x_\infty^t A_i v)^2
+                  \qquad\text{throughout }\{\theta_\nu\ne0\}.
+\end{equation}
+In detail, at the nonzero matrix one of the pairings is at
+least \(c_1|v|_2\) in absolute value for a uniform \(c_1>0\).
+A displacement of diameter \(<c_1/(2\max_i\|A_i\|_{\rm op})\)
+preserves half this bound. This fixes the cubes independently
+of the index.
+
+\emph{The first end.}
+At a time with some weight nonzero choose a prime \(\ell\)
+among the two distinct primes different from the leg prime.
+The finite lifts of atoms of squared integral length
+\(Q[v]\le M^2 K S\) span a proper subspace over \(\srQ_\ell\).
+Here on a sharp chain take all lifts in \(H_t\) with the specified
+real part and finite cell, and on a blurred chain use \(lv/M\).
+Indeed an integer relation among the integral free coordinates
+of atoms implies the same relation among the lifted finite vectors
+at \(\ell\). For a sharp chain this uses the support of purely
+finite elements, and for a blurred chain it follows by linearity.
+Consequently \(n\) independent lifted vectors would give \(n\)
+independent integral coordinates, contradicting the hypothesis.
+
+Choose \(w\ne0\) annihilating this span. Every lift of an atom
+with \(Q[v]\le M^2 S\) has all its \(A_i\)-multiples among the
+lifts just considered, by the field estimates. Thus the column
+picked in \eqref{sr:independent} misses the finite cells of
+\emph{all} such atoms, including zero and the torsion atoms.
+This property persists at all earlier times, by the embedding
+of atoms with nonincreasing lengths. There is one column that
+works at all times when some weight is nonzero. Otherwise
+choose for each column a time of failure and take the latest.
+On a sharp chain the mass of this column vanishes there by
+\eqref{sr:cubes}. Its subtraction in \eqref{sr:regularized}
+also vanishes.
+
+On a blurred chain use any such time \(t\) as reference. At
+\(t-za\), \(a\ge0\), all contributing atoms have
+\(Q_t[v/M]> S\), since their finite marks do not change.
+For \(x=v/M\) and \(W\) the standard Gaussian variable, the cost
+on the support satisfies
+\[
+   e^{2a} B_t[x]+|W|_2^2\ge
+       e^{2a}\big(Q_t[x]-S/4\big)
+                 \ge \tfrac34 e^{2a} Q_t[x] .
+\]
+This is \eqref{sr:cost} applied with \(w=e^{-a}W\).
+Keep half the Gaussian exponent for integration and use
+\eqref{sr:pack} on the rest. At a polynomial cost in \(R_0\)
+this bounds the mass at \(t-za\) by \(e^{-S/4-a}\).
+To integrate over all times where the chosen weight is nonzero,
+take \(t\) approaching their supremum, using monotone convergence
+for the absolute values. The result is at most
+\(R_0^{O(1)}z e^{-S/4}\). If the supremum is infinite the same
+bound follows by exhaustion.
+
+\emph{The second end.}
+Use \(\theta^\natural=\operatorname{Re}\widehat\theta\) for a
+real test. All the masses are even, so the imaginary odd part
+of \(\widehat\theta\) makes no contribution, and the transformed
+product is computed columnwise using \(\theta_\nu^\natural\).
+In the class of each factor use the representative
+\begin{equation}\label{sr:unitreplace}
+        h(\kappa_\nu,\theta_\nu^\natural)
+                   -\kappa_\nu(0)\,\mathfrak G(\theta_\nu^\natural),
+\end{equation}
+where \(\mathfrak G\) is the Green functional of the chain.
+The subtracted function is a tame unit divisor by the limiting
+relations. This change of representative is what allows the
+argument to use the \emph{late} part of each chain.
+
+We recall the support properties used in \eqref{tr:whole}
+and \eqref{tr:annihilator}. Write \(H_*=D_*\) for the core,
+the intersection
+of the stabilizers at non-atomic radii. It contains the groups at
+atomic times. It contains a real line or, for every prime \(\ell\),
+a nonzero \(\srQ_\ell\)-line supported at \(\ell\).
+For a blurred chain it contains
+\((gx,lx)\) for \(x\in\srQ^m\) and
+\((B'_t u,0)\) for all \(u\in\srR^n\).
+Say a test separates a subgroup if it vanishes on its annihilator
+for the ordinary adelic character. The chain mass on
+\(\theta^\natural\) is nonnegative for nonnegative \(\theta\).
+On a sharp chain it vanishes if \(\theta\) separates \(H_t\).
+If \(\theta\) separates \(H_*\), the late part of
+\(\mathfrak G(\theta^\natural)\) vanishes. These are the
+positivity and support statements for the mass and terminal
+functional. They apply also after passage to the even part of
+\(\theta\), since every annihilator is stable under negation.
+In this last situation \(\theta(0)=0\), so
+\(\int\theta^\natural=0\). The time decomposition of
+\(\mathfrak G\) therefore reduces \eqref{sr:unitreplace} to
+\begin{equation}\label{sr:late}
+             \int_I (\kappa_\nu(B_t)-\kappa_\nu(0))
+                            m_{B_t}(\theta_\nu^\natural)\,dt .
+\end{equation}
+
+For a relevant chain let \(\mathcal D\) be the set of times at
+which some weight differs from its value at the origin. If
+\(\mathcal D=\varnothing\), all the weights at the origin are
+nonzero, so finite spanning is available. There is a column test
+separating the core. For a real line in the direction \(v\) use
+\eqref{sr:transverse} and stability of the line's multiples in
+\(H_*\). If instead the core contains a finite line of direction
+\(w\) at one of the distinguished primes, use the dual form of
+\eqref{sr:independent}. In either case the pairing with some
+multiple of the line is nontrivial on every point of the selected
+support. Hence \eqref{sr:late} vanishes.
+
+Suppose \(\mathcal D\ne\varnothing\).
+On a sharp chain every \(t\in\mathcal D\) has a nonzero
+integral vector \(v\) with \(Q_t[v]<1/(M^2 K^3 S)\).
+Choose a lift \(u\in H_t\) of the corresponding atom, with
+real part \(x=gv/M\ne0\). Select \(\nu,i\) by
+\eqref{sr:transverse} for \(x\). On the support of
+\(\theta_\nu\) the pairing with \(A_i u\) has real part of
+the exponent nonzero and of absolute value \(<1/(2M^2)\)
+by \eqref{sr:cubes} and \(|x|_2^2=Q_t[v/M]\).
+The finite part of the exponent belongs to
+\(M^{-2}\srZ/\srZ\). Hence the character is nontrivial and
+\(\theta_\nu\) separates \(H_t\), thus also every later group
+and the core.
+
+For a blurred chain it suffices to work at \(t\in\mathcal D\)
+at which the ball is \(e^2 R\)-spaced. These include all of
+\(\mathcal D\) up to some \(t_0\in\mathcal D\).
+Indeed, if there were no such \(t_0\), start at any time at
+which a chosen weight is nonzero. Spacing there is \(R\)-spacing.
+Advancing by \(z\) gives \(e^2 R\)-spacing, so all weights there
+have their origin values, which include the same nonzero value
+of the chosen weight. Iteration and backwards propagation give
+spacing at all earlier times, a contradiction.
+For each indicated \(t\) we find a column separating \(H_*\)
+such that
+\begin{equation}\label{sr:faint}
+         |m_{B_{t+za}}(\theta_\nu^\natural)|
+                \le R_0^{O(1)} e^{-S/4-a}\qquad(a\ge0).
+\end{equation}
+
+First suppose \(\|B'_t\|_{\rm op}>T^2\).
+Take a unit eigenvector \(v\) with eigenvalue \(\lambda>T^2\).
+For the \(i,\nu\) given by \eqref{sr:transverse}, on the
+support of \(\theta_\nu\) we have
+\[
+        K B'_t[x_\infty]\ \ge\
+            B'_t[A_i^t x_\infty]\ \ge\
+                  \lambda |x_\infty^t A_i v|^2
+                         \ \ge\ \lambda/S .
+\]
+Thus \(B'_t[x_\infty]\ge S\), and the real line generated by
+\(A_i v\) in the core gives separation. In the mass formula
+at \(t+za\), the convolution with the Gaussian multiplies the
+real Fourier integrand by \(e^{-\pi e^{2a} B'_t[\xi]}\).
+Every slice of the real Fourier transform of
+\(\theta_\nu^\natural\) is a linear combination of slices of the
+even part of \(\theta_\nu\), by finite Fourier inversion.
+Its support satisfies the displayed bound. Consequently each
+atom contributes \(O(R_0^{O(1)} e^{-\pi e^{2a} S})\), by the
+slice \(L^1\) bound. Combine this by geometric mean with the
+bound following \eqref{sr:cost} of order \(2n+4\).
+Spacing at \(t+za\) holds with parameter \(e^{2a+2}R\).
+Summation with \eqref{sr:pack} costs only a polynomial in
+\(R_0,e^a\), absorbed in \eqref{sr:faint} since
+\(\exp(-\pi e^{2a}S/2+S/4+a)\) absorbs every fixed power
+of \(e^a\).
+
+In the remaining case we have finite spanning and a nonzero
+\(v\in\srZ^m\) with \(Q_t[v]<1/(M^2 K^3 S)\).
+At either distinguished prime \(\ell\) we have \(lv\ne0\)
+locally, by primitivity. Use the dual version of
+\eqref{sr:independent} with that vector to select \(\nu\).
+Put \(v_i=P_i v\), so that \(Q_t[v_i]\le K Q_t[v]\).
+We claim there is \(u\in\srZ^m\) with
+\begin{equation}\label{sr:oscatom}
+     Q_t[u]\le d^2 K Q_t[v]\le (M^2 S)^{-1},
+              \qquad y_\nu^t c u\not\equiv0\pmod {M^2}.
+\end{equation}
+Otherwise the homomorphism \(u\mapsto y_\nu^t c u\) vanishes
+on the saturated lattice generated by the \(v_i\). Indeed it
+vanishes on each \(v_i\), and from a real linear combination
+which is integral one can subtract the integral parts of the
+coefficients. The remainder has \(Q_t\)-norm at most
+\(d\sqrt{K Q_t[v]}\). This lattice is a direct summand of
+\(\srZ^m\), since its quotient is finitely generated torsion
+free. Let \(P_0\) be an integral projection to it, \(l^+\) an
+integral left inverse of \(l\) over \(\widehat{\srZ}\),
+and \(Y\) any lift of \(y_\nu\). The row
+\[
+            \big(Y^t-Y^t lP_0 l^+\big)/M
+\]
+would belong to the prescribed finite cell and would annihilate
+all \(lv_i=A_i lv\), a contradiction. This proves the claim.
+It uses saturation in an essential way. Testing only the
+individual \(v_i\) modulo \(M^2\) would be insufficient.
+
+Put \(x=(1+B'_t)^{-1}gu/M\).
+Since \(gu/M-x=B'_t x\), the core contains
+\((x,lu/M)\). Moreover
+\(|x|_2^2\le Q_t[u/M]\le1/(M^4 S)\).
+Thus on the selected support the real pairing has absolute
+value at most \(1/(2M^2)\), whereas the finite character has
+nonzero exponent \(y_\nu^t c u/M^2\) up to sign. This proves
+separation of the core.
+
+To prove \eqref{sr:faint}, set \(\sigma=e^{2a}\) and majorize
+\(|\theta_\nu|\) by
+\[
+  \|\theta_\nu\|_\infty e^{\pi\sigma S/4}
+      \mathbf1_{y_\nu/M+M\widehat{\srZ}^{\,n}}(x_f)
+                             e^{-\pi\sigma |x_\infty|_2^2}.
+\]
+The Fourier positivity of mass permits this majorization
+\emph{before} taking its cosine transform. The transformed Gaussian
+has scalar factor \(M^{-n}\sigma^{-n/2}\) and finite phase with
+frequency \(c^t y_\nu/M^2\). Integration against
+\(\gamma_{\sigma B'_t}\) and multiplication by the atom weight
+give the further factor \(\det(1+B'_t)^{-1/2}\) and the sum
+\begin{equation}\label{sr:oscgauss}
+   \sum_{v'\in\srZ^m}
+           e^{-\pi Q_t[v']/(M^2\sigma)}
+            \cos(2\pi \omega^t v'),\qquad
+              \omega=c^t y_\nu/M^2
+\end{equation}
+using any integral lifts. These formulas follow by diagonalizing
+\(B'_t\) in the Gaussian integral. For
+\(D=Q_t/(M^2\sigma)\), \eqref{sr:oscatom} implies
+\[
+             D^{-1}[h+\omega]\ge
+                     \frac{|(h+\omega)^t u|^2}{D[u]}
+                          \ge \sigma S\quad (h\in\srZ^m).
+\]
+Poisson summation bounds \eqref{sr:oscgauss} by
+\[
+  (\det D)^{-1/2} e^{-\pi\sigma S/2}
+       \sum_{h\in\srZ^m} e^{-\pi D^{-1}[h+\omega]/2}
+   \ \le\ 2^{m/2}e^{-\pi\sigma S/2}
+                  \sum_{v'\in\srZ^m} e^{-2\pi D[v']}.
+\]
+The inequality is another Poisson summation followed by the
+triangle inequality. The last sum is polynomial in \(R_0,e^a\)
+by packing. Even after the cost \(e^{\pi\sigma S/4}\) of the
+majorant this proves \eqref{sr:faint}.
+
+There is a single column that works at every \(t\in\mathcal D\)
+for the fixed chain. The asserted separation and later-time
+estimate propagate to all later initial times. If every column
+failed somewhere, take the earliest of those finitely many
+failures, or \(t_0\) if earlier in the blurred case. This would
+contradict existence of a column there. It follows that
+\eqref{sr:late} is zero on a sharp chain. On a blurred chain
+integrate \eqref{sr:faint} from any \(t\in\mathcal D\)
+towards \(+\infty\) and exhaust \(\mathcal D\) from its lower
+end. The bound is \(R_0^{O(1)}z e^{-S/4}\).
+
+\emph{Passage to classes.}
+For each retained product, all divisor factors are uniformly tame,
+including the Green terms in \eqref{sr:unitreplace}. At each
+place one of the factors is bounded by
+\(R_0^{O(1)}z e^{-S/4}\), or identically zero for a chain missing
+a weight. Since \(z\) is bounded by a constant times the place
+height, Lemma~\ref{tr:locality} makes the product negligible.
+This is uniform in the retained indices. Summing the polynomially
+many products, and restoring the already negligible expansion
+tails, proves the proposition.
+\end{proof}
+
+\paragraph{Consequences for density cutoffs.}
+The following formulation allows the weights in different columns
+to differ. For some fixed \(C_0\ge1\), suppose that all the weights
+satisfy
+\begin{equation}\label{sr:falls}
+\begin{aligned}
+  \kappa(B)\ne0,\quad B\text{ is \(S_0\)-spanning}
+       &\ \Longrightarrow\ \delta(B)\le C_0\Delta,\\
+  \kappa(B)\ne\kappa(0),\quad B\text{ is \(S_0\)-spaced},
+    \quad\text{blur}\le S_0
+       &\ \Longrightarrow\ \Delta\le C_0\delta(B).
+\end{aligned}
+\end{equation}
+Here \(\Delta>0\), and we set \(\delta=0\) at less than full
+rank. For the basic cutoff \(K(R,j,a)\) these conditions hold
+when \(S_0\le R^*\), with \(\Delta=q^j\) and \(C_0\) depending
+only on a fixed bound for \(|a|\). Indeed on spanning balls
+the plateau equals the common upper cutoff, whereas on spaced
+balls of bounded blur the common upper cutoff equals one.
+A move by \(a\) changes the density by at most the factor
+\(e^{n|a|}\). If the weight is supported where a fixed move
+meets a given chart, both implications hold for
+\(\Delta=\delta_U(x_*)\), since the weight vanishes at the
+origin.
+
+\begin{corollary}\label{sr:fallscor}
+Use the polynomial bounds of Proposition~\ref{sr:endprop}
+and \eqref{sr:falls}.
+\begin{enumerate}[label=(\roman*)]
+\item At fixed level for a fixed admissible \(\Psi\), assume
+\(R_0\) is polynomially bounded in \(S_0\).
+The product is negligible if \(R_0\) is also polynomially
+bounded in \(\max(\Delta,\Delta^{-1})\).
+\item In the same setting suppose that one weight is supported
+where a moved ball has nonzero weight in an indexed atlas chart
+\(U\) of central density \(\Delta\). The product is negligible
+if \(R_0\) is polynomially bounded in \(H_U\).
+\item Allow varying level and test satisfying \eqref{sr:steady}.
+Assume only the common quantitative archimedean condition on the
+field transform. Under the chart support condition of (ii),
+if \(S_0\ge 2H_U\) and \(H_U\) is polynomially bounded in \(R_0\),
+the product is rapid in \(1+\beta_U\) at height \(R_0\).
+Here the chart need not be an indexed member of the atlas.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In (i) and (ii) choose \(T\) a sufficiently small fixed positive
+power of \(R_0\) that \(M^2 T^2\le S_0\) for large \(R_0\).
+For (i), if \(\Delta\) is small, a ball occurring with nonzero
+weight cannot be \(M^2 T\)-spanning. Otherwise the determinant
+bound from \(n\) independent short vectors gives
+\((M^2T)^{-n/2}\le\delta(B)\le C_0\Delta\), impossible with the
+chosen power small enough. For large \(\Delta\), a ball at which
+the weight differs from its origin value cannot be
+\(M^2 T\)-spaced with blur \(\le T^2\). Otherwise it has full
+rank by \eqref{sr:falls}, and packing gives
+\(\delta(B)\ll M^{2n}(M^2T)^{n/2}\), contrary to the second
+implication. Apply Proposition~\ref{sr:endprop} in the respective
+cases.
+
+In (ii) every relevant chain passes through a ball \(B_0\)
+on which the indicated chart has nonzero weight, since the move
+is a translation along the chain. If some nonzero column
+weight on some such chain occurs on an \(M^2T\)-spanning ball,
+its density is at most \(C_0\Delta\). By
+Lemma~\ref{sr:compare} the corresponding \(B_0\) is
+\(C_1 M^2 T\)-spanning. The forms in the box are comparable,
+so now the reference balls \(B_0\) on \emph{all} relevant chains
+are \(C_2 M^2 T\)-spanning. If some weight differs from its
+origin value on a ball with \(M^2 T\)-spacing and blur at most
+\(T^2\), its density is at least \(\Delta/C_0\). Comparison
+gives spacing and blur bounds for the corresponding \(B_0\)
+polynomial in \(T\). Its reduced height is then polynomial in
+\(T\). Indeed a reduced basis has length bounded by a dimensional
+constant times the last successive minimum, and the determinant
+is bounded below by packing, so the inverse Gram matrix is
+polynomially bounded as well. The atlas height bound on the
+support of its weight is at most twice that reduced height, a
+contradiction for a small enough power. Hence either the first
+or the second case of Proposition~\ref{sr:endprop} applies.
+
+For (iii), one weight vanishes at the origin. Suppose
+\(R_0\le(1+\beta_U)^L\) for a fixed \(L>0\) and take \(T\) a
+sufficiently small positive power of \(R_0\). Any ball with blur
+\(\le T^2\) where a weight differs from its origin value has
+density at least \(\Delta/C_0\) if it precedes \(B_0\). Indeed
+it inherits \(S_0\)-spacing and blur \(\le S_0\) from \(B_0\)
+by time order. If later, its density is at least that of \(B_0\).
+Lemma~\ref{sr:compare} would give blur \(O(T^2)\) at \(B_0\),
+so \(\beta_U\ll1+T^2\) by the box radius. This is impossible
+for sufficiently large \(R_0\). Thus the second case of
+Proposition~\ref{sr:endprop} proves negligibility on this
+subfamily without a finite spanning hypothesis.
+Finally, for any desired order \(L\) split according as
+\((1+\beta_U)^L\ge R_0\) or not. On the first part the last
+estimate absorbs this power since \(\beta_U\) is polynomially
+bounded. On the second the power costs at most one extra factor
+\(R_0\) in the initial polynomial bound. This proves rapidity.
+\end{proof}

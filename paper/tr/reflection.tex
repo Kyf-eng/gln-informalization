@@ -1,0 +1,284 @@
+\subsection{Reflection and change of fibre}\label{tr:reflection}
+
+Reflection interchanges the two distinguished fibres. It need not
+preserve our class of polarizations. For example, the definition of
+a null family refers to the single class \(\xi\). We now show how to
+reflect representatives on the sets where they will be used. We then
+show why the second fibre can be exchanged for the first in one of the
+two calculations.
+
+For an integer \(q\ge1\) perform the construction of
+\eqref{tr:std} with \(B_q=S_q\cup R S_q\) in place of \(B\).
+Write \(\trL^{(q)}_\infty\) for the resulting space.
+It decreases as \(q\) increases. In the next lemma,
+regularity, tubular bounds and weak bounds all refer to \(B_q\).
+Assume the following for every \(q\).
+\begin{enumerate}[label=(\roman*)]
+\item For each \(t\) there exists an approximately regular tubular
+\(D\ge E_t\).
+\item There exist regular \(a,b\) for which \(a-x,\ b-x^R\)
+satisfy the weak bound.
+\end{enumerate}
+
+\begin{lemma}[Reflection of a regular representative]\label{tr:refl}
+If \(u,w\) are regular and \(V=u^R-w\) satisfies the weak bound,
+there exists a regular \(v\) such that
+\[
+   v\simeq_{R S_q} u^R,\qquad v-w\ \text{is tubular},\qquad
+               |v-w|\le |V| \quad\text{on }P .
+\]
+\end{lemma}
+\begin{proof}
+Take polarizations \(H,H'\) dominating \(u,w\) and let
+\(L=H^R+H'\). Then \(L\triangleright V\).
+The expression \eqref{tr:std} shows that up to a function satisfying
+the weak bound, \(L\) is a combination of \(x,x^R\) with polynomially
+bounded coefficients. Here we have used invariance of the weak bound
+under reflection. Replacing these two functions by \(a,b\) gives a
+regular \(y\) with
+\[
+       |L-y|+|V|\le J(z+z'+E_t)+\delta h \quad\text{on }B_q
+\]
+for some \(t\), polynomially bounded \(J\) and negligible \(\delta\).
+Choose \(D\) as in (i) and regular \(D'\simeq D\). Then
+\(E=\max(D',z)\) is tubular and regular by
+Lemma~\ref{tr:regularcalc}. On \(R S_q\), \(z'\precsim_{R S_q} z\), and thus
+\[
+  |L-y|+|V|+Jz'\le J'E+\delta'h
+\]
+with the same types of bounds. Put \(y'=y+Jz'-J'E\) and
+\[
+                 C_\pm=(L\pm V-y')_+ .
+\]
+Both \(C_\pm\) are tubular by the first inequality. If \(K\)
+is a polarization dominating \(y'\), then
+\(C_\pm+K=\max(L\pm V+K-y',K)\) is convex. Thus
+\(C_\pm+2K\) is a polarization dominating \(C_\pm\), even though
+\(L\) might lie outside \(\trL^{(q)}_\infty\).
+On \(R S_q\) the second bound gives
+\(C_\pm\simeq_{R S_q} L\pm V-y'\).
+We may take \(v=w+(C_+-C_-)/2\). The pointwise bound follows from
+the Lipschitz constant of the positive part.
+\end{proof}
+
+\begin{corollary}\label{tr:reflectsmall}
+If \(e_0\) is approximately regular, satisfies the weak bound and
+vanishes off \(S_q\), then \(e_0^R\) is approximately regular.
+\end{corollary}
+\begin{proof}
+Use the lemma with a regular \(u\simeq e_0\) and \(w=0\).
+Off \(R S_q\) the bound \(|v|\le |u^R|\) gives the required estimate.
+Uniform tameness is preserved by reflection, by
+\eqref{tr:tameapprox} and \(h^R\le C h\).
+\end{proof}
+
+\paragraph{Labels.}
+A chart \(U\) carries a nonnegative tame function \(\tau_U\) (its
+time) and a complex-valued weight \(W_U\). Only the values of \(W_U\)
+where \(\tau_U>0\) matter. Say that \(X\) has \emph{label} \(W\)
+of order \(k\) if whenever \(v\) is tame with \(|v|\le C\tau_U\)
+and \(x_0\) is tame, equal to \(x\) on
+\(\{z=0,\ v\ne0\}\), then \(v W_U\) is tame and
+\begin{equation}\label{tr:label}
+                 [v]X= Z[v W_U][x_0]^k .
+\end{equation}
+For order zero the last condition on \(x_0\) is omitted.
+
+Assume \(Z=[f]\) for a tame \(f\) vanishing off \(\{z=0\}\).
+Then \(Z^2=0\) by locality. Assume that on any \(S_t\) the function
+\(x\) admits a uniformly tame extension, and that the charts for the
+label satisfy the following estimates. For every \(t\) there is
+a collection of polynomially many charts with
+\begin{equation}\label{tr:charts}
+           E_t\le \sum_U\tau_U\le E_{t'},\qquad t'\ge t .
+\end{equation}
+On this collection the weights on \(\{\tau_U>0\}\) are polynomially
+bounded and \(\tau_U,\tau_U\trre W_U,\tau_U\trim W_U\) are uniformly
+approximately regular relative to \(\trL_\infty\).
+The latter assertion about a family with extra indices means that
+the polarizations in \eqref{tr:std} are obtained at a common \(t\),
+with all estimates uniform.
+
+\begin{lemma}\label{tr:labeltolocal}
+Under these hypotheses \eqref{tr:label} implies the local formula
+of Definition~\ref{tr:locform}.
+\end{lemma}
+\begin{proof}
+Take \(D=\sum_U\tau_U,\ F=\sum_U\tau_U W_U\) and use the two real
+coordinates of \(F\). The sums retain approximate regularity.
+Indeed one can sum the dominating polarizations, since the sum of
+polynomially many uniform null families is null and the corresponding
+assertion holds for tubular families. For \(|u|\le J'D\) as in the
+definition use the partition \(u=\sum_U u\tau_U/D\).
+The terms are tame by Lemma~\ref{tr:ops}, bounded by \(J'\tau_U\),
+and supported in \(S_{t'}\). For \(x_0\) use a common extension
+from \(S_{t'}\). Summing \eqref{tr:label} gives
+\([u]X=Z[u F/D][x_0]^k\). Now \(Z[uF/D]\) is supported on
+\(S_{t'}\cap\{z=0\}\) by the assumption on \(f\) and
+Lemma~\ref{tr:locality}. Hence \([x_0]^k\) can be replaced by
+\([y]^k\) as in \eqref{tr:local}, up to negligible error.
+\end{proof}
+
+\paragraph{Explicit classes.}
+Here we record the precise approximation argument. It applies to
+exceptional functions \(e_0\) and exact functions \(v\) defined by
+the lattice construction. To keep track of which geometric estimates
+are needed we first specify them abstractly. Both kinds of functions
+come in families, with growth estimates relative to a parameter
+\(l\ge2\). A degree \(d_0+1\) term has the form
+\begin{equation}\label{tr:explicitterm}
+      [e_0]\prod_{\nu=1}^{d_0}[u_\nu],
+        \qquad u_\nu=v_\nu\ \text{where }e_0\ne0 ,
+\end{equation}
+where \(e_0\) is exceptional, \(v_\nu\) exact, and
+\(e_0,u_1,\ldots,u_{d_0}\) uniformly tame at scale \(l\).
+The \(v_\nu\) themselves need not be tame. Use complex coefficients,
+taking all the divisors in \eqref{tr:explicitterm} real.
+An \emph{explicit} class of this degree is a fixed class approximated
+with negligible error as \(l\to\infty\) by polynomially many such
+terms with uniform estimates and polynomially bounded coefficients.
+One can take a fixed finite sum of families of terms of this kind.
+
+Suppose \(l=l_i\to\infty\) with \(l_i^b=O_b(i)\) for each fixed
+\(b\ge1\). We will use the following two estimates at scale \(i\).
+\begin{enumerate}[label=(\roman*)]
+\item Each exceptional \(e_0\) vanishes off \(S=S_1\) for large
+\(i\), is approximately regular and is tubular.
+\item For each exact \(v\) there are regular \(u,w\) with
+\(v\simeq_S u\) and \(u^R-w\) satisfying the weak bound.
+\end{enumerate}
+Here all statements use \(q=1\), and are uniform for the extra indices
+in the approximating sums. For the first assertion on supports it
+suffices to have a bound by \(S_1\) with \(i\) replaced by a fixed
+power of \(l\), since \(l_i^b=o(i)\) for every fixed \(b\).
+This slow variation will also control the higher derivatives of
+scaled test functions.
+
+\begin{lemma}[Passage between the two fibres]\label{tr:trade}
+Suppose the preceding estimates and the hypotheses of
+Lemma~\ref{tr:refl} hold. Assume \(z\le 2E_2\) on \(S\), and that
+\(Z'\) has the local formula of order zero. If \(Y\) is explicit of
+degree \(d_0+1\), it is supported on \(S\), and
+\[
+   Y,\ \mathcal R Y\in\trP_{d_0+1}(\trL_\infty),\qquad
+   Z'Y\simeq ZY_1\quad\text{for some }
+          Y_1\in\trP_{d_0+1}(\trL_\infty).
+\]
+\end{lemma}
+\begin{proof}
+Choose a slow \(l_i\) such that the error in the original approximation
+is still negligible in \(i\). To see that this is possible, select
+increasing integers \(L_j\to\infty\) so the error for \(l\ge L_j\)
+is at most \(l^{-j^2}\), taking \(L_j\ge2\).
+On \(L_j^j\le i<L_{j+1}^{j+1}\) take
+\(l_i=\lceil i^{1/j}\rceil\). Then the error is at most \(i^{-j}\)
+and \(l_i^b\le 2^b i\) for \(j\ge b\).
+We can therefore work term by term at scale \(i\). The inequalities
+on this scale remain uniform when \(l\) is replaced by \(l_i\).
+
+In \eqref{tr:explicitterm}, estimate (i) gives support on \(S\).
+Since each \(u_\nu\) agrees with \(v_\nu\) on the nonzero set of
+\(e_0\), estimate (ii) and Lemma~\ref{tr:locality} permit replacement
+of \(u_\nu\) by a regular function. This gives the first polynomial
+representation. Corollary~\ref{tr:reflectsmall} applies to \(e_0\).
+For the other factors apply Lemma~\ref{tr:refl} to the \(u,w\)
+in (ii). The resulting regular function agrees with \(v_\nu^R\)
+up to negligible error on \(R S\). This gives the second representation.
+
+Since \(e_0\) is tubular and supported in \(S\), and
+\(z\le2E_2\) on \(S\), we have \(e_0\precsim E_t\) globally for
+some fixed \(t\). Choose the local formula data \(D,F=F_1+\sqrt{-1}F_2\)
+for \(Z'\) at \(t\). For a sufficiently large polynomial bound \(J\),
+\(e_1=\trclip_{JD}(e_0)\simeq e_0\). Lemma~\ref{tr:regularcalc}
+implies that \(e_1\) and the coordinates of \(e_1F/D\) are
+approximately regular. We have proved
+\[
+            Z'[e_0]\simeq Z'[e_1]\simeq Z[e_1 F/D].
+\]
+Multiply by the regular representatives used in the first
+representation. All the errors are negligible uniformly, and so too
+is their sum. For the common polarization add those for the individual
+terms as in Lemma~\ref{tr:labeltolocal}.
+\end{proof}
+
+\paragraph{The two Hodge identities.}
+For each real Schwartz function \(\phi\) on \(\trR^n\) let \(x_\phi\)
+be a real function on \(P\), with \(x=x_\beta\) for a fixed \(\beta\)
+such that \(\beta(0)=1\). In the next statement the following
+requirements are imposed on \((X,Y)=(\xi,\eta),(\xi',\eta')\).
+\begin{enumerate}[label=(\roman*)]
+\item Both classes are explicit of degree \(r\) and
+\(ZX=Z'X=0\).
+\item For uniformly tame \(u\) with \(|u|\le Jz\) on \(S\) and
+\(J\) polynomially bounded, \([u]X\simeq0\).
+\item If all Schwartz seminorms of \(\phi_i\) are polynomially
+bounded, then uniformly tame extensions to \(P\) of
+\(x_{\phi_i}\) and \(x_{\phi_i}^R\) from \(S\) exist and obey
+\begin{equation}\label{tr:hodgeids}
+             [u]X\simeq\phi_i(0) ZY,\qquad
+             [u']X\simeq-\phi_i(0) Z'Y ,
+\end{equation}
+respectively. The same extension property holds on every \(S_t\).
+\end{enumerate}
+Extensions may be varied by functions negligible on \(S\), by the
+support proved in Lemma~\ref{tr:trade}. Condition (ii) extends to
+\(u\precsim_S z\) by clipping at \(Jz\) and using the same support.
+
+The following further comparison with the Hodge functions will be
+used. There are regular \(a,b\), a null \(v\), and tests \(\phi_i\)
+as in (iii) with \(\phi_i(0)\ge1\), for which
+\begin{equation}\label{tr:hodgecomp}
+ \begin{gathered}
+     a-x,\ b-x^R-v\ \text{are tubular},\\
+     a\simeq_S x,\qquad
+     \phi_i(0)b-x_{\phi_i}^R\precsim_S z .
+ \end{gathered}
+\end{equation}
+In particular, we only need the second representative up to a
+multiple of \(z\) on the first tube.
+
+\begin{theorem}[Exclusion of a pair]\label{tr:nopair}
+Assume the sign estimate, \eqref{tr:tubebounds} and the hypotheses
+of Lemmas~\ref{tr:refl}, \ref{tr:labeltolocal} and \ref{tr:trade}.
+Assume the fixed \(t_*\) approximation in \ref{tr:xa},
+conditions (i)--(iii) and \eqref{tr:hodgecomp}. Suppose that
+\(\xi,\mathcal R\xi'\) have labels of order \(r-1\) and \(Z'\) a label
+of order zero, all with the indicated chart estimates. Then
+\eqref{tr:pair} is impossible.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{tr:labeltolocal} we have the three local formulas.
+Put \(\zeta=\mathcal R\xi'\), so \(Z\zeta=0\) by reflection.
+Lemma~\ref{tr:trade} gives the other representation and support
+conditions in \ref{tr:xa}--\ref{tr:xb}. For both pairs of classes,
+(ii), \eqref{tr:hodgeids} and \eqref{tr:hodgecomp} give
+\[
+                 [a]X\simeq ZY,\qquad [b]X\simeq -Z'Y .
+\]
+For \(\xi\) take \(a_\xi=a,\ b_\xi=b\). Use
+Lemma~\ref{tr:trade} on \(\eta\) to put both products in the
+desired form \(Z Y_1\).
+
+The differences \(b^R-a,\ a^R-b\) satisfy the weak bound.
+Apply Lemma~\ref{tr:refl} twice with \(q=1\) to obtain
+regular \(a_\zeta,b_\zeta\) agreeing on \(R S\), up to negligible
+error, with \(b^R,a^R\) respectively. Their differences from \(a,b\)
+respectively are tubular. Since \(\zeta\) is supported on \(R S\),
+\[
+       [a_\zeta]\zeta\simeq -Z\,\mathcal R\eta',\qquad
+       [b_\zeta]\zeta\simeq Z'\,\mathcal R\eta' .
+\]
+Choose \(J\ge1\) polynomially bounded with \(z'\le Jz\) on \(R S\).
+The divisor \(D_0=\min(z'/J,z)\) is regular by clipping
+\(-z'/J\) at \(z\) and changing the sign. Since
+\(\mathcal R\eta'\) is supported on \(R S\), the second product
+can be replaced by \(J[D_0]\mathcal R\eta'\).
+This proves \ref{tr:xc}. Proposition~\ref{tr:frameprop} gives the
+contradiction.
+\end{proof}
+
+The proof so far is an implication. Its main geometric inputs are the
+quantitative sign estimate, approximation on the sharp locus
+\(\{z=0\}\) with a fixed \(t_*\), and the comparisons with Hodge
+functions. The two different uses of reflection explain why the
+local formulas and the Hodge identities are both needed.

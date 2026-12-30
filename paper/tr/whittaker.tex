@@ -1,0 +1,204 @@
+\subsection{A zero common to all square tests}\label{tr:whittaker}
+
+So far the factorization at a point of the strip has been justified
+only when singular matrices at the exceptional places can be avoided.
+A common zero demands a statement for \emph{every} test. In
+particular, \(B_S(F,w)f\) in \eqref{tr:unr} cannot simply be treated
+as an entire integral for an arbitrary test. The remedy is to take a
+Whittaker coefficient in the free argument of the operator. The
+argument below condenses the mean square calculation of the source
+by integrating first on a mirabolic quotient.
+
+Let \(N_k\) denote the upper unitriangular subgroup of
+\(\trG_k\). Fix a nontrivial additive character \(\psi\) of
+\(\trA_E/E\). Write
+\[
+  W_f(g)=\int_{N_r(E)\backslash N_r(\trA_E)}
+        f(ug)\,\psi\Big(-\sum_{j<r}u_{j,j+1}\Big)\,du ,
+\]
+with the quotient of mass one. This notation is local to the present
+argument. The \(W\) in \eqref{tr:weight} will be a leading coefficient,
+not a Whittaker coefficient.
+
+\begin{lemma}[Whittaker mean square]\label{tr:ms}
+For bounded continuous cusp functions \(f\), the map \(f\mapsto W_f\)
+is injective. If \(C\subset G\) is compact, then
+\begin{equation}\label{tr:msestimate}
+    \int_C |W_f(a g)|^2\,dg
+       \ll_C\|f\|_\infty^2
+           \prod_{1\le i<j\le r-1}|a_i/a_j|_{\trA_E}
+\end{equation}
+for every diagonal \(a\) with id\`ele entries.
+\end{lemma}
+\begin{proof}
+Embed smaller matrix groups in the upper left corner. For a column
+\(x\) of length \(j\) write \(u_j(x)\) for the elementary unipotent
+with \(x\) above the diagonal in column \(j+1\). Put \(f_r=f\),
+and recursively
+\[
+       f_j(g)=\int_{(\trA_E/E)^j}f_{j+1}(u_j(x)g)
+                                      \psi(-x_j)\,dx .
+\]
+Thus \(f_1=W_f\). In the integral defining \(f_j\), the function
+\(f_{j+1}\) is invariant by \(\trG_j(E)\). This follows inductively
+by conjugation and the invariance of the last coordinate character
+under the upper left block. More generally \(f_j\) is invariant by
+the rational stabilizer \(P_j(E)\) of the last coordinate row in
+\(\trG_j(E)\). Its absolute value is invariant by the full
+unipotent columns \(j+1,\ldots,r\) over \(\trA_E\), by the
+character transformation law. The constant coefficient in \(x\)
+is zero. Indeed in the successive column integrals giving it, the
+top \(j\) entries in columns \(j+1,\ldots,r\) are all integrated
+with trivial character. Together these are the rectangular radical
+of type \((j,r-j)\). More formally, integrate over this normal
+subgroup first in the unipotent quotient, whose remaining columns
+carry the character. Cuspidality gives the assertion.
+
+The other Fourier coefficients are \(f_j(\delta g)\), one per
+\(\delta\in P_j(E)\backslash\trG_j(E)\), by transitivity on nonzero
+rows. Fourier uniqueness and continuity prove \(f_j=0\Rightarrow
+f_{j+1}=0\). Parseval gives
+\begin{equation}\label{tr:parseval}
+   \sum_{\delta\in P_j(E)\backslash\trG_j(E)}
+             |f_j(\delta g)|^2
+       =\int_{(\trA_E/E)^j}|f_{j+1}(u_j(x)g)|^2\,dx .
+\end{equation}
+
+Write \(H=\trG_{r-1}(\trA_E)\) temporarily. For a determinant
+annulus \(J\subset H\) of bounded logarithmic width, the following
+bound is uniform in its location and in \(g\).
+\begin{equation}\label{tr:annulus-precise}
+  \int_{N_{r-1}(\trA_E)\backslash J}|W_f(hg)|^2\,dh
+   =
+  \int_{\trG_{r-1}(E)\backslash J}
+         \int_{(\trA_E/E)^{r-1}}
+             |f(u_{r-1}(x)hg)|^2\,dx\,dh
+   \ll \|f\|_\infty^2 .
+\end{equation}
+The inequality follows from finite volume on the determinant-one
+quotient. To prove equality apply \eqref{tr:parseval} for \(j=r-1\)
+and unfold to the
+quotient by \(P_{r-1}(E)\). At the next stage disintegrate the
+column \(u_{r-2}(\trA_E)\) modulo its rational points and apply
+\eqref{tr:parseval} again. In general, just before the \(j\)-th
+application, the outer quotient of \(J\) is by
+\(\trG_j(E)\) times the upper unitriangular columns
+\(j+1,\ldots,r-1\) over \(\trA_E\). The latter subgroup is normal
+in this product. Columns farther right than \(j+1\) already act
+with unit-modulus character on \(f_{j+1}\). Column \(j+1\) is
+the variable of the inner average, which makes the expression
+invariant under that column as well. Unfolding replaces
+\(\trG_j(E)\) by
+\(P_j(E)=\trG_{j-1}(E)\ltimes u_{j-1}(E^{j-1})\).
+This supplies the next inner average by disintegration.
+Rational conjugations have modulus one, all column quotients have
+mass one, and the integrands are nonnegative, justifying each
+step. For \(j=1\) the stabilizer is trivial, giving the left
+integral in \eqref{tr:annulus-precise}.
+
+Take a symmetric compact neighbourhood \(D\) of one in \(H\).
+Put \(b=\trdiag(a_1/a_r,\ldots,a_{r-1}/a_r)\).
+For fixed \(g\), bound
+\[
+  \int_D |W_f(a h g)|^2\,dh
+       =\int_{bD}|W_f(x(a_r I_r)g)|^2\,dx
+\]
+by integrating over \(N_{r-1}(\trA_E)\)-orbits. Any orbit meeting
+\(bD\) has intersection of orbit volume at most
+\[
+   \operatorname{vol}\bigl(N_{r-1}(\trA_E)\cap bDD^{-1}b^{-1}\bigr)
+         \ll_D \prod_{i<j\le r-1}|a_i/a_j|_{\trA_E},
+\]
+by the determinant of diagonal conjugation on the upper entries.
+Since \(bD\) lies in a determinant annulus of fixed width,
+\eqref{tr:annulus-precise} gives the required estimate for this
+average. Integrate in \(g\in DC\). For each \(h\in D\),
+\(hDC\) contains \(C\) by symmetry.
+Dividing by \(\operatorname{vol}(D)>0\) proves \eqref{tr:msestimate}.
+\end{proof}
+
+\begin{lemma}\label{tr:badgood}
+For every finite \(T\), square test \(F\), fixed \(g\) and
+\(\sigma>r/2\),
+\[
+           \int_{G(T)} v(x)^\sigma |F(x) W_f(gx)|\,dx<\infty .
+\]
+\end{lemma}
+\begin{proof}
+Enlarge \(T\) to include the exceptional places of \(g\). Replace
+\(x\) by \(g^{-1}x\), absorbing the constant and translating the
+test. By Iwasawa decomposition, \(G(T)\) is covered by sets
+\(aN_r(\trA_E)C\) for one fixed compact \(C\subset G\). Here
+each diagonal entry \(a_i\) is one off \(T\) at finite places,
+an integral power of a fixed uniformizer at each \(v\in T\),
+and a power of \(2\) at each infinite place. Indeed the residual
+diagonal units and bounded real moduli can be moved past the
+unipotent into the compact, and at finite places outside \(T\)
+the whole component can be taken compact.
+
+For a nonnegative integrand its integral over such a piece is
+bounded by a constant times the iterated integral at \(a u c\),
+\(u\in N_r(\trA_E),\ c\in C'\), with product Haar measure, for
+a larger compact \(C'\). To check this, choose a fixed compact
+neighbourhood \(D\) in the unipotent and take \(C'=D^{-1}C\).
+For \(x=a u_0 c_0\) the set of \(u\) with
+\(u^{-1}a^{-1}x\in C'\) contains \(u_0D\). Change \(c\) to
+\(x=a u c\) and divide by the positive mass of \(D\).
+
+For any \(k\) there is a product majorant
+\[
+  |F(a u c)|
+      \ll_{k,C'}\prod_i p(a_i)
+                   \prod_{i<j}p(a_i u_{ij}) ,
+\]
+where \(p\) on \(\trA_E\) is the indicator of a fixed finite
+box times \(\prod_{v\mid\infty}(1+|y_v|_v)^{-k}\).
+This follows by uniform bounds on multiplication by \(c^{-1}\).
+Here \(|\cdot|_v\) at a complex place denotes the square modulus.
+For large \(k\), \(p\) is integrable. Moreover
+\(|W_f(a u c)|=|W_f(a c)|\). The integral in \(u\) of the
+off-diagonal factors costs a constant times
+\(\prod_{i<j}|a_i|_{\trA_E}^{-1}\).
+Cauchy--Schwarz and \eqref{tr:msestimate} bound the integral in
+\(c\) of the Whittaker factor. Altogether the estimate for one
+piece is a constant times
+\[
+ \prod_i p(a_i)\,
+ \prod_i |a_i|_{\trA_E}^{\sigma}
+ \prod_{i<j}|a_i|_{\trA_E}^{-1}
+ \prod_{i<j\le r-1}|a_i/a_j|_{\trA_E}^{1/2}
+    =
+ \prod_i p(a_i)\,
+ |a_r|_{\trA_E}^{\sigma}
+ \prod_{i<r}|a_i|_{\trA_E}^{\sigma-r/2}.
+\]
+All exponents on the right are positive. Summing the geometric
+progressions towards zero thus costs a finite constant. At large
+arguments the finite box and an arbitrarily large \(k\) suffice.
+\end{proof}
+
+\begin{proposition}[Divisibility]\label{tr:divisibility}
+Let \(\trL^S\) vanish to order at least \(m\) at \(z\) with
+\(\trre z>r/2\). Then \(\trT_F(w)f(g)\) vanishes to order at
+least \(m\) there for every square test \(F\) and every \(g\).
+The same holds at \(s=r-z\) for \(f^\vee\).
+\end{proposition}
+\begin{proof}
+Take \(T\supset S\) sufficiently large that \(F\) is ordinary
+outside \(T\). Apply the Whittaker coefficient in the variable
+\(g\) to \eqref{tr:unr} at this level. On \(\trre w>r\) this gives
+\[
+     W_{\trT_F(w)f}(g)=
+           \trL^T(w)\int_{G(T)}
+                    v(x)^w F(x) W_f(gx)\,dx .
+\]
+Both sides are holomorphic on \(\trre w>r/2\), by the kernel
+estimate on the left and Lemma~\ref{tr:badgood} on the right.
+Indeed two slightly different exponents give local dominants,
+also after differentiation. Thus the identity holds throughout
+that half-plane. By \eqref{tr:enlarge} the Whittaker coefficients
+of the derivatives of orders \(<m\) vanish. Those derivatives
+are themselves bounded continuous cusp functions by
+\eqref{tr:kernelop}, so Lemma~\ref{tr:ms} makes them zero.
+Use \eqref{tr:dualop} for the last statement.
+\end{proof}

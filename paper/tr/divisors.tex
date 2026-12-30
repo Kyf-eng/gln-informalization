@@ -1,0 +1,141 @@
+\subsection{Tame divisors and localization}\label{tr:tame}
+
+We develop the part of the argument which makes the hypotheses of
+Theorem~\ref{tr:orthogonal} usable. There are two issues. The classes
+come from limits of divisors, and a bound for a divisor on a set of
+places can only be used after localizing the other factors of its
+intersection to that set.
+
+Suppose \(\trNef\) is closed under finite maxima and under uniform
+limits in \(|\cdot|_h\). A real function \(u\) has approximation bound
+\(M\) of order \(k\) if for every \(J\ge1\) there exist \(v,H\) with
+\begin{equation}\label{tr:tameapprox}
+ H\triangleright v,\quad \max(|v|_h,|H|_h)\le MJ,\qquad
+                  |u-v|_h\le M J^{-k}.
+\end{equation}
+It is \emph{tame} if some bound exists for every integer \(k\ge1\).
+For complex functions impose this on both real coordinates. Take the
+space of divisors to consist of the tame functions. A family is
+uniformly tame at scale \(i\) if for each \(k\) the bounds can be taken
+polynomial in \(i\). A statement about families also applies with
+additional indices depending on \(i\), in which case all estimates are
+uniform in those indices. We shall use two properties of the class map.
+\begin{enumerate}[label=(\roman*)]
+\item For some \(k,C\), any tame \(u\) satisfying
+\eqref{tr:tameapprox} at that order has
+\(\|[u]\|\le C M^{1/e}\).
+\item For nonnegative tame \(u_1,\ldots,u_q\), the product of their
+classes vanishes if at each \(p\in P\) some \(u_j(p)=0\).
+\end{enumerate}
+The second property extends to all tame functions by taking positive
+and negative parts of the real and imaginary coordinates. In
+particular, a class \([D]\) can test equality of functions on
+\(\{D\ne0\}\). The notation \([uv]\), when the pointwise product is
+tame, must be distinguished from \([u][v]\).
+
+\begin{lemma}[Operations on divisors]\label{tr:ops}
+Uniform tameness is preserved by polynomially many uniform sums,
+multiplication by polynomially bounded scalars, and support functions
+of bounded coefficient sets acting on finitely many real arguments.
+The number of arguments and the coefficient bound may grow polynomially.
+In particular one may take maxima, minima and
+\(\trclip_b(t)=\max(-b,\min(t,b))\) for \(b\ge0\).
+One may also form \(uv/D\), valued at zero when \(D=0\), if
+\(\max(|u|,|v|)\le JD\) with \(J\ge1\) polynomially bounded.
+\end{lemma}
+\begin{proof}
+For \(\sigma(t)=\sup_{\alpha\in K}\sum_j\alpha_j t_j\),
+\(K\subset[-b,b]^q\) nonempty, the Lipschitz bound is \(b\) for the
+\(\ell^1\)-metric. If \(H_j\triangleright v_j\), then
+\(\sigma(v)+b\sum_j H_j\) is convex. Indeed each linear expression
+after the same addition is convex, and finite nets of coefficients
+converge in the weighted uniform size. Hence
+\(\sigma(v)+2b\sum_j H_j\triangleright\sigma(v)\). Applying this to the
+approximants gives \eqref{tr:tameapprox} with bound at most
+\(3b\sum_j M_j\). Sums and linear combinations are special cases.
+For the quotient use
+\[
+    \sup_{|t|\le1}(2ta-t^2b)=a^2/b\qquad(|a|\le b)
+\]
+with the stated zero convention. Subtract the identities for
+\(a=u+v\) and \(a=u-v\), \(b=2JD\), and multiply by \(J/2\).
+\end{proof}
+
+\begin{lemma}[Small supports]\label{tr:locality}
+Uniformly tame families have polynomially bounded classes.
+For a fixed number \(q\) of uniformly tame families let
+\[
+       \delta_i=\sup_{p\in P}\min_{1\le j\le q}
+                              |u_{j,i}(p)|/h(p).
+\]
+If \(\delta_i\) is negligible then
+\(\prod_j[u_{j,i}]\simeq0\).
+\end{lemma}
+\begin{proof}
+The first assertion follows from (i). We give the interpolation
+argument behind the second. Put \(t=1/(2k+1)\) and suppose
+\(|u|_h\le\delta\le1\), \(\delta>0\), with bound \(M\ge1\) of order
+\(2k+1\). Then \(M\delta^t\) is a bound of order \(k\).
+For \(J\le\delta^{-2t}\) use zero. Otherwise apply
+\eqref{tr:tameapprox} at \(J\delta^t\) and use
+\(J^{k+1}\delta^{1+t}\ge1\). Thus a uniformly tame family
+negligible in \(|\cdot|_h\) has negligible classes.
+For real functions subtract
+\(\trclip_{\delta_i h}(u_{j,i})\) from each factor. These
+subtractions have negligible classes by Lemma~\ref{tr:ops} and the
+interpolation bound. The resulting product is zero by (ii).
+Complex functions reduce to real functions by expansion.
+\end{proof}
+
+For subsets \(S_i\subset P\) write \(u\precsim_S v\) if
+\[
+   |u_i(p)|\le J_i |v_i(p)|+\delta_i h(p)
+                   \qquad (p\in S_i)
+\]
+for polynomially bounded \(J_i\ge1\) and negligible \(\delta_i\ge0\).
+Write \(u\simeq_S v\) if \(u-v\precsim_S0\). When \(S_i=P\) the subscript
+can be omitted. A polynomially bounded family \(X_i\in A\) is
+\emph{supported on} \(S_i\) if \([u_i]X_i\simeq0\) for all uniformly
+tame \(u\simeq_S0\). Thus \([u_i]X_i\simeq[v_i]X_i\) when \(u,v\)
+agree modulo negligible error on \(S_i\). By telescoping the same is
+true for products of a fixed number of such factors. By
+Lemma~\ref{tr:locality}, if uniformly tame \(D_j\) vanish modulo
+negligible error off \(S_j\), then \(\prod_j[D_j]\) is supported on
+\(\bigcap_j S_j\).
+
+\paragraph{Regular representatives.}
+Let \(\trL\) be a real linear space of families stable under
+multiplication by polynomially bounded scalar sequences. A convex
+family \(H\in\trL\) of polynomial size is called a polarization in
+\(\trL\). A family \(u\) of polynomial size is \emph{regular} relative
+to \(\trL\) if some such \(H\) dominates it, \(H\triangleright u\).
+It is \emph{approximately regular} if it is uniformly tame and differs
+from a regular family by a negligible family in \(|\cdot|_h\).
+Regular families are uniformly tame, by taking \(v=u\) in
+\eqref{tr:tameapprox}. These spaces are stable under sums and
+polynomial scalar multiples. We write \(\trP_q(\trL)\) for those
+class families representable by \(\trB_H^q\) for some polarization in
+\(\trL\). One can enlarge the polarization in the cone order. In
+particular, any finite number of such representations can use a
+common polarization, by adding the original ones.
+
+\begin{lemma}\label{tr:regularcalc}
+Suppose \(\trL\) contains every \(u\precsim_S b\) for some fixed \(S,b\).
+A support function applied to finitely many regular families is
+regular provided its value is \(\precsim_S b\). The same holds
+for approximate regularity. Consequently, within either class one may
+\begin{enumerate}[label=(\roman*)]
+\item clip \(u\) at \(D\ge0\) if \(D,u_+\precsim_S b\),
+\item take \(uv/D\) as in Lemma~\ref{tr:ops} if \(D\precsim_S b\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The dominating family in the proof of Lemma~\ref{tr:ops} is the sum
+of the output and a linear combination of the original polarizations.
+The condition on the output therefore puts this family in
+\(\trL\). The Lipschitz bound gives the assertion for approximate
+representatives. For clipping use
+\(\max(u,-D)-\max(u,D)+D\), whose two maxima satisfy the same bound.
+For the quotient the support functions used above are
+\(O(JD)\) pointwise.
+\end{proof}

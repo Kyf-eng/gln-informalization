@@ -1,10 +1,60 @@
 # Review one argument
 
-These questions are open invitations. Pick a small part, even if someone else is already reading it. Two independent checks are useful. The pages below are **printed page numbers** in [v0.1](../GLn-v0.1.pdf). The PDF viewer may count three extra front pages.
+These questions are open invitations. Pick a small part, even if someone else is already reading it. Two independent checks are useful. All page numbers refer to the printed page in the specified version.
 
 **1.** Pick a question. **2.** Check the existing thread or open one. **3.** Post what you tried and which step you trust or doubt. A GitHub comment is enough. No build or account on a separate platform is required.
 
-[All review discussions](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+review) · [Report an unrelated issue](https://github.com/Kyf-eng/gln-informalization/issues/new/choose) · [How to contribute](../CONTRIBUTING.md)
+[All review discussions](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue) · [Report an unrelated issue](https://github.com/Kyf-eng/gln-informalization/issues/new/choose) · [How to contribute](../CONTRIBUTING.md)
+
+## New in v0.2
+
+[Short note](../output/pdf/four-steps.pdf) · [Book](../output/pdf/GLn-v0.2.pdf) · [Review record](four-steps.md) · [Run the checks](../checks/README.md)
+
+For a first independent attempt, read the question and the indicated statement before the supplied review record. The page numbers are printed in the document. In the book the viewer counts five additional front pages.
+
+### R09 · Does common scaling preserve the two presentations?
+
+**Lean · inequalities** · [Short note, Lemma 5, pp. 5–6](../paper/v02/scaling.tex)
+
+The unscaled effective term has an inner coefficient as large as $\varepsilon^{-3}$. Recompute both representations after multiplying the whole test vector by $\varepsilon^3$. Can the same outer bound be chosen before the perturbation?
+
+Check the unit cap, inverse cost threshold and the two residuals against [the complex estimate](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/AllRanks/HodgeSign/ComplexClasses.lean#L94-L112). A direct check of just one of these is useful.
+
+[Find the thread](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R09+in%3Atitle) · [Start a review](https://github.com/Kyf-eng/gln-informalization/issues/new?title=%5BR09%5D%20Does%20common%20scaling%20preserve%20the%20two%20presentations%3F&body=v0.2%20%C2%B7%20%5BShort%20note%2C%20Lemma%205%2C%20pp.%205%E2%80%936%5D(https%3A%2F%2Fgithub.com%2FKyf-eng%2Fgln-informalization%2Fblob%2Fv0.2%2Fpaper%2Fv02%2Fscaling.tex)%0A%0AThe%20unscaled%20effective%20term%20has%20an%20inner%20coefficient%20as%20large%20as%20%24%5Cvarepsilon%5E%7B-3%7D%24.%20Recompute%20both%20representations%20after%20multiplying%20the%20whole%20test%20vector%20by%20%24%5Cvarepsilon%5E3%24.%20Can%20the%20same%20outer%20bound%20be%20chosen%20before%20the%20perturbation%3F%0A%0ACheck%20the%20unit%20cap%2C%20inverse%20cost%20threshold%20and%20the%20two%20residuals%20against%20%5Bthe%20complex%20estimate%5D(https%3A%2F%2Fgithub.com%2Fconstantterm%2Fgln%2Fblob%2F9924a353b78b2920c20fdf585ae0e302d6206451%2FGaussianModel%2FAllRanks%2FHodgeSign%2FComplexClasses.lean%23L94-L112).%20A%20direct%20check%20of%20just%20one%20of%20these%20is%20useful.%0A%0APlease%20give%20a%20calculation%2C%20a%20counterexample%2C%20or%20the%20first%20inference%20you%20could%20not%20verify.%20Partial%20checks%20are%20useful.%20Indicate%20any%20use%20of%20AI%20and%20what%20remains%20unchecked.)
+
+### R10 · Can four unequal increments improve the margin?
+
+**First review · inequalities** · [Short note, Proposition 6, p. 7](../paper/v02/certificate.tex)
+
+Under the three displayed cost bounds, can the ratio of the margin to the weight gap exceed $1/5$ at four steps? Try to find a counterexample, or derive the bound without reading our proof.
+
+Give an explicit weight tuple or an inequality. Check the equality cases at $m=8$ and $m=16$. A different estimate should be identified separately.
+
+[Find the thread](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R10+in%3Atitle) · [Start a review](https://github.com/Kyf-eng/gln-informalization/issues/new?title=%5BR10%5D%20Can%20four%20unequal%20increments%20improve%20the%20margin%3F&body=v0.2%20%C2%B7%20%5BShort%20note%2C%20Proposition%206%2C%20p.%207%5D(https%3A%2F%2Fgithub.com%2FKyf-eng%2Fgln-informalization%2Fblob%2Fv0.2%2Fpaper%2Fv02%2Fcertificate.tex)%0A%0AUnder%20the%20three%20displayed%20cost%20bounds%2C%20can%20the%20ratio%20of%20the%20margin%20to%20the%20weight%20gap%20exceed%20%241%2F5%24%20at%20four%20steps%3F%20Try%20to%20find%20a%20counterexample%2C%20or%20derive%20the%20bound%20without%20reading%20our%20proof.%0A%0AGive%20an%20explicit%20weight%20tuple%20or%20an%20inequality.%20Check%20the%20equality%20cases%20at%20%24m%3D8%24%20and%20%24m%3D16%24.%20A%20different%20estimate%20should%20be%20identified%20separately.%0A%0APlease%20give%20a%20calculation%2C%20a%20counterexample%2C%20or%20the%20first%20inference%20you%20could%20not%20verify.%20Partial%20checks%20are%20useful.%20Indicate%20any%20use%20of%20AI%20and%20what%20remains%20unchecked.)
+
+### R11 · Which dominations survive a shorter list?
+
+**Intersection theory · Lean** · [Short note, p. 8 and book, Proposition 6.1.11, pp. 54–55](../paper/tr/frame.tex)
+
+The original terminal condition concerns the twelfth divisor. Check the simultaneous choices for both classes and the final enlargement after the fourth transition.
+
+Compare the last use of each divisor with [the source construction](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/AllRanks/HodgeSign/DivisorPolynomials.lean#L144-L172). Can adding a multiple of the majorant invalidate an earlier representation?
+
+[Find the thread](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R11+in%3Atitle) · [Start a review](https://github.com/Kyf-eng/gln-informalization/issues/new?title=%5BR11%5D%20Which%20dominations%20survive%20a%20shorter%20list%3F&body=v0.2%20%C2%B7%20%5BShort%20note%2C%20p.%208%20and%20book%2C%20Proposition%206.1.11%2C%20pp.%2054%E2%80%9355%5D(https%3A%2F%2Fgithub.com%2FKyf-eng%2Fgln-informalization%2Fblob%2Fv0.2%2Fpaper%2Ftr%2Fframe.tex)%0A%0AThe%20original%20terminal%20condition%20concerns%20the%20twelfth%20divisor.%20Check%20the%20simultaneous%20choices%20for%20both%20classes%20and%20the%20final%20enlargement%20after%20the%20fourth%20transition.%0A%0ACompare%20the%20last%20use%20of%20each%20divisor%20with%20%5Bthe%20source%20construction%5D(https%3A%2F%2Fgithub.com%2Fconstantterm%2Fgln%2Fblob%2F9924a353b78b2920c20fdf585ae0e302d6206451%2FGaussianModel%2FAllRanks%2FHodgeSign%2FDivisorPolynomials.lean%23L144-L172).%20Can%20adding%20a%20multiple%20of%20the%20majorant%20invalidate%20an%20earlier%20representation%3F%0A%0APlease%20give%20a%20calculation%2C%20a%20counterexample%2C%20or%20the%20first%20inference%20you%20could%20not%20verify.%20Partial%20checks%20are%20useful.%20Indicate%20any%20use%20of%20AI%20and%20what%20remains%20unchecked.)
+
+### R12 · Where is the Ramanujan bound used?
+
+**Automorphic forms** · [Book, §7.2.1, p. 77 and Theorem 7.2.11, p. 93](../paper/tr/partial.tex)
+
+Assume the stated numerical data. Trace one use of the absolute-value-one condition on the unramified parameters. What would break under a weaker bound?
+
+Start with [the product and deleted factors](../paper/tr/zeta.tex#L299) or [the dual tests](../paper/tr/leading.tex#L56). Name the first convergence or nonvanishing inference you checked.
+
+[Find the thread](https://github.com/Kyf-eng/gln-informalization/issues?q=is%3Aissue+R12+in%3Atitle) · [Start a review](https://github.com/Kyf-eng/gln-informalization/issues/new?title=%5BR12%5D%20Where%20is%20the%20Ramanujan%20bound%20used%3F&body=v0.2%20%C2%B7%20%5BBook%2C%20%C2%A77.2.1%2C%20p.%2077%20and%20Theorem%207.2.11%2C%20p.%2093%5D(https%3A%2F%2Fgithub.com%2FKyf-eng%2Fgln-informalization%2Fblob%2Fv0.2%2Fpaper%2Ftr%2Fpartial.tex)%0A%0AAssume%20the%20stated%20numerical%20data.%20Trace%20one%20use%20of%20the%20absolute-value-one%20condition%20on%20the%20unramified%20parameters.%20What%20would%20break%20under%20a%20weaker%20bound%3F%0A%0AStart%20with%20%5Bthe%20product%20and%20deleted%20factors%5D(https%3A%2F%2Fgithub.com%2FKyf-eng%2Fgln-informalization%2Fblob%2Fv0.2%2Fpaper%2Ftr%2Fzeta.tex%23L299)%20or%20%5Bthe%20dual%20tests%5D(https%3A%2F%2Fgithub.com%2FKyf-eng%2Fgln-informalization%2Fblob%2Fv0.2%2Fpaper%2Ftr%2Fleading.tex%23L56).%20Name%20the%20first%20convergence%20or%20nonvanishing%20inference%20you%20checked.%0A%0APlease%20give%20a%20calculation%2C%20a%20counterexample%2C%20or%20the%20first%20inference%20you%20could%20not%20verify.%20Partial%20checks%20are%20useful.%20Indicate%20any%20use%20of%20AI%20and%20what%20remains%20unchecked.)
+
+## Earlier checks, R01–R08
+
+The original tasks refer to the [v0.1 book](../GLn-v0.1.pdf). In v0.2, Chapter 5 records calculations prompted by [R03](https://github.com/Kyf-eng/gln-informalization/issues/3#issuecomment-8202081612) and [R04](https://github.com/Kyf-eng/gln-informalization/issues/4#issuecomment-8202080428) from @itzikgolo. Both comments disclose ChatGPT assistance. Further independent checks are welcome.
 
 ## R01 · Finite sums or limits?
 

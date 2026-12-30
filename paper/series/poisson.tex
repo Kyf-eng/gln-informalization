@@ -1,0 +1,171 @@
+\subsection{A converse to periodization}\label{sr:poisson}
+
+The following version of the Poisson converse gives both primal and
+dual bounds, with a single polynomial loss. We give a direct proof by
+finite interpolation. This replaces the construction via atomic
+distributions and Fourier series in the source.
+
+For estimates in this section the index of a family carries a height
+\(H\ge2\). A quantity is \emph{bounded polynomially} if it is
+\(O(H^C)\) for some fixed \(C\). It is \emph{rapid in \(w\) at
+height \(H\)}, for \(w\ge1\), if for some fixed \(C\)
+\begin{equation}\label{sr:rapid}
+                   \|T\|\ll_N H^C w^{-N}
+        \qquad(N=0,1,\ldots).
+\end{equation}
+This is considerably stronger than allowing the polynomial loss to
+depend on \(N\). In particular, if \(w\) dominates a fixed positive
+power of \(H\), such a quantity is negligible, meaning
+\(O_N(H^{-N})\) for every \(N\). The same terminology applies to
+classes with the given size on \(A\).
+
+Use \(|\cdot|\) for the maximum norm in \(\srR^a\). For an integer
+\(l\ge1\) put
+\[
+       \Lambda_l=l^{-1}\srZ^a/l\srZ^a,\qquad
+       c_{l,u}=\mathbf 1_{u+l\widehat{\srZ}^{\,a}}
+                 \quad (u\in\Lambda_l).
+\]
+A finite test of level \(l\) is a linear combination of the \(c_{l,u}\).
+Use also the tests
+\begin{equation}\label{sr:probe}
+       c'_{l,v}=l^{-a}\sum_{u\in\Lambda_l}
+              e^{-2\pi i u\cdot v}c_{l,u}.
+\end{equation}
+This sign agrees with the finite part of the global additive
+character with archimedean part \(e^{2\pi i x}\). With the convention
+\(\widehat f(y)=\int e^{-2\pi i x\cdot y} f(x)\,dx\), the finite
+Fourier transform sends \(c'_{l,v}\) to \(c_{l,v}\).
+For an integer \(b\ge2\), both kinds of probes satisfy
+\begin{equation}\label{sr:split}
+            c_{l,u}=\sum_{s\bmod b} c_{bl,u+ls}
+\end{equation}
+with \(s\) an \(a\)-tuple, and the same equation with primes.
+For the latter, summation over \(s\) kills exactly the finer
+residues outside \(l^{-1}\widehat{\srZ}^{\,a}\), and multiplies the
+normalizing factor by \(b^a\) on the others.
+
+\begin{lemma}[Poisson converse]\label{sr:converse}
+Let \(B\) be a complex Banach space. For \(l=b,b^2,\ldots\), let
+\(\Lambda\) be a compatible family of linear maps on the finite
+tests of level \(l\), with values in \(B\). Compatibility means
+agreement on common tests. Suppose the data vary with an index of
+height \(H\), with \(a,b\) fixed. For each index let \(w,w'\) be
+weights on \(\srR^a\) satisfying
+\[
+      1\le w(x),\qquad 2|x|\le Rw(x),\qquad
+      R|x-y|\le1\ \Longrightarrow\ w(x)\le2w(y),
+\]
+and similarly for \(w'\), with \(1\le R\ll H^{C_0}\).
+Put \(w_l(u)=\inf_{s\in\srZ^a} w(u+ls)\), and define \(w'_l\)
+accordingly. Suppose
+\[
+          P_l(u)=\Lambda(c_{l,u}),\qquad
+          P'_l(v)=\Lambda(c'_{l,v})
+\]
+are rapid at height \(Hl\) in \(w_l(u),w'_l(v)\), respectively.
+Then there is a unique \(G\in\srS(\srR^a,B)\) for which
+\begin{equation}\label{sr:atoms}
+            \Lambda(h)=\sum_{t\in\srQ^a} h(t_f)G(t)
+\end{equation}
+for all these finite tests. Moreover \(G(x)\) and \(\widehat G(x)\)
+are rapid in \(w(x),w'(x)\), respectively, at height \(H\).
+\end{lemma}
+
+\begin{proof}
+Take representatives in \([-l/2,l/2)^a\). The trigonometric
+polynomial
+\[
+       G_l(x)=l^{-a}\sum_{v\in\Lambda_l}
+                    e^{2\pi i x\cdot v}P'_l(v)
+\]
+agrees with \(P_l\) on the entire grid \(l^{-1}\srZ^a\),
+by Fourier inversion in the finite group. For centered
+representatives \(w'_l(v)\ge \max(1,2|v|/R)\).
+Consequently, for each \(m\ge0\),
+\begin{equation}\label{sr:band}
+             \|D^m G_l\|_\infty\ll_m (Hl)^C R^{a+m}.
+\end{equation}
+Indeed take order \(a+m+1\) in the bound on \(P'_l\), and
+sum \((1+|v|/R)^{-a-1}\) over the grid, at cost \(O((lR)^a)\).
+Here and below \(C\) is a common exponent in the two hypotheses.
+If \(|u|\le l/3\) is a grid point then, by \eqref{sr:split},
+\[
+           \|G_{bl}(u)-G_l(u)\|\ll_N (Hl)^C (R/l)^N .
+\]
+Every representative of each noncentral subcell has norm at least
+\(2l/3\).
+
+For \(|x|\le l/4\) and \(l\ge24N\), \(N\ge1\), use \(N\) successive
+grid points in each coordinate starting at the coordinatewise floor
+of \(lx\) divided by \(l\). Tensor product Lagrange interpolation
+at \(x\) has bounded coefficients depending only on \(a,N\),
+and is exact on all polynomials of total degree \(<N\). Taylor's
+formula with integral remainder gives an error bounded by
+\(O_N(l^{-N}\sup\|D^N f\|)\) for any such interpolation of \(f\).
+Apply this to \(G_{bl}-G_l\), using \eqref{sr:band} on the two
+polynomials. We obtain a locally uniform limit \(G\), with
+\begin{equation}\label{sr:banderror}
+       \|G(x)-G_l(x)\|\ll_N (Hl)^C R^a(R/l)^N
+       \qquad (|x|\le l/4,\ l\ge24N,\ N>C)
+\end{equation}
+by geometric summation.
+
+To estimate at any given \(x\), take the smallest allowed \(l\)
+with \(l\ge 24N R w(x)\). Then \(|x|\le l/4\) and all these
+interpolation nodes \(u\) have \(w(u)\ge w(x)/2\).
+Every nonzero translate \(u+ls\) has weight at least \(l/R\).
+Interpolating \(G_l\) as before, now from \(P_l\), and applying
+\eqref{sr:banderror}, gives
+\[
+           \|G(x)\|\ll_N H^C R^{a+C} w(x)^{C-N}.
+\]
+This proves the required uniform estimate. The same argument
+applies with \(P'_l\) in place of \(P_l\), since its finite
+transform is \(P_l(-u)\), with reflected weight. Write \(G'\)
+for the resulting continuous function.
+
+Fix \(l,u\). Repeated application of \eqref{sr:split} expresses
+\(P_l(u)\) as a sum of \(P_J(t)\) over centered representatives
+of \(u+l\srZ^a\) modulo \(J\srZ^a\), \(J=b^m l\).
+For \(|t|\le J/4\), replacing each summand by \(G(t)\) costs
+\(O_{H,N}(J^{C-N})\) by \eqref{sr:banderror}. For
+\(|t|>J/4\) the summands are themselves that small by the bound
+on \(P_J\). There are \(O(J^a)\) terms, and \(G\) is rapidly
+decreasing, so
+\[
+              P_l(u)=\sum_{s\in\srZ^a}G(u+ls).
+\]
+This proves \eqref{sr:atoms} since a rational point belongs to the
+finite cell precisely when it is in \(u+l\srZ^a\). It also proves
+uniqueness, by sending \(l\to\infty\) for each fixed
+\(u\in\srZ[1/b]^a\) and using density. For such a \(v\), the same
+periodization identity in \eqref{sr:probe} gives
+\[
+       P'_J(v)=J^{-a}\!\sum_{t\in J^{-1}\srZ^a}
+                     e^{-2\pi i t\cdot v}G(t)
+              \longrightarrow \widehat G(v).
+\]
+The tails of these Riemann sums are uniformly small by rapid
+decay. The left side tends to \(G'(v)\), so \(G'=\widehat G\)
+by continuity.
+
+Finally \(G\) and \(\widehat G\) both decrease rapidly, hence
+Fourier inversion and differentiation under the integral give
+bounded derivatives of every order. In the Banach space case one
+may apply scalar inversion after each continuous linear functional.
+If a derivative \(f\) decreases rapidly, the difference quotient
+in a coordinate direction with step \(s=(1+|x|)^{-m}\) is
+\(O_m((1+|x|)^{-m})\) by using order \(2m\) for \(f\).
+The error is \(O(s)\) by the bounded second derivatives of \(f\).
+Induction proves \(G\) is Schwartz.
+\end{proof}
+
+A useful consequence of the uniqueness argument is that the images
+of two such functions in \(A\) agree if the corresponding cell
+values agree there. One takes the limit of the periodizations in
+each Banach space first and then uses the continuity of the maps
+to \(A\). For towers with distinct bases \(b,b'\), one may compare
+each tower to the tower of base \(bb'\) whenever the data agree
+upon passage to common multiples, by splitting cells at those
+multiples.

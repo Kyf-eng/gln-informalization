@@ -1,0 +1,289 @@
+\subsection{Localizing a moment on a sharp chain}\label{tr:jump}
+
+We next derive the order \(r-1\) label from
+\eqref{tr:restrict}. We spell out why the integer \(j\) appearing
+there can be chosen locally, even though the global class is defined
+at the fixed cutoff \(0\).
+
+For a positive integer \(M\) the symmetric window records a vector
+of \(\trA_{\trQ}^n\) when its finite part lies in
+\(M^{-1}\widehat{\trZ}^{\,n}\). It retains the real vector and
+the residue of \(M\) times the finite part modulo \(M^2\).
+Write \(C_M=(\trZ/M^2\trZ)^n\). On a sharp chain the successive
+subgroups \(H_t\subset\trA_{\trQ}^n\) are increasing as \(t\)
+varies in a lower interval \(I_p\subset\trR\). Their window
+images \(\Lambda_t\subset\trR^n\times C_M\) have discrete real
+projection. If of full rank, they have the form
+\[
+       \{(M^{-1}gk,\; ck+y): k\in\trZ^n,\ y\in T\},
+           \qquad T\subset C_M ,
+\]
+for a subgroup \(T\), a matrix \(c\) modulo \(M^2\) and
+\(g\in\trG_n(\trR)\). The density is
+\(\delta_t=|T|/|\det g|\) in full rank and zero otherwise.
+On a clean chart \(T=0,\ c\in\trG_n(\trZ/M^2\trZ)\).
+There the marked lattice represents \(g_0\in G\) if some rational
+change of basis on the right takes the restriction of scalars
+of \(g_0\) to a matrix with real part \(g\) and finite part in
+\(\trG_n(\widehat{\trZ})\) reducing to \(c\). Thus
+\(v(g_0)=|\det g|\). We use as a geometric input that each sharp
+point in a clean chart has such a representative at our chosen level.
+
+For \(z=0\) the basic time functions are
+\begin{equation}\label{tr:sharpintegral}
+   x^{(j)}(p)=
+       \int_{\trR}\bigl({\bf1}_{I_p}(t)\chi_j(\delta_t)
+                                    -{\bf1}_{t\le0}\bigr)\,dt,
+             \qquad x=x^{(0)} .
+\end{equation}
+The equality with \(x\) here is asserted only on this locus.
+For a chart \(U\) met by the chain, there is one marked lattice
+\(\Lambda_U\) throughout its interval of passage. Its density
+\(\delta_U\) is within a factor \(101/100\) of the central density
+\(\delta_*\) of the chart. A proper inclusion of two full lattices
+in the chain multiplies the density by their integer index. Indeed
+the index is the index on real projections times the ratio of the
+two torsion orders. Hence before the interval of passage the
+density is at most \(\delta_U/2\), and after it at least
+\(2\delta_U\) within \(I_p\). For an adapted \(j\) the integrand
+before subtraction in \eqref{tr:sharpintegral} is one before the
+passage and zero after it. This proves \eqref{tr:cuttime} for
+\(x^{(j)}\) by integration, including when entry or exit is negative.
+The existence of such a finite passage interval of positive length
+for the sharp patch, and tame extensions of \(x^{(j)}\) from every
+fixed \(\Omega(T)\) on the sharp locus, are among the chart
+requirements here.
+
+\paragraph{Changing the prime.}
+The following property of the class of a fibre is essential.
+For every rational prime \(p_0\) it has a representative supported
+on sharp chains of that prime. At such chains the subgroups \(H_t\)
+are divisible by every positive integer prime to \(p_0\), and any
+member with zero real part has finite part supported at \(p_0\).
+More precisely, for our use it suffices that
+\begin{equation}\label{tr:primefibre}
+          [f_{p_0}]=(\log p_0) Z,
+\end{equation}
+with \(f_{p_0}\) supported there. This permits a different prime for
+each individual identity involving \(Z\). In particular, if a
+product already contains \(Z[D]\), a further tame factor may be
+modified outside the set of such chains with \(D\ne0\), by locality.
+
+\begin{lemma}[Bounded densities]\label{tr:rigid}
+Fix \(0<A<B<\infty\). For \(p_0>\max(M^2,B/A)\) and a sharp chain
+as in \eqref{tr:primefibre}, all window lattices of densities in
+\([A,B]\) are identical and clean.
+\end{lemma}
+\begin{proof}
+There is no torsion, since the only possible finite part of a
+purely finite member is at \(p_0\), where the window records no
+residue. If \(ck=0\), lift the point \((M^{-1}gk,0)\) to the
+subgroup and divide by \(M^2\). Its finite part now lies in
+\(M^{-1}\widehat{\trZ}^{\,n}\), so \(k/M^2\in\trZ^n\).
+Thus \(c\) is invertible.
+
+Let \(t<t'\) be two indicated times. The index
+\(m_0=[\Lambda_{t'}:\Lambda_t]\) is at most \(B/A<p_0\).
+Lift an element of \(\Lambda_{t'}\) to \(y\in H_{t'}\) and
+\(m_0\) times the element to \(w\in H_t\). Then \(w-m_0y\) is
+purely finite in \(H_{t'}\), is supported at \(p_0\), and belongs
+to \(M\widehat{\trZ}^{\,n}\) at the finite places.
+Division of this difference by \(m_0\) leaves it in that set.
+Consequently \(w/m_0\in H_t\) and it represents the original
+element. This proves equality.
+\end{proof}
+
+Let \(j_U=\lfloor\log_q\delta_*\rfloor\) and let \(j\) be zero
+clipped to \([j_U-1,j_U+2]\). It is adapted. For every integer \(k\)
+between \(0\) and \(j\), the values of \(\chi_k(\delta_U)\) and
+\(\chi_0(\delta_U)\) agree. Indeed the steps are zero at indices
+\(\le j_U-1\) and one at indices \(\ge j_U+2\), by the factor
+\(101/100\). The possible differences \(\chi_k-\chi_0\) are
+supported on a fixed compact interval of positive densities.
+Enlarge it to contain the range of \(\delta_U\).
+By Lemma~\ref{tr:rigid} we may therefore use a representative
+of \(Z\) on which, wherever \(U\) is met,
+\begin{equation}\label{tr:samecuts}
+            \chi_k(\delta_t)=\chi_0(\delta_t)\qquad(t\in I_p)
+\end{equation}
+for all these \(k\). In particular \(x^{(j)}=x^{(0)}\) there.
+This conclusion must include times outside the given chart, since
+the full sum in \eqref{tr:closed} contains all charts.
+
+\begin{proposition}[Label of the moment]\label{tr:momentlabel}
+Under the preceding chart and prime hypotheses and those of
+Proposition~\ref{tr:momentclasses}, the label of \(\xi\) has order
+\(r-1\). Its function in chart \(U\) is
+\begin{equation}\label{tr:far}
+           w^U=-d^{-1}M_m(\mathcal T_U)\in\trJ .
+\end{equation}
+On sharp lattices represented by \(g\), its value is \(-W(g)/d\).
+\end{proposition}
+\begin{proof}
+Fix a real \(D\prec U\). For any two consecutive indices \(k,k+1\)
+between \(0\) and \(j\), the difference of \(A_{<k+1}\) and
+\(A_{<k}\) is \(F_{[k]}-L Q_{[k]}\).
+The first term has zero moment of order \(m-1\).
+After applying \([D]\,i\), the second term vanishes identically.
+Indeed every logarithmic summand is of the form
+\eqref{tr:logterm} for some chart \(V\), and the factor \(J_{V,k}\)
+vanishes on the support in \eqref{tr:samecuts} by its defining
+integral. The factor \(Z[D]\) permits that restriction, and
+\([D]\,i\) is continuous on the space of the convergent sum.
+It follows that the moment of order \(m-1\) of \([D]\,i A_{<j}\)
+is precisely \([D]\xi\).
+
+Take that moment in \eqref{tr:restrict}. The ordinary theta function
+has zero moment. The factor \(L\) raises the order in the other term
+by one, giving \(Z[(w^U)_U D]C_{U,j}^{r-1}\) by continuity of the
+local label map. On the same representative of \(Z\) the cut
+\(X_{U,j}\) agrees with \(x\) wherever \(D\ne0\).
+This proves \eqref{tr:label} by exact locality. A common tame
+extension of \(x\) from the sharp patch is available since the
+patch lies in some \(\Omega(T)\). With this choice the formula is
+linear in \(D\), so it extends to complex \(D\). The value formula
+follows by the continuous evaluation of a jet.
+\end{proof}
+
+\begin{corollary}[Vertical vanishing]\label{tr:vertical}
+Assume the chart covers \eqref{tr:charts} with uniformly tame times
+and the estimate \(z\le 2E_2\) on \(S\).
+For an explicit class \(Y\) with a label and any uniformly tame
+\(u\precsim_S z\), one has \([u]Y\simeq0\). If \(u\) is fixed
+and \(|u|\le C z\) globally, then \([u]Y=0\).
+\end{corollary}
+\begin{proof}
+For the first assertion write \(|u|\le Jz+\delta h\) on \(S\).
+Take a cover with \(D=\sum_U\tau_U\ge E_2\), and clip \(u\)
+at \(J\min(z,2D)\). The difference is negligible on \(S\) and
+thus annihilates \(Y\) up to negligible error by explicitness.
+Write the clipped function as the sum of its products with
+\(\tau_U/D\) using the zero convention. These tame functions
+vanish on \(z=0\), and \eqref{tr:label} makes each product of
+its class with \(Y\) zero. A fixed negligible class is zero, giving
+the second assertion.
+\end{proof}
+
+\paragraph{Two local identities.}
+When a function of the lattice matrix is specified only on a
+compact set of nonsingular matrices we use a smooth extension
+agreeing there, provided the function is smooth in a neighbourhood.
+The choice of extension does not affect \(Z[w_U D]\) for
+\(D\prec U\) if the values agree on the sharp part. In particular
+the density is an allowed multiplier on the sharp part, by the
+formula \(|T|/|\det g_U|\).
+
+We will use two consequences of the local slope calculation. These
+are geometric inputs for the moment. For all complex \(D\prec U\)
+one has
+\begin{equation}\label{tr:fibre}
+            Z'[D]=Z[\delta_U D].
+\end{equation}
+For adapted \(j\), if \(X,Y\) are tame representatives on the sharp
+part of \(U\) of \(x^{(j)}\) and \(x^{(-j)}\circ R\), respectively,
+then
+\begin{equation}\label{tr:cutslope}
+            Z[D][Y]=-Z[\delta_U D][X] .
+\end{equation}
+We assume also that \(z'=0\) on the sharp patch, and that whenever
+a sharp chain passes through a clean chart its reflection passes
+through the marked dual lattice, of reciprocal density, within
+a height bound depending on the chart. The dual of the mark
+\((g_U,c)\) has mark
+\((J_Eg_U^{-t},J_E c^{-t})\). Indeed the pairing on the window
+uses the real dot product minus the dot product of the residues
+divided by \(M^2\), modulo one. Before the twist \(J_E\), a point
+\((y,b)\) annihilates the lattice exactly when
+\(M g_U^t y\in\trZ^n\) and \(M g_U^t y\equiv c^t b\bmod M^2\).
+If the original mark represents \(g\in G\), this dual mark represents
+\(g^\vee\), by \eqref{tr:fieldtranspose}. A different choice of
+integral basis of the marked lattice does not change the set of
+group elements represented.
+
+\begin{lemma}[Reflected label]\label{tr:dualweight}
+Under the above assumptions let \(\xi'\) be obtained from the
+second datum as in Proposition~\ref{tr:momentclasses}, and suppose
+\eqref{tr:duality} holds. Then \(\mathcal R\xi'\) has an order
+\(r-1\) label whose values on the sharp part of a clean chart are
+\begin{equation}\label{tr:reflected}
+                (-1)^{r-1}v(g)^{2\trre s-r}
+                                    \overline{-W(g)/d}.
+\end{equation}
+Here we require \(\tau_U\le E_t\) for some \(t\) at a fixed scale,
+the covers \eqref{tr:charts}, and the hypotheses of
+Corollary~\ref{tr:vertical}.
+\end{lemma}
+\begin{proof}
+The label we use in chart \(U\) is the conjugate of \(w^U\)
+in \eqref{tr:far} multiplied by
+\((-1)^{r-1}|\det g_U|^{2\trre s-r}\) on the sharp part.
+Only its values on clean charts will matter. Take a real \(D\prec U\).
+First split \(D^R\) into finitely many tame summands \(B\) with
+\(|B|\le |D^R|\), each either bounded by a constant times \(z\)
+or supported in the sense \(B\prec V\) on a single chart \(V\).
+Indeed \eqref{tr:tubebounds} gives
+\(E_t^R\le C(z'+E_{t'})\), and on \(R S_t\) we have \(z'\le C'z\).
+Use a finite cover for \(E_{t'}\) and clip successively at the
+corresponding bounds. This is an exact identity at a fixed scale.
+The summand bounded by a multiple of \(z\) annihilates \(\xi'\) by
+Corollary~\ref{tr:vertical}. Its reflection vanishes on the sharp
+part of \(U\) since \(z'=0\) there.
+
+For a remaining \(B\prec V\) we have \(B^R\prec U\). The label of
+\(\xi'\) gives
+\[
+ \mathcal R([B]\xi')=
+      \mathcal R\bigl(Z[(w'{}^V)_V B][x_V]^{r-1}\bigr)
+\]
+for a tame \(x_V\) agreeing with \(x^{(0)}\) on the sharp patch.
+If \(U\) is unclean, apply \eqref{tr:fibre} on the reflected side
+to reduce to a product with \(Z\), which vanishes by
+Lemma~\ref{tr:rigid} and \eqref{tr:primefibre}.
+Suppose now that \(U\) is clean and choose \(j\) for \(U\) as in
+\eqref{tr:samecuts}. On the original side use
+\eqref{tr:primefibre} with a sufficiently large prime.
+Where \(B\ne0\), the chart \(V\) is sharp and \(U\) is sharp at
+the reflected point. The dual of its lattice occurs in the
+original chain and has density \(\delta_U^{-1}\). Its density and
+the density in \(V\) lie in a fixed compact interval of positive
+numbers. Thus the two marked lattices coincide by
+Lemma~\ref{tr:rigid}. In particular, if \(g\) represents the
+lattice of \(U\), then \(g^\vee\) represents that of \(V\).
+By \eqref{tr:duality} the label on the original side can be
+replaced by the pullback of the chart function
+\[
+                    |\det g_U|^{2\trre s}\overline{(w^U)_U}.
+\]
+This replacement inside the product with \(B\) is tame since
+\(B^R\prec U\). Also \(x^{(0)}=x^{(-j)}\) at these original
+points. To see this, enlarge the interval of densities to include
+the support of \(\chi_0-\chi_{-j}\).
+At the dual density the two steps agree since
+\(\chi_{-j}(\delta_U^{-1})=1-\chi_j(\delta_U)\).
+Now use Lemma~\ref{tr:rigid} once more and integrate as in
+\eqref{tr:sharpintegral}.
+
+Choose a tame extension of \(x^{(-j)}\) on the bounded sharp tube
+containing all the dual lattices of \(U\). Its reflection gives
+the \(Y\) in \eqref{tr:cutslope}. For this calculation set
+\(D'=|\det g_U|^{2\trre s}\overline{(w^U)_U}B^R\). We must compute
+\[
+ \begin{aligned}
+    Z'[D'][Y]^{r-1}
+       &=Z[\delta_U D'][Y]^{r-1}\\
+       &=(-1)^{r-1} Z[\delta_U^r D'][X]^{r-1}.
+ \end{aligned}
+\]
+We used \eqref{tr:fibre} once and \eqref{tr:cutslope} \(r-1\) times.
+The choice \(X=X_{U,j}\) can now be replaced by any representative
+of \(x^{(0)}\) on the sharp part of \(U\), using
+\eqref{tr:samecuts} on the reflected side. Since
+\(\delta_U=v(g)^{-1}\), this gives \eqref{tr:reflected}.
+Sum over \(B\), and extend from real to complex \(D\) by linearity.
+\end{proof}
+
+The determinant exponent has two separate sources.
+The analytic relation \eqref{tr:duality} contributes \(2\trre s\).
+The geometric calculation contributes \(-r\), including the change
+of fibre itself. Omitting the latter factor would destroy the
+resonance in Proposition~\ref{tr:recurrence}.

@@ -1,0 +1,170 @@
+\subsection{The two scalar calculations}\label{tr:scalar}
+
+Write \(G=\trG_r(\trA_E)\), \(\Gamma=\trG_r(E)\),
+\(v(g)=|\det g|_{\trA_E}\). In the embedding by restriction of
+scalars \(G\hookrightarrow\trG_n(\trA_{\trQ})\), the absolute
+determinant remains \(v\), by the product formula for local norms.
+Put \(\rho(u)=e^{u/n}I_r\) at all infinite places, with finite
+component the identity. Then \(v(\rho(u))=e^u\). For a test function
+\(\Psi\) on \(M_{r,k}(\trA_E)\), write
+\[
+      \Theta_\Psi(g,\gamma)=
+       \sum_{T\in M_{r,k}(E)}\Psi(gT\gamma),\qquad
+       \gamma\in\trG_k(\trA_E).
+\]
+In rational coordinates this uses \(M_{n,k}(\trQ)\) and a
+Schwartz--Bruhat function on \(M_{n,k}(\trA_{\trQ})\).
+Both descriptions use the same basis of \(E/\trQ\).
+We use square matrices unless otherwise specified. In particular
+\(\Theta_\Psi(g,\gamma)\) is invariant under right \(\Gamma\) in
+\(g\) and left \(\Gamma\) in \(\gamma\). It satisfies
+\begin{equation}\label{tr:theta}
+      \Theta_\Psi(\rho(u)g,\gamma)
+                  =\Theta_\Psi(g,\rho(u)\gamma).
+\end{equation}
+
+\paragraph{Moments.}
+Let \(\mu\) be a finite complex measure on \(G^1=\ker v\).
+For scalar or complex Banach space valued \(F\) on \(G\) put
+\[
+ P_F(u)=\int_{G^1} F(\rho(u)\gamma)\,d\mu(\gamma),\qquad
+ \mathcal Z_F(w)=\int_{\trR} e^{wu}P_F(u)\,du .
+\]
+We call \(F\) integrable for the period if the first integral exists
+absolutely for every \(u\), the period is strongly measurable,
+and \(e^{\sigma u}\|P_F(u)\|\) is integrable for every real
+\(\sigma\). This requires decay of the \emph{period}. No such
+two-sided estimate for the integral of \(\|F\|\) is implicit.
+Then \(\mathcal Z_F\) is entire, and
+\begin{equation}\label{tr:moment}
+  M_j(F)=\mathcal Z_F^{(j)}(s)=
+                 \int_{\trR}u^j e^{su}P_F(u)\,du .
+\end{equation}
+Indeed these derivatives are locally dominated by a sum of two
+integrable exponential weights. The operations commute with
+continuous linear maps between Banach spaces. If
+\(T_a F(\gamma)=F(\rho(a)\gamma)\) and \(L(\gamma)=\log v(\gamma)\),
+then
+\[
+  \mathcal Z_{T_a F}(w)=e^{-aw}\mathcal Z_F(w),\qquad
+                     M_j(LF)=M_{j+1}(F).
+\]
+
+Suppose that for all ordinary tests \(\Phi\) the functions
+\(\Theta_\Phi(1,\cdot)\) are integrable for the period and
+\(M_j(\Theta_\Phi(1,\cdot))=0\) for \(0\le j<m\), where \(m\ge1\).
+For the distinguished test \(\Psi\) put
+\[
+               W(g)=M_m(\Theta_\Psi(g,\cdot)).
+\]
+By applying the hypothesis to \(X\mapsto\Psi(gX)\),
+\eqref{tr:theta} gives
+\begin{equation}\label{tr:weight}
+                    W(\rho(a)g)=e^{-as}W(g) .
+\end{equation}
+We shall need \(W\) to be nonzero somewhere. The measure and the
+test for the second period may be different. We denote the second
+leading coefficient by \(W'\) and the inverse transpose over \(E\)
+by \(g^\vee\). The duality needed below is
+\begin{equation}\label{tr:duality}
+         W'(g^\vee)=v(g)^{2\trre s}\overline{W(g)} .
+\end{equation}
+
+\paragraph{A signed geometric functional.}
+Write \(I(\Phi)\) for the sum of the chart degrees of a function
+\(\Phi\) on \(G\). Its construction and domain will be specified
+below. For the scalar calculation it suffices to have the following
+two properties wherever applied.
+\begin{enumerate}[label=(\roman*)]
+\item If \(\Phi'(\rho(a)g)=c\Phi(g)\), then
+\(I(\Phi')=e^{ar}cI(\Phi)\).
+\item If \(\Phi\) is a fixed complex multiple of a nonnegative
+function and is nonzero somewhere, then \(I(\Phi)\ne0\).
+\end{enumerate}
+The first property requires a decay hypothesis in the proof by
+charts. It is only used for products involving a theta function at
+fixed \(\gamma\). In particular it will never be applied directly
+to a noncompactly supported pure determinant power.
+
+Let \(q=11/10,\ a=\log q\). Take a smooth decreasing transition
+\(\chi:[0,\infty)\to[0,1]\) equal to one on \([0,25/26]\) and
+zero on \([26/25,\infty)\), with
+\(\chi(t)+\chi(t^{-1})=1\) for \(t>0\).
+For example take the standard smooth increasing step on \([0,1]\)
+evaluated at \(1/2+26(1-t)/(1+t)\), choosing the step symmetric about
+\(1/2\). Define
+\[
+     \chi_j(t)=\chi(q^{-j}t),\qquad
+     K_j(v)=(1-\chi_j(v^{-1}))^r-
+                    (1-\chi_{j+1}(v^{-1}))^r .
+\]
+Then
+\begin{equation}\label{tr:kernel}
+        0\le K_j\le1,\qquad K_{j-1}(qv)=K_j(v),\qquad
+        K_{-2}((25/26)q^2)=1 .
+\end{equation}
+All three assertions follow directly from monotonicity, scaling and
+the two constant intervals of \(\chi\).
+
+\begin{proposition}[The scalar recurrence]\label{tr:recurrence}
+Let \(b\in\trR,\ \kappa\in\trC^\times\) and put
+\[
+       B_b(g)=-\frac{\kappa}{d}\,
+                    v(g)^b\overline{W(g)}.
+\]
+Suppose that \(\mathcal G=\sum_{i\ge0} A_i\) pointwise on \(G\),
+that \(\mathcal G\) and each \(A_i\) are integrable for the period,
+and \(M_j(A_i)=0\) for \(j<m\). Suppose further that
+\begin{align}
+ A_{i+1}(\gamma)&= I\bigl(g\mapsto
+ K_{-2-i}(v(g)) B_b(g)\Theta_\Psi(g,\gamma)\bigr),\quad i\ge0,
+       \label{tr:steps}\\
+ M_m(A_1)&= I\bigl(g\mapsto
+ K_{-2}(v(g)) B_b(g) W(g)\bigr).
+       \label{tr:step-lead}
+\end{align}
+Assume the two properties of \(I\) above for these functions.
+If \(W\) is nonzero somewhere, then
+\[
+ M_{m-1}(\mathcal G)=
+ \begin{cases}
+       0,& b\ne2\trre s-r,\\[2mm]
+       \displaystyle\frac{M_m(A_1)}{ma}\ne0,& b=2\trre s-r .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{tr:theta}, \eqref{tr:weight} and \eqref{tr:kernel},
+the integrand for \(A_{i+2}(\gamma)\) evaluated at \(\rho(a)g\)
+is \(e^{(b-\bar s)a}\) times that for
+\(A_{i+1}(\rho(a)\gamma)\) evaluated at \(g\).
+Property (i) yields
+\[
+             A_{i+2}=e^{(r+b-\bar s)a}\,T_a A_{i+1}.
+\]
+Sum pointwise and put \(H=\mathcal G-A_0\). Then
+\[
+ (1-e^{(r+b-\bar s)a}T_a)H=A_1,\qquad
+ (1-e^{(r+b-\bar s-w)a})\mathcal Z_H(w)=\mathcal Z_{A_1}(w).
+\]
+At \(w=s\) the scalar factor is nonzero if \(b\ne2\trre s-r\),
+and otherwise has a simple zero with derivative \(a\).
+In the first case \(\mathcal Z_H\) vanishes to order at least
+\(m\). In the second case it vanishes to order at least \(m-1\)
+and its \((m-1)\)-st derivative is \(M_m(A_1)/(ma)\).
+The corresponding derivative of \(\mathcal Z_{A_0}\) is zero.
+Finally the integrand in \eqref{tr:step-lead} is
+\[
+            -\frac{\kappa}{d}K_{-2}(v(g)) v(g)^b |W(g)|^2 .
+\]
+At any point with \(W(g)\ne0\), dilate to the determinant
+\((25/26)q^2\). By \eqref{tr:weight} and \eqref{tr:kernel} the
+integrand there is nonzero. Apply (ii).
+\end{proof}
+
+We used the moments of two individual terms, \(A_0,A_1\), and the
+transform of a pointwise identity for the entire sum. In general
+the interchange
+\(M_{m-1}(\sum_i A_i)=\sum_i M_{m-1}(A_i)\)
+is unjustified. At the resonant value \(b=2\trre s-r\) the
+proposition proves that this interchange would give a false answer.

@@ -1,0 +1,454 @@
+\section{Adjacent zeros and the balanced theta lift}\label{ed:section}
+\begingroup
+\newcommand{\edA}{\mathbb A_E}
+\newcommand{\edG}{\mathrm{GL}}
+\newcommand{\edC}{\mathbb C}
+\newcommand{\edR}{\mathbb R}
+\newcommand{\edM}{\operatorname{Mat}}
+\newcommand{\edL}{\mathcal L}
+\newcommand{\edZ}{\mathcal Z}
+\newcommand{\eddiag}{\operatorname{diag}}
+\newcommand{\edre}{\operatorname{Re}}
+
+We give the argument in the source for the edge of the region
+of absolute convergence. Its conclusion concerns common zeros
+of a family of integrals and does not require an Euler product.
+In the determinant normalization of \S\ref{tr:operator}, let
+\(G_k=\edG_k(\edA)\), \(\Gamma_k=\edG_k(E)\),
+\([G_k]=\Gamma_k\backslash G_k\),
+\(v_k(g)=|\det g|_{\edA}\), and \(G=G_r,\ v=v_r\).
+Let \(f\ne0\) be a continuous rapidly decreasing cusp function
+on \([G]\) in the sense of \eqref{tr:rapid}. Assume that for
+almost all finite places \(v_0\) it is right invariant by
+\(K_{v_0}=\edG_r(\mathcal O_{v_0})\). Write
+\[
+ \edZ(F,f,w)=\int_G F(x)f(x)v(x)^w\,dx
+                   \qquad(\edre w>r)
+\]
+and use the same symbol for the entire continuation from
+Lemma~\ref{tr:thetaop}. Here \(F\) ranges over the
+Schwartz--Bruhat functions on \(\edM_r(\edA)\).
+
+\begin{theorem}[No adjacent common zeros]\label{ed:adjacent}
+Let \(r\ge2\). For any \(s\in\edC\) the two identities
+\[
+       \edZ(F,f,s)=0,\qquad \edZ(F,f,s-1)=0
+\]
+cannot hold simultaneously for all square tests \(F\).
+\end{theorem}
+
+The difference one appears in the two extreme constant terms
+of a lift to \(G_{r+1}\). If the two zeros existed, the lift
+would be cuspidal. Its pairings with cusp functions vanish
+because every rational matrix in the kernel has fewer columns
+than rows. To prove that some lift is nonzero we compute one
+Fourier mode on a row radical and average it further against
+a generic character. A local integrality argument is needed
+to make this mode detect the sign of a Whittaker function.
+
+\subsection{Growth and orthogonality}\label{ed:growth}
+
+Set \(m=r+1\). For an \(\edM_{m,r}(\edA)\) test \(\Phi\)
+write
+\begin{equation}\label{ed:theta}
+        \vartheta_\Phi(g,h)
+          =\sum_{T\in\edM_{m,r}(E)}\Phi(g^{-1}T h),
+               \qquad g\in G_m,\quad h\in G .
+\end{equation}
+Both variables are left automorphic. Call the test
+\emph{balanced} if \(\Phi(0)=\int\Phi=0\), taking the
+additive measure of rational covolume one. Put
+\[
+ t_k(x)=v_k(x)^{1/(kd)},\qquad
+          t=\frac{t_r(h)}{t_m(g)},\qquad D=dmr,
+                     \qquad d=[E:\mathbb Q].
+\]
+Use the reduced heights \(H\) of \S\ref{tr:operator} in
+the two ranks. For each integer \(N>D\),
+\begin{equation}\label{ed:abs}
+  \sum_{T\ne0}|\Phi(g^{-1}T h)|
+                  \ll_{\Phi,N} (H(g)H(h))^{C N} t^{-N}
+\end{equation}
+with \(C\) depending only on the field and ranks.
+Indeed after rational reduction the normalized representatives
+of \(g,h\) and their inverses have bounded finite parts and
+infinite norms polynomial in the two heights by
+\eqref{tr:reduction}. Thus all nonzero terms have indices
+in a fixed fractional lattice. At infinity use
+\(\|g^{-1} T h\|\gg t (H(g)H(h))^{-C}\|T\|\)
+and sum \(\|T\|^{-N}\) on that lattice. This also proves
+local uniform convergence, by taking a fixed denominator
+directly on compact sets.
+
+For the transform with the entrywise pairing, Poisson summation
+gives
+\[
+ \vartheta_\Phi(g,h)=t^{-D}
+                         \vartheta_{\widetilde\Phi}(g^{-t},h^{-t}).
+\]
+The factor is \(v_m(g)^r v(h)^{-m}\), the inverse modulus of
+\(X\mapsto g^{-1}Xh\). For a balanced test there is no
+zero term on either side. Apply \eqref{ed:abs} on the original
+side if \(t\ge1\), and on the dual side with \(N>A+D\)
+if \(t<1\). This gives, for arbitrarily large \(A>0\),
+\begin{equation}\label{ed:both}
+  |\vartheta_\Phi(g,h)|\ll_{\Phi,A}(H(g)H(h))^{C_A}
+                                  e^{-A|\log t|}.
+\end{equation}
+The bound holds with the same exponent \(C_A\) after any
+fixed number of right Lie differentiations in \(g\). Indeed
+these act by differentiating the test under left translations,
+preserving both balance conditions and the finite support
+bound. The constants can depend on the derivatives. There is
+also right invariance by a fixed compact open group in the
+finite part of \(g\), from the test.
+
+For a balanced test define
+\begin{equation}\label{ed:lift}
+       \edL_\Phi(f,w)(g)
+           =\int_{[G]} v(h)^w f(h)\vartheta_\Phi(g,h)\,dh .
+\end{equation}
+The integral converges absolutely, locally uniformly in
+\(g,w\), and is entire in \(w\). To see this, write
+\(u=\log v(h)\), use \eqref{ed:both} with
+\(A>rd\max|\edre w|+rd\) on the given compact, and
+\eqref{tr:rapid} with exponent \(>C_A\). The resulting
+majorant is a constant times
+\[
+   H(g)^{C_A}\exp(A|\log t_m(g)|)\exp(-|u|).
+\]
+The normalized \(h\)-quotient has finite volume. All powers
+of \(u\) are allowed in this estimate. It applies uniformly
+after left multiplication of \(g\) by representatives in a
+compact unipotent quotient, for \(g\) in a fixed compact.
+In particular the constant terms of the lift are entire.
+All right Lie derivatives have growth \(O(H(g)^{C_A})\)
+on any bounded interval of \(\log v_m(g)\), with exponent
+independent of the order of differentiation.
+
+\begin{lemma}\label{ed:orth}
+If all proper maximal constant terms of \(\edL_\Phi(f,s)\)
+vanish, then \(\edL_\Phi(f,s)=0\).
+\end{lemma}
+\begin{proof}
+Write \(B(g)=\edL_\Phi(f,s)(g)\). By the common growth exponent
+just proved, on any bounded interval of \(\log v_m(g)\)
+we have
+\[
+                    |B(g)|\ll_J H(g)^{-J}
+                       \qquad\text{for every }J .
+\]
+Here is the precise use of cuspidality. In the Siegel set
+of \S\ref{tr:operator} put \(L=\max_i a_i/a_{i+1}\)
+for the torus component of the normalized representative.
+In the radical corresponding to a maximal gap, average over
+the finite level and take Fourier series on the resulting
+real torus as in the proof of \eqref{tr:rapid}. The constant
+coefficient is zero. A derivative of order \(b\) costs
+\(O_b(L^{-b})\) times an order \(b\) right derivative of
+\(B\) at a bounded left unipotent multiple of the representative.
+The height there is \(O((1+L)^c)\) for a fixed \(c\), by the
+same Siegel decomposition. Thus for \(L\ge1\) the nonzero
+coefficients are \(O_b(L^{c C_A-b}\|\xi\|^{-b})\)
+at frequency \(\xi\). Summing for \(b\) sufficiently large
+proves the assertion, since \(H(g)\ll(1+L)^c\).
+This argument uses smoothness of the theta kernel, hence
+does not require derivatives of \(f\).
+
+Let \(b_0\) be any continuous cusp function in rank \(m\)
+supported on a bounded interval of \(\log v_m\) and satisfying
+these rapid bounds. Then
+\[
+                    \int_{[G_m]} b_0(g) B(g)\,dg=0.
+\]
+In fact one may interchange the two group integrals by
+\eqref{ed:both}, the bound following \eqref{ed:lift} and
+the rapid estimate on \(b_0\). For each fixed \(h\)
+one may next sum the rational indices inside the \(g\)-integral,
+by \eqref{ed:abs}. Each nonzero \(T\) has column span of
+dimension \(j\) with \(0<j\le r<m\). Group terms by this
+rational span. Unfold over its orbit to the stabilizer
+\(P_j(E)\) of the span of the first \(j\) coordinate columns.
+Its radical over \(\edA\) fixes these columns pointwise.
+The sum in the unfolded integrand is therefore unchanged
+by multiplying \(g\) on the left by this radical. Integrate
+first over its quotient by rational points to get zero by
+cuspidality of \(b_0\). As in Lemma~\ref{tr:thetaop}, rational
+Levi changes of variables preserve the probability measure
+on the radical quotient. The zero matrix is absent.
+Notice that we have kept the \emph{whole} theta series in the
+first interchange. An absolute sum over the rational indices
+in both group variables need not converge at \(s\).
+
+Now take \(b_0(g)=\chi(\log v_m(g))\overline{B(g)}\),
+where \(\chi\) is a nonnegative continuous function of compact
+support. This is a permissible cusp function since the
+determinant is unchanged by each radical. The identity gives
+a vanishing integral of \(\chi|B|^2\). Varying \(\chi\) and
+using continuity proves the lemma.
+\end{proof}
+
+
+\subsection{The two extreme parabolics}\label{ed:constants}
+
+For \(1\le k<m\) put \(u_k(a)=
+\left(\begin{smallmatrix}I_k&a\\0&I_{m-k}\end{smallmatrix}\right)\).
+The entries of \(a\) in an average run over \(\edA/E\)
+with mass one. For \(g\) fixed put \(\Psi(X)=\Phi(g^{-1}X)\)
+and form the square tests
+\[
+       F_r(X)=\Psi\binom X0,\qquad
+       F_1(X)=\int_{\edA^r}\Psi\binom yX\,dy .
+\]
+Here \(y\) is a row. Both are Schwartz--Bruhat by restriction
+and integration of slices, respectively.
+
+\begin{proposition}\label{ed:constant}
+For all \(w\) and every balanced \(\Phi\),
+\begin{equation}\label{ed:ct}
+   \int_a\edL_\Phi(f,w)(u_k(a)g)\,da=
+    \begin{cases}
+       \edZ(F_r,f,w)       & k=r,\\
+       \edZ(F_1,f,w-1)     & k=1,\\
+       0                   &1<k<r .
+    \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+It suffices to compute in a far right half-plane. There we
+may use the sum of absolute values in \eqref{ed:abs} in
+the entire integral over \(h,a\). Indeed at \(u=\log v(h)\)
+negative use \(N=D+1\) and \(\edre w>N/(rd)\). At \(u>0\)
+use \(N\) arbitrarily large. In both cases apply
+\eqref{tr:rapid} with the corresponding exponent.
+The assertion for all \(w\) will follow from entireness.
+
+For \(T=\binom XY\) the row blocks have \(k,m-k\)
+rows and the summand before averaging is
+\[
+                 \Psi\binom{(X-aY)h}{Yh}.
+\]
+If \(Y=0\) and \(0<\operatorname{rank}X<r\), summing by
+row span and unfolding on \([G]\) gives zero as in
+Lemma~\ref{tr:thetaop}. For \(X\) of rank \(r\) we must have
+\(k=r\). The usual unfolding over \(X\in\Gamma_r\) yields
+the first integral in \eqref{ed:ct}. The zero matrix
+again has zero coefficient.
+
+For \(Y\) of rank \(0<j<r\), group the terms by the row
+span of \(Y\) alone, summing over every \(X\).
+The groups transform by the rational change of row span
+under \(\Gamma_r\), and we unfold to the rational stabilizer
+of the first \(j\) coordinate rows. At this stage the
+unipotent subgroup to be averaged in \(h\) consists of
+\[
+                     u=\begin{pmatrix}I_j&0\\b&I_{r-j}\end{pmatrix}.
+\]
+It fixes \(Y\) on the right. The row average is also unchanged,
+as follows. For fixed \(Y\) partition the \(X\)'s into classes
+modulo rational matrices all of whose rows lie in the span
+of \(Y\). Within one class, say with representative \(X_0\),
+the matrix \((X-X_0)u\) equals \(X-X_0\).
+The sum over this class is periodic in \(a\)
+modulo rational matrices, since any such translation just
+permutes the class. Moreover \(X_0(u-I_r)=a_0Y\)
+for an adelic matrix \(a_0\), because its rows are supported
+in the first \(j\) coordinates. Thus replacing \(h\) by \(uh\)
+acts on the class sum by \(a\mapsto a-a_0\). This proves
+the claimed invariance after averaging. The argument for
+a single \(X\) would fail since its summand need not be
+periodic. Integrating \(f\) over the indicated radical quotient
+now gives zero.
+
+Finally if \(\operatorname{rank}Y=r\), then \(k=1\) and
+\(Y\in\Gamma_r\). Write \(X=yY\) for \(y\in E^r\). Summing
+over \(y\) and integrating over \(a\) unfolds the top row
+to the full additive space, giving
+\[
+          \int_{\edA^r}\Psi\binom{yYh}{Yh}\,dy
+                   =v(h)^{-1} F_1(Yh).
+\]
+The Jacobian accounts for the decrement of the argument by
+one. Unfold over \(Y\) to obtain the second integral.
+These cases exhaust all possibilities.
+\end{proof}
+
+It follows from Proposition~\ref{ed:constant} and
+Lemma~\ref{ed:orth} that two common zeros as in
+Theorem~\ref{ed:adjacent} would imply
+\begin{equation}\label{ed:forced}
+         \edL_\Phi(f,s)=0\quad\text{for every balanced }\Phi .
+\end{equation}
+The point of using the lift is that one can test this last
+assertion by an integral of one sign.
+
+\subsection{Testing a Whittaker coefficient}\label{ed:test}
+
+Use the additive character \(\psi\) and Whittaker function
+\(W_f\) of \S\ref{tr:whittaker}. Its transformation rule is
+\[
+    W_f(yx)=\psi\bigg(\sum_{j<r}y_{j,j+1}\bigg) W_f(x)
+                                 \qquad (y\in N_r(\edA)).
+\]
+It is continuous by compactness of the unipotent quotient.
+Lemma~\ref{tr:ms} shows that it is nonzero somewhere.
+We may assume \(W_f(1)\ne0\) when proving
+Theorem~\ref{ed:adjacent}. Indeed replace \(f\) by
+\(f_{x_0}(x)=f(xx_0)\) for a suitable \(x_0\). This function
+has the same cusp and rapid properties and is spherical
+away from finitely many places, since the components of
+\(x_0\) lie in \(K_{v_0}\) almost everywhere. Moreover
+\[
+ \edZ(F,f_{x_0},w)=v(x_0)^{-w}
+            \edZ(F(\,\cdot\,x_0^{-1}),f,w)
+\]
+first by substitution and then by continuation.
+
+Here and below \(e_1\) is the first coordinate column. We
+need to control the inverse of an adelic matrix when a test
+controls only the matrix itself and a single column of the
+inverse.
+
+\begin{lemma}\label{ed:integral}
+Let \(v_0\) be a spherical place where \(\psi_{v_0}\)
+has conductor \(\mathcal O_{v_0}\). Suppose \(W_f(x)\ne0\).
+If \(X=x_{v_0}\) and \(X^{-1}e_1\) have integral entries,
+then \(X\in K_{v_0}\).
+\end{lemma}
+\begin{proof}
+Write \(Y=X^{-1}\). Induct on the column \(j\) of \(Y\),
+the first being integral by hypothesis. For \(j>1\)
+and any \(i\) let \(b\) be row \(i\) of \(Y\) with
+its entries before column \(j\) set equal to zero. For
+\(a\in\mathcal O_{v_0}\), put
+\[
+       u=I_r+a e_{j-1}b,\qquad
+       YuX=I_r+a(Ye_{j-1})(bX).
+\]
+The latter matrix and its inverse are integral. Indeed
+\(Ye_{j-1}\) is integral by induction, \(bX\) is the
+\(i\)-th coordinate row minus a combination of integral
+rows with integral coefficients, and the inverse has the
+opposite sign. Hence right invariance of \(W_f\) gives
+\(W_f(ux)=W_f(x)\), viewing \(u\) as a unipotent supported
+at \(v_0\). On the left the character is
+\(\psi_{v_0}(aY_{ij})\). It must be one for every integral
+\(a\), proving \(Y_{ij}\) integral. This proves the induction.
+\end{proof}
+
+Choose a neighborhood \(\mathcal U\) of \(1\) in \(G\)
+on which
+\begin{equation}\label{ed:sign}
+        \edre\frac{v(x)^s W_f(x)}{W_f(1)}>\frac12 .
+\end{equation}
+There exist real nonnegative Schwartz--Bruhat tests \(F\)
+on square matrices and \(H_1\) on columns, positive at \(1\)
+and \(e_1\), respectively, such that \(F\) vanishes when
+the determinant is zero, \(H_1(0)=0\), and
+\begin{equation}\label{ed:small}
+  W_f(x)F(x)H_1(x^{-1}e_1)\ne0\quad\Longrightarrow\quad
+                          x\in\mathcal U.
+\end{equation}
+To see this choose a product neighborhood in \(\mathcal U\)
+requiring \(K_{v_0}\) at all but finitely many finite places.
+Enlarge the exceptional set to include all nonspherical
+places and the exceptions to the conductor condition, which
+are finite by the adelic description of \(\psi\).
+At the selected places and at infinity choose \(F\) supported
+in sufficiently small neighborhoods of the identity within
+the invertible matrices. Choose \(H_1\) supported near \(e_1\)
+and away from the origin at infinity. Elsewhere use the
+indicators of integral matrices and integral columns.
+Lemma~\ref{ed:integral} then gives \eqref{ed:small}.
+Requiring \(F\) alone to be supported in \(\mathcal U\)
+would in general be impossible for a nonzero matrix test.
+
+
+\begin{proof}[Proof of Theorem~\ref{ed:adjacent}]
+Take a Schwartz--Bruhat function \(b\) on rows with
+\[
+          \int_{\edA^r} b(a)\psi(-a z)\,da=H_1(z).
+\]
+Use the balanced test and the nonnegative function on \(G\)
+\[
+       \Phi\binom aX=b(a)F(X),\qquad
+       J(x)=v(x)^{-1}F(x)H_1(x^{-1}e_1).
+\]
+Balance follows from \(F(0)=0\) and \(\int b=H_1(0)=0\).
+
+For \(y\in N_r(\edA)\) put \(e(y)=\eddiag(1,y)\). The
+mode of the top row radical that we need is
+\begin{equation}\label{ed:mode}
+  \int_{(\edA/E)^r}\vartheta_\Phi(u_1(a)e(y),h)\,
+                            \psi(ae_1)\,da
+                =\sum_{\delta\in\Gamma_r}J(y^{-1}\delta h).
+\end{equation}
+Indeed in the bottom \(r\) rows only invertible rational
+matrices \(\delta\) can occur. With \(x=\delta h\) and the
+first row of the rational index written as \(t\delta\),
+\(t\in E^r\), the term is
+\[
+             b((t-a)x)\,F(y^{-1}x).
+\]
+As \(t\) varies the additive integral unfolds to
+\[
+       \int_{\edA^r}b(a x)\psi(-a e_1)\,da
+                            =v(x)^{-1}H_1(x^{-1}e_1)
+\]
+in the first factor. Since \(ye_1=e_1\) and \(v(y)=1\)
+we obtain \eqref{ed:mode}. For fixed \(h,y\) the unfolding
+is justified by local uniform absolute convergence.
+
+Suppose the two common zeros exist. Apply \eqref{ed:forced}
+to this \(\Phi\), integrate the mode, and use
+\eqref{ed:mode} to unfold over \(\Gamma_r\). A change
+\(x\mapsto y x\) gives for every \(y\)
+\[
+                  \int_G v(x)^s f(yx)J(x)\,dx=0.
+\]
+All these integrals are absolutely convergent with a uniform
+bound on any compact set of \(y\)'s. For clarity, the sum in
+\eqref{ed:mode} is nonnegative term by term. Pairing it with
+\(v(h)^{\edre s}|f(h)|\) is bounded by the integral of
+\(v(h)^{\edre s}|f(h)||\vartheta_\Phi(u_1(a)e(y),h)|\).
+The latter is uniformly bounded by \eqref{ed:both}.
+Tonelli's theorem followed by translation now yields exactly
+the required absolute majorant in integral form. In particular
+no compactness of the support of \(J\) in \(G\) is used.
+
+Average \(y\) over representatives of
+\(N_r(E)\backslash N_r(\edA)\) in a compact set, using the
+inverse generic character. Fubini gives
+\[
+                  \int_G v(x)^s W_f(x)J(x)\,dx=0 .
+\]
+After division by \(W_f(1)\), the integrand has nonnegative
+real part by \eqref{ed:sign} and \eqref{ed:small}, and strictly
+positive real part near \(1\), since \(J(1)>0\).
+This contradiction proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{ed:edge}
+Under the hypotheses of \S\ref{tr:operator}, including
+\eqref{tr:ram}, the continued product \(\mathcal L^S(w)\)
+is nonzero on \(\edre w=(r+1)/2\).
+\end{corollary}
+\begin{proof}
+As in that section, smooth \(f\) while preserving nonvanishing
+and the given Hecke equations. If \(\mathcal L^S(s)=0\)
+on this line, Proposition~\ref{tr:divisibility} gives
+\(\edZ(F,f,s)=0\) for every \(F\). The dual product vanishes
+at \(\bar s\) because the parameters of \(f^\vee\) are the
+complex conjugates by \eqref{tr:ram}. Applying the same
+proposition to \(f^\vee\) gives a second common zero for \(f\)
+at \(r-\bar s=s-1\), contradicting
+Theorem~\ref{ed:adjacent}.
+\end{proof}
+
+In the source the vanishing argument for a cuspidal lift is
+made by smoothing arbitrary moderate cusp functions in
+determinant slabs. We used the common exponent for derivatives
+of this particular kernel and a direct Fourier estimate.
+The geometry of the two parabolics, the Whittaker mode and
+the integral inverse criterion are those of the source.
+\endgroup

@@ -1,0 +1,210 @@
+\subsection{A theta function for each chart}\label{sr:labels}
+
+We record explicitly which coordinates are used in a chart.
+The marked lattice and its finite window are as in
+\S\ref{tr:jump}. We specialize the atlas of \S\ref{tr:atlas}
+to \(D=M\), using \eqref{tr:boxest} and \eqref{tr:atlaspartition}. Write \(U\) for a chart of level \(M\),
+\((T,c)\) for its finite datum, \(\mathfrak b_U\) for its coordinate box
+and \(H_U\) for the box height. A coordinate \(x=(g,B,B')\) in the box has
+\(B,B'\ge0\) symmetric. The relevant form and density are
+\begin{equation}\label{sr:form}
+      Q_x=B+g^t(1+B')^{-1}g,\qquad
+      \delta_U(x)=|T|(\det Q_x)^{-1/2}.
+\end{equation}
+Write \(x_*=(g_*,B_*,B'_*)\) for the centre,
+\(Q_U=Q_{x_*}\), \(\beta_U=\srtr B'_*\).
+At the centre \(H_U^{-1}I\le Q_U\le H_U I,\ B'_*\le H_U I\).
+The coordinate radius is at most
+\((3200(n+1)^2 H_U^3)^{-1}\) in the maximum entry norm.
+On the box the forms \(Q_x\) are comparable to \(Q_U\) within
+a factor two and the densities to the central density within
+\(101/100\), by the chart bounds. Our two weights on real matrices
+are
+\begin{equation}\label{sr:weights}
+  w_U^\pm(X)=1+\beta_U+\sum_{\nu=1}^k Q_U^{\pm1}[X_\nu],
+               \qquad Q[v]=v^t Qv ,
+\end{equation}
+where \(X_\nu\) is column \(\nu\). They satisfy the hypotheses of
+Lemma~\ref{sr:converse} with \(R\) polynomial in \(H_U\).
+Indeed \(\sum_\nu Q_U^{\pm1}[X_\nu]\ge H_U^{-1}|X|^2\), and
+the triangle inequality for its square root gives the slow variation
+condition once \(R^2\ge 2nkH_U\).
+
+\paragraph{Tests in lattice coordinates.}
+For a level \(M\) test \(\Psi\), denote its slice at the finite
+residue \(t\in C_M^k\) by \(\Psi_t\), where the cell is represented
+by \(t/M\). Define the pullback \(\Pi_U\) by
+\begin{equation}\label{sr:pull}
+                 (\Pi_U\Psi)_t
+                    =\sum_{a\in T^k}\Psi_{ct+a} .
+\end{equation}
+On a clean chart this amounts to replacing the finite argument
+\(y\) by \(ly\) for any lift
+\(l\in\srGL_n(\widehat{\srZ})\) of \(c\). Write
+\(I_U=\Pi_U^{-1}\) on clean charts, using the inverse substitution.
+The lifts exist by choosing lifts at the primes dividing \(M\),
+where invertibility follows by reduction, and using the identity
+elsewhere.
+
+Fix a smooth compactly supported function \(\zeta\) on \(M_n(\srR)\)
+which is one for \(\|h-1\|_{\rm op}\le1/2\) and zero for
+\(\|h-1\|_{\rm op}\ge2/3\). If the box contains a point \((a,0,0)\)
+choose one such matrix \(a\) once per box. Define a linear map on
+archimedean tests by
+\begin{equation}\label{sr:spread}
+        (S_U\Phi)(X)(g)=\zeta(ga^{-1})\Phi(gX),
+                      \qquad S_U\Phi\in\srS(\srR^{nk},\srJ).
+\end{equation}
+If there is no such point put \(S_U=0\). In the first case
+\(\|a^{\pm1}\|_{\rm op}\le\sqrt{2H_U}\), so every matrix \(g\)
+of the box satisfies \(\|ga^{-1}-1\|_{\rm op}\le1/2\) by the
+radius bound. Also \((g,0,0)\) is in the box, by its definition
+in the maximum entry norm. The cutoff is thus identically one
+for these matrices. This construction may use the same \(\zeta\)
+in both widths since the norm of the operator of multiplication
+on \(k\) columns is independent of \(k\).
+
+\begin{lemma}\label{sr:spreadbound}
+For fixed \(\Phi\) the values \(S_U\Phi(X)\) and
+\(\widehat{S_U\Phi}(X)\) are rapid in \(w_U^+(X),w_U^-(X)\)
+at height \(\max(2,H_U)\), respectively. Every fixed Schwartz
+seminorm of \(S_U\Phi\) is bounded polynomially in that height.
+The map in \eqref{sr:spread} is continuous, with each fixed output
+seminorm bounded by a polynomial in the height times a fixed higher
+input seminorm.
+\end{lemma}
+\begin{proof}
+Only boxes containing \((a,0,0)\) need be considered. There
+\(\beta_U\) is bounded by \(n\) times the radius, and \(a^ta\)
+is comparable to \(Q_U\). In the variables \(h=ga^{-1}\),
+\(Y=aX\), the kernel \(\zeta(h)\Phi(hY)\) is a fixed Schwartz
+function of \(Y\) with values in the space of twice continuously
+differentiable functions of \(h\) with bounded derivatives. In
+fact all the \(h\) in the support have singular values in
+\([1/3,5/3]\), and each differentiation in \(h\) costs at most
+one power of \(|Y|\) and one derivative of \(\Phi\).
+Continuity into the indicated Banach space, including for the
+derivatives in \(Y\), follows from the same estimates on one more
+derivative. Substitution \(h=ga^{-1}\) costs at most
+\(O(1+\|a^{-1}\|_{\rm op}^2)\) in its norm. Taking Fourier
+transforms in \(X\) replaces \(Y\) by \(a^{-t}X\) in the transformed
+fixed kernel and gives the additional factor \(|\det a|^{-k}\).
+This proves rapid decay with an exponent of \(H_U\) independent of
+the order. The usual seminorms follow by the chain rule.
+\end{proof}
+
+The action of \(E\) on the columns of \(\srQ^n\) is denoted by
+\(m\), as in Definition~\ref{tr:admissible}. We use the rational
+frame \(\alpha_U\in\srGL_n(\srQ)\) of the field structure of a
+chart. Recall the geometric properties needed here.
+\begin{enumerate}[label=(\roman*)]
+\item Both \(\alpha_U\) and its inverse have finite denominators
+dividing a fixed field level \(M_E\), and real entries bounded
+polynomially in \(H_U\).
+\item When \(M_E\mid M\) and a fixed chain meets the chart, the
+matrix \(g_U\alpha_U\) commutes with all \(m(a)\).
+The operators \(\alpha_U m(e_i)\alpha_U^{-1}\) are uniformly
+bounded in the norm from \(Q_U\).
+\item On a clean sheet \(U'\) of \(U\) met by a fixed chain the
+frames agree, and there is a lift \(l'\) of the finer mark such that
+\(l'\alpha_U\) commutes with all \(m(a)\) at the finite places.
+This includes the identity sheet. For a general chart met by a
+fixed chain there is an integral lift of the mark, possibly singular,
+with the same commutation off the leg prime of that chain. The
+torsion subgroup is primary at that prime.
+\end{enumerate}
+Here a sheet of level \(M'\) over \(U\), \(M\mid M'\), has the
+same box and a clean datum reducing to the clean datum of \(U\).
+There are no such sheets over an unclean chart.
+The field level in (iii) is imposed as in (ii).
+
+Apply \(S_U\) slice by slice, and put
+\begin{align}
+  \operatorname{st}_U\Phi(X)&=\Phi(\alpha_U X),
+   &\srT_U(\Psi,\gamma)&=\Theta_{\operatorname{st}_U S_U\Pi_U\Psi}
+                                  (\gamma),\label{sr:charttheta}\\
+  \theta_U^0(\Phi)&=\Theta_{S_U\Phi}(1),
+   &\lambda_U(\Psi,\gamma)&=(\srT_U(\Psi,\gamma))_U.
+                 \label{sr:chartlabel}
+\end{align}
+As in \S\ref{tr:transform}, the subscript on a jet denotes
+evaluation at \(g_U\) as a function on \(P\). The notation
+\(\srT_U(\Psi,\gamma)\) makes the dependence on the test explicit.
+Write \(\lambda_U(\Psi)=\lambda_U(\Psi,1)\).
+The straightened test has level dividing \(M_E M\).
+At \(\gamma=1\), a rational change of variables gives
+\(\srT_U(\Psi,1)=\theta_U^0(\Pi_U\Psi)\).
+
+\begin{proposition}\label{sr:thetalabel}
+These jets have the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item At a sharp lattice in a fixed chain represented by \(g_0\in G\),
+\(\lambda_U(\Psi,\gamma)=\Theta_\Psi(g_0,\gamma)\).
+For the period of \S\ref{tr:scalar}, assuming
+\eqref{tr:periodbound} and the moment hypotheses there, at width
+\(r\) the jet \(-M_m(\srT_U(\Psi,\cdot))/d\) has norm bounded
+polynomially in \(H_U\) at fixed \(M,\Psi\) and takes the value
+\(-W(g_0)/d\) at that lattice.
+\item For real column tests \(\phi_\nu\) of level \(M\), set
+\(s_U(\phi_\nu)=\lambda_U(\phi_\nu)\) using width one. Then
+\[
+             \lambda_U\Big(\bigotimes_\nu\phi_\nu\Big)
+                           =\prod_\nu s_U(\phi_\nu).
+\]
+On the sharp part the single-column value is the mass of the
+test on the marked lattice. The label of a test of level \(M\)
+agrees with its label in a finer sheet throughout the patch of the
+sheet.
+\item As a map of \(\Phi\) of level \(l\),
+\(\theta_U^0(\Phi)\) is linear and has norm bounded by a fixed
+Schwartz seminorm of the slices times a polynomial in \(l,H_U\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (i) choose \(\delta\in\srGL_n(\srQ)\) such that
+\(\bar g_0\delta=(g_U,l)\) in the archimedean and finite factors,
+respectively, with \(l\) an integral invertible lift of the mark.
+By (ii) of the frame properties, \(\delta\alpha_U\) commutes with
+\(m(E)\) at infinity and hence over \(\srQ\). It is therefore the
+restriction of an element of \(\srGL_r(E)\). At \(g_U\), the
+straightened test evaluated on \(X\) is exactly
+\(\Psi(\bar g_0\delta\alpha_U X)\). In the theta sum the factor
+\(\delta\alpha_U\) may now be absorbed into the rational matrix
+\emph{before} right multiplication by \(\gamma\). This proves
+the claim. A general rational coordinate change need not commute
+with that right multiplication.
+
+For fixed level only finitely many finite data and slices in
+\eqref{sr:pull} occur. Lemma~\ref{sr:spreadbound} and the bounds
+for both \(\alpha_U^{\pm1}\) give polynomial bounds for each fixed
+gauge of the straightened test. Apply \eqref{tr:leadbound}, then
+the continuous evaluation of a jet, to obtain the assertion about
+the moment.
+
+For (ii), if the box contains \((a,0,0)\), the value at width one
+is the absolutely convergent sum
+\[
+      s_U(\phi)=\sum_{m\in\srZ^n}\ \sum_{t\in T}
+             \phi_{cm+t}(g_U m/M).
+\]
+If the box contains no such point all the labels vanish. In the
+first case multiplication of the sums proves the identity.
+The matrix \(g_U\) on a finer sheet is unchanged on its patch
+by compatibility of the chart coordinates. A lift of its mark
+is a lift of the old mark and the corresponding substitutions in
+\eqref{sr:pull} agree for an old test.
+Finally, (iii) follows from Lemma~\ref{sr:spreadbound} by summing
+a bound of order \(nk+1\) over \(l^{-1}\srZ^{nk}\), at cost
+\(O(l^{nk})\).
+\end{proof}
+
+All the labels just defined act on supported divisors by
+\(D\mapsto \lambda D\) for \(D\prec U\), since they are evaluations
+of bounded jets. We will also use the continuity of
+\(w\mapsto [w_U D]\). This is the label estimate of the local
+slope theory. In particular determinant powers restricted to sharp
+lattices admit such labels, with polynomial norms for a fixed
+exponent \(c_0\in\srR\). Use
+\(\zeta(ga^{-1})|\det(ga^{-1})|^{c_0}|\det a|^{c_0}\),
+extended by zero, whenever an anchor \(a\) exists. In the other
+boxes one can take zero.

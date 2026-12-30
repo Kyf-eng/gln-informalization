@@ -1,0 +1,330 @@
+\section{The completed intersection algebra}\label{tr:completion}
+
+We now construct the class map used in \S\ref{tr:intro}.
+The starting point is the toric algebra of \S\ref{sg:start}.
+The passage to a smaller set of valuations and to limits of
+piecewise linear functions presents a difficulty. The sign theorem
+there begins with an equality of toric classes. After completion,
+a small error in this equality must lead to a small correction
+in its weighted sum of square roots of degrees. We give the
+construction and estimate explicitly.
+
+\subsection{A multiplicative size}
+
+Let \(\mathcal X\) be a rational vector space, to be specified as a
+space of real adelic tests. Write \(V=\operatorname{Hom}_{\trZ}
+(\mathcal X,\trR)\) and \(A_0=\mathcal A(\mathcal X)\) for the
+real toric algebra of \eqref{sg:relations}, with a numerical
+functional \(N_0\) of dimension \(2r\). We assume its sign inequality
+\eqref{sg:result} for exact identities \eqref{sg:defect}. All
+polytope operations in \(V\) will involve rational dilations of
+vertices. In particular \([qD]=q[D]\) for rational \(q\) by
+additivity, while the real homogeneity of the eventual class map
+on the set of places will require an argument.
+
+Let \(P\ne\varnothing\) and \(p\mapsto G_p\in V\) be given.
+For this construction use two positive functions on \(P\),
+\(h\le h_0\), and write
+\[
+             |D|_0=\sup_{p\in P}|D(G_p)|/h_0(p).
+\]
+We use the same notation for the weighted size of a function on
+\(P\). All linear functions \(\widehat\phi(G)=G(\phi)\)
+are assumed bounded on \(P\) in the stronger size \(|\cdot|_h\).
+Their restrictions form a real vector space, the units. Suppose
+that the convex divisors of \S\ref{tr:tame} are the functions
+of finite \(|\cdot|_h\) approximable in \(|\cdot|_0\) by polytope
+functions on \(V\) restricted to \(P\), and include \(h\).
+They are closed under addition, nonnegative multiplication by real
+numbers by rational approximation, finite maxima, and limits in
+the stronger size. Assume the following estimate with a fixed
+\(C_0\), for toric \(D\) and polytope functions \(L_i\).
+\begin{equation}\label{tr:see}
+  \left|N_0\left([D]\prod_{i=1}^{2r-1}[L_i]\right)\right|
+          \le C_0 |D|_0\prod_i|L_i|_0 .
+\end{equation}
+The two-sided estimate follows from a one-sided estimate
+\(\ge-C_0\epsilon\) whenever \(D(G_p)\ge-\epsilon h_0(p)\) for
+all \(p\) and \(|L_i|_0\le1\). Apply it to both signs of \(D\),
+using rational rescalings of the other factors from above and
+then taking limits, also for zero sizes.
+
+Say \(D\) has bound \(M\) as a difference if
+\(D=L-L'\) with both polytope functions of size at most \(M\)
+in \(|\cdot|_0\). Such a \(D\) is dominated by the polytope
+function \(L+L'\) of size at most \(2M\).
+Addition, subtraction, minimum and maximum of functions with
+bounds \(M,M'\) have bound \(M+M'\), by passage to a common
+subtrahend. In particular the positive and negative parts keep
+the original bound.
+
+Set \(e=2r+2\). Take a multiplicative set \(\mathcal U\) consisting
+of \(1\) and the following terms of degree \(k\ge1\),
+\begin{equation}\label{tr:atom}
+      c[D_1]\cdots[D_k],\qquad
+       J\ge1,\quad |D_1|_0\le J^{-e},\quad
+       |c|\le J^k\text{ if }k\le e .
+\end{equation}
+Here the \(D_i\) have bound one as differences and \(c\in\trR\).
+There is no coefficient restriction above degree \(e\).
+For a product, choose the larger of the two \(J\)'s and use
+its first divisor as the new first divisor. This proves
+multiplicativity. Rational rescaling shows that \(\mathcal U\)
+spans \(A_0\). On the complexification put
+\begin{equation}\label{tr:gauge}
+     \|X\|=\inf\left\{\sum_\nu |b_\nu|^{1/e}:
+        X=\sum_\nu b_\nu U_\nu,\quad
+        U_\nu\in\mathcal U,\ b_\nu\in\trC\right\}.
+\end{equation}
+The sums are finite. Concatenation and multiplication of
+representations show subadditivity and submultiplicativity.
+Conjugation is isometric and scaling is exactly of degree \(1/e\).
+Every term of degree \(>e\) has size zero. All homogeneous
+projections are contractions since the relations and the terms
+are homogeneous.
+
+Divide out by the ideal of size zero and complete in this
+translation-invariant metric, obtaining \(A\). All algebra
+operations extend by continuity. In particular Cauchy sequences
+are bounded, so multiplication takes pairs of Cauchy sequences
+to Cauchy sequences. Let \(\iota:A_0\to A\) be the natural map.
+The complex extension of \(N_0\) is bounded on \(\mathcal U\).
+Only \(k=2r\) contributes. Expand every factor except the first as
+a difference in \eqref{tr:see}, obtaining the bound
+\(2^{2r-1} C_0 J^{2r-e}\). Thus on a sum as in
+\eqref{tr:gauge} its absolute value is
+\(O(\sum |b_\nu|)\le O((\sum|b_\nu|^{1/e})^e)\).
+It extends to \(N\) with \(|N(X)|\ll\|X\|^e\).
+The homogeneous components give a finite direct sum in \(A\) and
+\(N\) is supported in degree \(2r\).
+
+\begin{lemma}\label{tr:toricclass}
+Every tame function \(u\) on \(P\) defines a class \([u]\in A\)
+of degree one. The map is real linear on real functions,
+\([\widehat\phi|_P]=0\), and the classes of real functions are
+self-adjoint. For \(u\) satisfying \eqref{tr:tameapprox} of
+order \(2e\) with bound \(M\), one has
+\(\|[u]\|\ll M^{1/e}\). The locality and positivity assertions of
+\S\ref{tr:tame} and \S\ref{tr:pol} hold. Products of convex classes
+have nonnegative degree, and the algebra they generate over
+\(\trC\) is dense.
+\end{lemma}
+\begin{proof}
+For any toric \(D\) of difference bound \(L>0\) with
+\(|D|_0\le LJ^{-e}\), choose a rational number in \([L,2L]\)
+and divide \(D\) by it. Use \eqref{tr:atom} in degree one to get
+\begin{equation}\label{tr:bounddiv}
+                 \|\iota[D]\|\le(2L/J)^{1/e}.
+\end{equation}
+For \(J=2^j\), \(j\ge0\), choose toric \(D_j\) such that
+\begin{equation}\label{tr:near}
+       |u-D_j|_0\le C M J^{-2e},\qquad
+                  D_j\text{ has difference bound } C M J .
+\end{equation}
+Indeed take \(v,H\) in \eqref{tr:tameapprox} and approximate the
+convex functions \(H+v,H\) by polytopes within \(M J^{-2e}\)
+in the weaker size. Their difference works with an absolute
+\(C\). For \(M=0\) take zero. A convex \(u\) may be approximated
+directly by polytopes.
+
+Consecutive differences in \eqref{tr:near} have difference bound
+\(L=C'MJ\) and size at most \(L(J^2)^{-e}\) for a fixed larger
+constant \(C'\). Thus their classes have summable bounds
+\(O((M/J)^{1/e})\), by \eqref{tr:bounddiv}. The same estimate
+holds for the difference of any two approximations at a given
+scale, allowing a larger common bound. Put
+\([u]=\lim_j\iota[D_j]\). It is independent of the choices and
+has the asserted bound by summation including the first term.
+Constant approximations give the original toric classes under
+\(\iota\). Addition of approximations gives additivity, conjugation
+fixes the limit, and rational homogeneity extends to real
+homogeneity since \((t-q)u\) admits bound \(|t-q|M\). Now extend
+complex linearly.
+
+For nonnegative \(u\) take the positive parts of approximants.
+For convex arguments take polytope approximants. Positivity of
+\(N\) on the required products follows by \eqref{sg:pos} and
+continuity. For nonnegative \(u_1,\ldots,u_k\) of pointwise
+minimum zero, take nonnegative approximants \(D_{ij}\) and
+subtract \(\min_i D_{ij}\) from each at a given scale. The minimum
+approximates zero by \eqref{tr:near}, since the number of arguments
+is fixed. The differences meet the exact support relation on
+\emph{all} \(V\), giving zero product in \(A_0\). Pass to the
+limit for the desired relation on \(P\). Finally every toric
+divisor is a difference of two polytope functions, proving density.
+\end{proof}
+
+The use of the exponent \(2e\) in the approximation error gives
+the summable gain \(2^{-j/e}\). The more delicate reason for the
+choice \(e=2r+2\) in \eqref{tr:gauge} is a different cancellation,
+between the coefficient allowed on a degree \(r+1\) term and the
+square root of a degree.
+
+\subsection{Correcting an error before completion}\label{tr:correction}
+
+For a toric polytope function \(H\), let
+\(d_H(D)=N_0([D][H]^{2r-1})\).
+The cost of a representation
+\[
+       Y=\sum_\nu a_\nu[D_\nu]\prod_{i=1}^r [u_{\nu i}]
+\]
+with \(D_\nu\ge0\), \(H\triangleright D_\nu,u_{\nu i}\), is
+\(\sum_\nu |a_\nu|\sqrt{d_H(D_\nu)}\).
+All divisors and inequalities in this definition refer to \(V\).
+
+\begin{lemma}\label{tr:smalldefect}
+Suppose \(Y\in A_0\) is homogeneous of degree \(r+1\) and
+\(\|\iota Y\|<\epsilon\le1\). There is a polytope function \(U\)
+of size \(|U|_0\ll\epsilon\) such that for every polytope function
+\(H\) with \(H-U\) a polytope function and \(|H|_0\le L\),
+\(L\ge1\), the class \(Y\) has a representation of cost
+\(\ll L^r\epsilon\) relative to \(H\).
+\end{lemma}
+\begin{proof}
+Choose a finite expression \eqref{tr:gauge} of price
+\(<\epsilon\) for \(Y\) in the original complexification. This
+is possible by the definition of the quotient metric. Project to
+degree \(r+1\) and take real parts. Both operations can only
+decrease the price because the terms themselves are real and
+homogeneous. Split the first divisor in each term into its
+positive and negative parts. We obtain an exact expression in
+\(A_0\) with summands
+\[
+ a[D]\prod_{i=1}^r[u_i],\qquad
+ D\ge0,\quad |D|_0\le J^{-e},\quad
+        |a|\le t^e J^{r+1},\quad 0<t\le1 ,
+\]
+where each divisor has difference bound one. Here \(t\) is the
+\(1/e\)-th power of the absolute value of the coefficient
+multiplying the original term \eqref{tr:atom}, and
+\(\sum t<2\epsilon\) after splitting. Zero coefficients are
+discarded.
+
+For one summand take a common dominating polytope function \(U_0\)
+of size at most \(2(r+1)\), by adding the individual dominators.
+Choose rational \(t\le q\le 2t\), scale each of its \(r+1\)
+divisors by \(q\) and the coefficient by \(q^{-r-1}\).
+The new divisors are dominated by \(qU_0\), while
+\[
+        |a|q^{-r-1}\le t^{r+1}J^{r+1}
+                  \le tJ^{r+1},\qquad |qD|_0\le2 J^{-e}.
+\]
+Use \(U=\sum qU_0\), so that any \(H\) as specified dominates
+every rescaled divisor. By \eqref{tr:see} the square root of the
+corresponding degree is bounded by
+\[
+       (2C_0)^{1/2}L^{r-1/2}J^{-e/2}
+                  \le (2C_0)^{1/2}L^r J^{-r-1}.
+\]
+The powers of \(J\) cancel exactly. Summing proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{tr:survives}
+The algebra of \S\ref{tr:completion} with its tame class map
+satisfies Definition~\ref{tr:sign}.
+\end{proposition}
+\begin{proof}
+First work with toric data before completion. Suppose both \(x,y\)
+have the presentations in Definition~\ref{tr:sign} on \(V\),
+with \(H\) a polytope function and all dominations toric. Suppose
+\(L\ge1\) bounds \(|H|_0\), \(\sum|\alpha_a|\) and
+\(\sum|\beta_b|\). If
+\(\|\iota([H]x-y)\|<\delta^2,\ 0<\delta\le1\), we claim that
+\begin{equation}\label{tr:residualcost}
+   (-1)^rN_0(x^2)\ \ge\
+     -C\left(\sum_a|\alpha_a|\sqrt{d_H(D_a)}
+                              +\delta L^{r+1}\right)^2 .
+\end{equation}
+Apply Lemma~\ref{tr:smalldefect} with \(\epsilon=\delta^2\)
+and set \(H_1=H+U\). Its size is \(O(L)\).
+By \eqref{tr:see} and positivity for polytope classes,
+\[
+        0\le d_{H_1}(U)\ll \delta^2 L^{2r-1}.
+\]
+If \(H\triangleright D\), telescoping the difference of the
+two powers gives
+\[
+        d_{H_1}(D)\le d_H(D)+(2r-1)d_{H_1}(U).
+\]
+Indeed each difference term contains \([U][D]\) and \(2r-2\)
+further factors \([H]\) or \([H_1]\). Replace \(D\) by \(H\)
+using positivity for the polytope \(H-D\), then \(H\) by
+\(H_1\) using \(U\). Thus the cost of the given representation
+of \(y\) increases by \(O(\delta L^{r+1})\) at most. The term
+\([U]x\) admits a representation of the same cost bound. To see
+this subtract any of the defining linear functions from \(U\)
+to make it effective, preserving its class and its domination by
+\(H_1\). Finally the defect \([H]x-y\) has cost
+\(O(\delta^2 L^r)\) relative to \(H_1\), by the lemma.
+Adding these three representations gives an exact identity for
+\([H_1]x\). Every factor used to represent \(x\) is still dominated.
+Apply \eqref{sg:result} to obtain \eqref{tr:residualcost}.
+
+Now let the data of Definition~\ref{tr:sign} be given on \(P\).
+List every divisor \(w\) occurring inside a product in \(x,y\),
+including the \(D_a\), and put \(K=1+\#\{w\}\), counting
+occurrences. Thus \(K\le1+(2r+1)B\). For each occurrence
+approximate \((H+w)/2,(H-w)/2\) by polytope functions as in
+\eqref{tr:near}. If \(w\ge0\), replace the first approximant by
+the maximum of both. The approximations remain valid and their
+difference \(w_j\) is then nonnegative on \(V\). In all cases
+the sum approximates \(H\) and dominates \(w_j\).
+Add these sums and one more approximation of \(H\) itself.
+The resulting polytope functions \(H_j\) approximate \(K H\)
+and simultaneously dominate all \(w_j\). In particular
+\(|H_j|_0\le KM+1\) eventually. This construction avoids any
+requirement that a single polytope approximation of \(H\) serve
+all the individual dominations unchanged.
+
+Write \(x_j,y_j\) for the toric expressions obtained by replacing
+the listed divisors. We have
+\[
+\begin{split}
+   \iota x_j&\longrightarrow x,\qquad
+   \iota\bigl([H_j]x_j-Ky_j\bigr)
+                     \longrightarrow K([H]x-y),\\
+   d_{H_j}(D_{a,j})&\longrightarrow K^{2r-1}d_H(D_a) .
+\end{split}
+\]
+Here the last degree on the right is computed in \(A\).
+Take \(L=1+KBM\) and \(\delta=(ML^{r+1})^{-1}\). These choices
+supply all the bounds for \eqref{tr:residualcost} with \(Ky_j\)
+in place of \(y\). Choose \(c\) sufficiently large that
+\(K^{1/e}M^{-c}<\delta^2\) for all \(M\ge B\ge2\), possible
+since \(K,L\) are bounded by fixed polynomials in \(M\).
+Under the hypothesis of \eqref{tr:signineq} the required strict
+bound then holds for all sufficiently large \(j\). Passing to the
+limit yields
+\[
+    (-1)^r N(x^2)
+     \ge -C\left(K^{r+1/2}\sum_a|\alpha_a|\sqrt{d_H(D_a)}
+                                  +M^{-1}\right)^2 .
+\]
+Each summand in the sum is at most \(\sqrt{\gamma}\), and
+\(M^{-1}\le\sqrt\gamma\). Since \(K=O_r(B)\), increasing
+\(c\) gives \eqref{tr:signineq}, without any loss in \(M\)
+in the conclusion.
+\end{proof}
+
+\begin{lemma}[Pullback]\label{tr:pullback}
+Suppose \(f:P\to P\) and an additive \(a:\mathcal X\to\mathcal X\)
+satisfy \(G_{f(p)}=G_p\circ a\), \(h_0(f(p))\le C h_0(p)\)
+and \(h(f(p))\le C h(p)\). Pullback induces a bounded algebra
+homomorphism on \(A\) with \(f^*[u]=[u\circ f]\). If on toric
+products of \(2r\) polytope classes this pullback multiplies the
+numerical functional by \(\lambda\), then \(N(f^*X)=\lambda N(X)\)
+for every \(X\).
+\end{lemma}
+\begin{proof}
+Pull back on the toric algebra by \(G\mapsto G\circ a\).
+For a rational \(L\ge\max(1,C)\), rescale each pulled-back divisor
+in \eqref{tr:atom} by \(1/L\). It has the original difference
+and size bounds. Thus the operator increases the size in
+\eqref{tr:gauge} by at most \(L\) in all surviving degrees,
+since \(k/e\le1\). Higher-degree terms remain of size zero.
+The strong and weak estimates preserve convexity, tameness and
+the approximation property \eqref{tr:near}, proving the asserted
+formula for the extension. The numerical identity follows by
+grading, linearity and density. If \(f\) is an involution, its
+extension is also one by the same density.
+\end{proof}

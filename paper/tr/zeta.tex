@@ -1,0 +1,374 @@
+\subsection{Cuspidal periods and the matrix operator}\label{tr:operator}
+
+Here we construct the analytic data used in the preceding calculation.
+We give the argument for the elementary kind of eigenfunction in the
+source. Let \(f:G\to\trC\) be continuous, bounded and left
+\(\Gamma\)-invariant, with zero constant terms on the unipotent
+radicals of the proper standard maximal parabolics. All these
+vanishings are required at every right translate. They hold for
+rational conjugates as well. Suppose \(f\ne0\). Let \(S\) be a finite
+set of finite places. Off \(S\), assume right
+\(K_v=\trG_r(\mathcal O_v)\)-invariance and the Hecke eigenvalues
+\[
+       q_v^{j(r-j)/2}\,e_j(\alpha_{v,1},\ldots,\alpha_{v,r})
+               \qquad(1\le j\le r)
+\]
+for the double coset of \(\trdiag(\varpi_v I_j,I_{r-j})\), with
+\(K_v\) of mass one. Symbols \(e_j\) denote elementary symmetric
+functions. We shall explicitly identify where we use the assertion
+\begin{equation}\label{tr:ram}
+           |\alpha_{v,i}|=1\qquad(v\notin S,\ 1\le i\le r).
+\end{equation}
+For arbitrary such forms this is a substantial input of the original
+project, the unramified Ramanujan theorem of its Gaussian model.
+No classical local bound will be used as if it implied
+\eqref{tr:ram}.
+
+\paragraph{Preparations on the cusp.}
+The central id\`eles at places off \(S\) act through scalars by
+the equation for \(j=r\), right invariance, and continuity.
+The scalars are nonzero and unitary, by boundedness applied to
+both positive and negative powers. This subgroup together with
+\(E^\times\) is dense in the centre, by weak approximation at the
+infinite places and \(S\). Evaluate at a point of nonvanishing
+and take limits to get a unitary central character. In particular
+\(f(\rho(u)g)=e^{itu}f(g)\) for some \(t\in\trR\). Replacing \(f\)
+by \(v^{-it}f\) changes \(\alpha_{v,i}\) to \(q_v^{it}\alpha_{v,i}\).
+It translates the argument of the partial product by \(-it\).
+We may therefore impose \(t=0\) when constructing periods from a
+zero.
+
+The unramified Ramanujan bound for irreducible
+unitary cuspidal representations implies \eqref{tr:ram}
+also for the present eigenfunction. Indeed it is square integrable
+modulo the centre by boundedness and finite volume. Project to a
+nonzero component of its discrete cuspidal decomposition with this
+central character \cite{std:MW}. The projection intertwines
+right translation and hence all the compact averages and
+double coset operators. At each place off \(S\) the resulting
+nonzero vector is therefore spherical with the given eigenvalues.
+These determine the multiset of Satake roots.
+
+We recall a convenient version of reduction theory, in all ranks
+\(k\). Take the norms of a matrix and its inverse in the standard
+local coordinates, using operator norms with the ordinary absolute
+value at the complex places. Write \(H_0\ge1\) for the product over
+the places of the maximum of these two norms and one, counting
+complex places twice. Thus \(H_0(xy)\le H_0(x)H_0(y)\), with
+\(H_0(x^{-1})=H_0(x)\). For \(x\in G_k\) put
+\[
+  x^\circ=\rho_k(-\log v_k(x))x,\qquad
+  H(x)=\inf_{\delta\in\trG_k(E)} H_0(\delta x^\circ),\qquad
+  \rho_k(u)_\infty=e^{u/(kd)}I_k .
+\]
+Take the finite part of \(\rho_k\) to be the identity.
+In particular \(H(x)\le H(xy) H_0(y)^C\) for a constant depending
+only on the rank and field, by the determinant bound. We can use
+a measurable set of representatives of
+\(\trG_k(E)\backslash G_k^1\) with finite Haar volume, bounded
+finite components and inverses, and
+\begin{equation}\label{tr:reduction}
+               R(\gamma)\le C H(\gamma)^C .
+\end{equation}
+For the details of the reduction used here, the classical Siegel set
+theorem for \(\trG_k\) suffices \cite{std:MW}. Write a representative
+as \(u a c\), where \(u\) is upper unitriangular in a fixed compact,
+\(c\) ranges through a compact set, and the \(a_i\) are positive
+scalars at infinity, one at finite places, with
+\(\prod a_i=1,\ a_i/a_{i+1}\ge c_0>0\). A Borel choice inside this
+set is possible by countability of the rational group and local
+sections for its discrete action. The last row has adelic product
+of lengths \(O(a_k^d)\). This bounds from above the infimum of
+products of lengths of nonzero rational row vectors times
+\(\gamma\). On the other hand, that infimum is at least
+\(H_0(\delta\gamma)^{-1}\) for every rational \(\delta\), by the
+product formula on a nonzero coordinate. Thus \(a_k^{-1}\) is
+polynomially bounded by \(H(\gamma)\). All \(a_i^{\pm1}\) are
+polynomially bounded by \(a_k^{-1}\), giving \eqref{tr:reduction}.
+
+A bounded continuous cusp function can be smoothed by right
+convolution with a compactly supported smooth kernel at infinity
+and at \(S\), leaving the Hecke equations unchanged. An approximate
+identity preserves nonvanishing at a given point for sufficiently
+small support. The new function is invariant by a compact open group
+at the finite places, and each of its right Lie derivatives is
+bounded, by differentiating the kernel. For such a function
+\begin{equation}\label{tr:rapid}
+              |f(x)|\le C_N H(x)^{-N}\qquad(N\ge0).
+\end{equation}
+Here is a direct proof. By central unitarity and the Siegel set
+description, it suffices to gain every negative power of
+\(A=\max_i(a_i/a_{i+1})\) when \(A>1\).
+Take an index \(i\) realizing the maximum and the radical
+\(U\simeq M_{i,k-i}\) of the corresponding parabolic. The function
+\(y\mapsto f(U(y)uac)\) on \(U(E)\backslash U(\trA_E)\)
+has mean zero. It is invariant under a fixed open lattice at the
+finite places, since the finite parts of \(uac\) lie in a fixed
+compact set. After quotienting by that lattice one has a real
+torus, by additive approximation. A derivative along an infinite
+coordinate of \(y\) acts by a right derivative conjugated by
+\((uac)^{-1}\). Conjugating by \(u^{-1}\) stays in the upper
+right block with bounded coefficients. Conjugating next by
+\(a^{-1}\) costs \(O(A^{-1})\) on that block, and finally \(c^{-1}\)
+has bounded adjoint action. Derivatives of order \(j\) on the
+torus thus have sup norm \(O_j(A^{-j})\). By integration by parts
+in a coordinate of largest frequency, each nonzero Fourier
+coefficient is \(O_j(A^{-j}\|\lambda\|^{-j})\).
+Take \(j\) arbitrarily large and sum. Since \(H(uac)\) is
+polynomially bounded in \(1+A\), this proves \eqref{tr:rapid}.
+
+In what follows a rapidly decreasing cusp function means one
+satisfying \eqref{tr:rapid} in addition to continuity, boundedness,
+automorphy and vanishing of constant terms. Define
+\(f^\vee(g)=f(g^\vee)\) with \(g^\vee=g^{-t}\). It is again a
+cusp function, and satisfies the same bounds since inverse transpose
+preserves our height. At the spherical places the Satake multiset
+of \(f^\vee\) is \(\{\alpha_{v,i}^{-1}\}\). Indeed inverse
+transpose sends the \(j\)-th coset to a central inverse uniformizer
+times the \((r-j)\)-th coset.
+
+\paragraph{Unfolding.}
+Use the decomposition \(dg=du\,d\gamma\) for
+\(g=\rho(u)\gamma,\ \gamma\in G^1\). All multiplicative Haar
+measures are fixed compatibly, taking mass one on almost all
+maximal compact subgroups. Write \([\gamma]\) for integration on
+\(\Gamma\backslash G^1\), with the quotient measure, and put
+\[
+   P_{F,f}(u)=\int_{[\gamma]}
+      \Theta_F(\rho(u)\gamma) f(\rho(u)\gamma)\,d\gamma .
+\]
+Here \(F\) is a square test, and \(f\) is rapidly decreasing.
+When \(f\) is invariant by \(\rho\), this is exactly the period
+in \eqref{tr:moment} with \(\mu\) the measure \(f(\gamma)d\gamma\)
+on our representatives. In view of \eqref{tr:reduction} and
+\eqref{tr:rapid}, all its required height moments are finite.
+
+Use the Fourier transform \(\widetilde F\) with entrywise pairing
+\(\sum_{ij}\ell(X_{ij}Y_{ij})\), so that applying the transform
+twice gives \(F(-X)\). In tracing the proofs one can switch from
+the trace character to this character. Their ratio of arguments is
+multiplication by an element of \(E^\times\), since the trace form
+is nondegenerate. This change preserves the global measure and
+permutes rational summation variables. Poisson summation gives
+\begin{equation}\label{tr:poisson}
+   \Theta_F(g)=v_k(g)^{-r}\Theta_{\widetilde F}(g^\vee)
+                \qquad(F\text{ of width }k).
+\end{equation}
+
+\begin{lemma}\label{tr:thetaop}
+The periods \(P_{F,f}\) satisfy \eqref{tr:periodbound}, uniformly
+for families with uniform constants in \eqref{tr:rapid}. Their
+Mellin integrals are entire and equal, for \(\trre w>r\), to
+\[
+              \int_G v(x)^w F(x) f(x)\,dx .
+\]
+For every \(w\) the continuation equals
+\begin{equation}\label{tr:kernelop}
+  \int_G v(x)^w k_F(x) f(x)\,dx,\quad
+  k_F(x)=
+  \begin{cases}
+        F(x),&v(x)\ge1,\\
+        v(x)^{-r}\widetilde F(x^\vee),&v(x)<1 .
+  \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+All sums on a determinant slice are absolutely integrable against
+\(|f|\) by the lattice estimate in the proof of
+Proposition~\ref{tr:momentclasses} and \eqref{tr:reduction}.
+The contribution of rank-deficient matrices vanishes. For a fixed
+rational matrix of rank \(b\) with \(0<b<r\), unfold its right
+orbit to the quotient by its pointwise row stabilizer. In a rational
+basis the rows span the first \(b\) coordinate rows. The stabilizer
+consists of matrices with upper blocks \((I_b,0)\) and arbitrary
+lower blocks with invertible diagonal block. Its unipotent radical
+is that of a proper maximal parabolic. The test is invariant under
+that radical acting on the left of the integration variable.
+Integrate first over the radical modulo its rational points to get
+zero. This disintegration may be made on the quotient by the
+radical and the rational diagonal block, because conjugation by that
+block preserves the volume by the product formula.
+
+For precision, the constant summand is orthogonal to a cusp function
+on each slice. One elementary verification uses unfolding over
+nonzero rational rows. Choose a nonnegative Schwartz test on
+\(\trA_E^r\) with positive integral. The sum of its values on
+nonzero rows times \(t\gamma\), where \(t>0\) scales at infinity,
+pairs to zero by the preceding stabilizer argument with \(b=1\).
+Multiply by \(t^{rd}\) and let \(t\downarrow0\). Poisson summation
+gives the integral of the test as limit, since the nonzero dual
+rows now go to infinity. The rescaled expression is dominated by
+a fixed polynomial in \(R(\gamma)\), by the same dual lattice
+bound for \(t\le1\). This proves orthogonality by dominated
+convergence. It is here that \(r\ge2\) is needed.
+
+For \(u\ge0\) every remaining term has a nonzero rational index
+\(T\in (D M)^{-1}\trZ^{n\times r}\) in rational coordinates, with
+\(D\) fixed and \(M\) the level of \(F\). Summing the bound
+\[
+    p_b(F) M^{-b}\,C_b e^{-bu/n}
+                      R(\gamma)^b\|T\|^{-b},\qquad b>nr ,
+\]
+gives \(O_b(p_b(F)e^{-bu/n}R(\gamma)^b)\).
+For \(u<0\) use \eqref{tr:poisson} with \(f^\vee\).
+The Fourier transform preserves the level bound and its order
+\(b\) gauge is bounded by \(C_b p_{b'}(F)\) for some \(b'\).
+Indeed the finite transform costs at most \(M^{nr}\) by volume,
+and at infinity multiply by monomials and integrate by parts,
+retaining a decay exponent \(>nr\) in the resulting integrals.
+This proves the bounds on the period.
+
+For an ordinary test, \(\int_G v(x)^\sigma |F(x)|\,dx\) is finite
+for \(\sigma>r\). At a good finite place this follows by summing
+over sublattices of \(\mathcal O_v^r\), giving
+\(\prod_{i=0}^{r-1}(1-q_v^{i-\sigma})^{-1}\) by triangular
+normal form. At the remaining finite places enlarge the support to
+a scalar multiple of the integral matrices. At infinity use the
+additive matrix measure times \(v_\infty(x)^{-r}\).
+Unfolding the full rank terms now gives the claimed integral.
+Alternatively unfold on \(u\ge0\) only, and use
+\eqref{tr:poisson} before unfolding on \(u<0\).
+This gives \eqref{tr:kernelop}. The two integrals there converge
+absolutely for every \(w\), since only large determinants occur
+after changing \(x\) to \(x^\vee\) on the second half. This proof
+also works with arbitrarily many factors of \(\log v(x)\).
+\end{proof}
+
+Define the operator
+\[
+        \trT_F(w)f(g)=\int_G v(x)^w k_F(x) f(gx)\,dx .
+\]
+The formula defines an entire family on bounded continuous cusp
+functions. Its values are again bounded continuous cusp functions,
+since right translates preserve constant term vanishing and the
+radical quotients are compact. Rapid decrease, when present, is
+preserved, uniformly on compact \(w\)-sets and on compact
+translates of a fixed test. Indeed the loss in \eqref{tr:rapid}
+under \(g\mapsto gx\) is polynomial in \(H_0(x)\). For
+\(v(x)\ge1\), on the finite support of \(F\), \(H_0(x)\) is
+polynomially bounded in \(1+\|x_\infty\|\). The finite entries
+are bounded in a fixed adelic box. In the adjugate formula the
+product of all the inverse determinant factors greater than one
+is bounded by the product of the direct determinant factors greater
+than one, by \(v(x)\ge1\). The latter product has the asserted
+polynomial bound. Apply the argument to \(x^\vee\) on the other
+half. This proves the claim using \eqref{tr:kernelop} with a
+Schwartz majorant.
+
+For \(\trre w>r\) the operator can be computed with \(F\) in
+place of \(k_F\). First take rapidly decreasing \(f\).
+At \(g=1\) this is Lemma~\ref{tr:thetaop}. At general \(g\),
+apply the same argument on determinant slices to
+\(F(g^{-1}X)\) and split the two tails at \(v(X)=v(g)\).
+After changing \(X=gx\), the Fourier identity
+\(\widetilde{F(g^{-1}\cdot)}(Y)=v(g)^r\widetilde F(g^tY)\)
+gives precisely the asserted kernel. For bounded continuous \(f\)
+pass to the limit from smooth convolutions by an approximate
+identity as above. For this passage one may smooth at all finite
+places, without preserving Hecke data. These approximants have the
+same unitary central character when \(f\) has one. More generally
+their right derivatives are uniformly bounded in the central
+variable, so the torus argument proving \eqref{tr:rapid} works also
+without a central character. Dominated convergence uses the common
+sup norm bound. Consequently for every \(w\),
+\begin{align}
+ \trT_{F(h\cdot)}(w)f(g)&=v(h)^{-w}\trT_F(w)f(gh^{-1}),
+                                 \label{tr:slideop}\\
+ \trT_F(w)f(g)&=\trT_{\widetilde F}(r-w)f^\vee(g^\vee).
+                                 \label{tr:dualop}
+\end{align}
+The first identity holds in the half-plane of absolute convergence.
+For the second, change \(x\) to \(x^\vee\) in the kernel and use
+\(f(-y)=f(y)\). Haar measure is preserved by the involution since
+its square is the identity. The slice \(v=1\) has Haar measure
+zero.
+
+\paragraph{The Euler factorization.}
+Call a test ordinary outside \(S\) if it is a product of the
+standard integral-matrix indicators there with a test on the
+remaining places. Put
+\[
+\begin{split}
+  D_v(w,\alpha)&=\prod_i
+      (1-\alpha_{v,i}q_v^{(r-1)/2-w}),\qquad
+      \trL^S(w)=\prod_{v\notin S}D_v(w,\alpha)^{-1},\\
+  G(S)&=\{x\in G:x_v\in K_v\ (v\notin S)\},\\
+  B_S(F,w)f(g)&=\int_{G(S)}v(x)^w F(x) f(gx)\,dx .
+\end{split}
+\]
+Use \eqref{tr:ram} for absolute local uniform convergence and
+nonvanishing of the product on \(\trre w>(r+1)/2\). We have
+\begin{equation}\label{tr:unr}
+       \trT_F(w)f(g)=\trL^S(w)B_S(F,w)f(g)
+             \qquad(\trre w>r)
+\end{equation}
+for tests ordinary outside \(S\). We include the elementary local
+inversion behind the formula, as it will give a useful operation
+on the support of \(F\).
+
+Fix one finite place with residue field of size \(q\), write
+\(O\) for its ring of integers and \(\varpi\) for a uniformizer,
+and take all lattices \(\varpi O^r\subset\Lambda\subset O^r\).
+Write \(h_\Lambda O^r=\Lambda,\ j=\dim(O^r/\Lambda)\), and
+\(c_\Lambda=(-1)^j q^{j(j-1)/2}\).
+For \(F_0=1_{M_r(O)}\) we have on all matrices
+\begin{equation}\label{tr:mobius}
+          1_{\trG_r(O)}(X)
+        =\sum_\Lambda c_\Lambda F_0(h_\Lambda^{-1}X).
+\end{equation}
+For integral \(X\), sum over subspaces containing its image modulo
+\(\varpi\). If the image has codimension \(b\), the sum is
+\(\prod_{i=0}^{b-1}(1-q^i)\), by expanding
+\(\prod_{i=0}^{b-1}(1-q^it)\) at \(t=1\).
+The coefficient of \(t^j\) is \(c_\Lambda\) times the number of
+codimension \(j\) subspaces of a \(b\)-space, by the recursion
+obtained by intersection with a fixed hyperplane. All terms are
+zero on nonintegral \(X\).
+On integrating the right side, the substitution \(X=h_\Lambda Y\)
+introduces \(q^{-jw}\). In the convolution acting on \(f\), sum
+first over integral \(Y\in\trG_r(E_v)\). This convolution is
+spherical, hence acts by a scalar on a simultaneous spherical
+eigenfunction, by the Satake isomorphism, or by the elementary
+Hecke algebra argument below. Summing the translates \(h_\Lambda\)
+at fixed \(j\) acts by the \(j\)-th eigenvalue. The total multiplier
+of this scalar is therefore
+\[
+    \sum_{j=0}^r(-1)^j q^{j(j-1)/2-jw+j(r-j)/2}
+                     e_j(\alpha_v)=D_v(w,\alpha).
+\]
+The left side of \eqref{tr:mobius} acts by the identity. This gives
+the local integral. To see directly that only the stated Hecke
+equations are needed, fix a determinant valuation \(l\ge0\).
+Integral double cosets of that valuation are indexed by partitions
+\(\lambda\) of \(l\) with at most \(r\) parts. Convolve the elementary
+cosets of indices equal to the column lengths of \(\lambda\).
+The resulting product contains the diagonal coset \(\lambda\) with
+positive coefficient by multiplying aligned diagonal matrices.
+All other partitions occurring are strictly dominated by \(\lambda\),
+since the minimum valuation of the minors of each size is
+superadditive under multiplication by Cauchy--Binet. Induction in
+dominance expresses each integral coset as a polynomial in the
+elementary ones. The absolutely convergent weighted sum retains the
+scalar action. Finally apply this calculation at finitely many
+places and exhaust the others, using the absolute integrability
+from Lemma~\ref{tr:thetaop}. This proves \eqref{tr:unr}.
+
+A test ordinary outside \(S\) will be called narrow if its support
+on \(G(S)\) is contained in a compact subset of \(G(S)\).
+For each \(z\in\trC\) and \(g\) with \(f(g)\ne0\) choose such a
+test with \(B_S(F,z)f(g)\ne0\). Use a nonnegative bump around
+one on the remaining places, supported in invertible matrices,
+with positive value at one. By right invariance outside \(S\)
+the real part of \(v(x)^z f(gx)/f(g)\) is positive throughout the
+relevant support when the bump is sufficiently small. Hence
+\(\trT_F(w)f(g)/B_S(F,w)f(g)\) gives a holomorphic continuation
+near \(z\), since the denominator is entire and nonzero there.
+The quotients for any two choices agree as meromorphic functions
+by \eqref{tr:unr}. Thus \(\trL^S\) extends to an entire function,
+and \eqref{tr:unr} holds everywhere for narrow tests.
+For \(T\supset S\) one has
+\begin{equation}\label{tr:enlarge}
+       \trL^T=\trL^S\prod_{v\in T\setminus S}D_v(\cdot,\alpha) .
+\end{equation}
+Under \eqref{tr:ram} this preserves the order of every zero with
+\(\trre w>(r-1)/2\).

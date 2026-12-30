@@ -1,0 +1,239 @@
+\subsection{Lifting the coefficients}\label{sr:lift}
+
+Let \(M_E\mid M\), \(M\ge2\), and fix an admissible \(\Psi\)
+of level \(M\) in width \(k\). Let \(\mathcal B_\Psi\) be the
+finite-dimensional span of its archimedean slices. This space
+contains all the slices in \eqref{sr:pull}. Every member satisfies
+the archimedean hypothesis of Proposition~\ref{sr:rapidW}.
+We first treat all jump polynomials together.
+
+\begin{proposition}\label{sr:solves}
+The following data are realizable to all orders in degree \(k\),
+with the support property of Lemma~\ref{tr:orderconsequences}(ii).
+In a single Banach space \(B\) with injection \(i:B\hookrightarrow A\)
+there are linear operators, one triple per \(j,U\),
+\[
+      G_U:\mathcal B_\Psi\longrightarrow\srS(\srR^{nk},B),
+          \qquad L_U,L'_U:\srJ\longrightarrow B .
+\]
+Their dependence on \(j\) is understood.
+The last two operators have norms polynomial in
+\(H=\max(2,H_U,q^{|j|})\), with \(iL_U=\sigma_U\),
+\(iL'_U=\sigma'_U\).
+For every \(\Phi\in\mathcal B_\Psi\) and every finite test \(h\),
+\begin{equation}\label{sr:solvesformula}
+    i\sum_{t\in\srQ^{nk}} h(t_f)(G_U\Phi)(t)
+                                 =\srW_U(\Phi h).
+\end{equation}
+For each fixed \(\Phi\), \(G_U\Phi\) and its ordinary real Fourier
+transform are rapid in \(w_U^+,w_U^-\), respectively, at height \(H\).
+\end{proposition}
+\begin{proof}
+We spell out how to retain cancellations in lifting the
+series \eqref{sr:expansion}. The set of indices \(j,U\) at
+height \(H\) is counted by the atlas estimate and geometric
+growth of \(q^{|j|}\). Choose a basis of \(\mathcal B_\Psi\)
+from the slices. Add to the indices a basis element \(\Phi\),
+a multiple \(l\) of \(M\), a residue \(u\in\Lambda_l\)
+and a choice of probe, giving a counted set at height
+\(R_0=Hl\) since the residue count is \(l^{2nk}\).
+Write \(p\) for this combined index and \(Y_p\) for its
+value in Proposition~\ref{sr:rapidW}. For one basis element
+write
+\[
+        Y_p=\sum_{\rho} c_\rho X_{\rho,p}
+\]
+by \eqref{sr:expansion}, where \(X_{\rho,p}\) uses the
+separated archimedean function and the chosen finite probe.
+Use the finite union of the following data in
+Lemma~\ref{tr:allorders}.
+\begin{enumerate}[label=(\roman*)]
+\item The two families of jet operators \(\sigma_U,\sigma'_U\)
+at height \(H\).
+\item The individual \(X_{\rho,p}\) at height \(h_\rho R_0\).
+\item The partial sums
+\(Y_p^0=\sum_{h_\rho\le R_0}c_\rho X_{\rho,p}\) at height
+\(R_0\).
+\end{enumerate}
+The last family is essential because the bound for \(Y_p\)
+can be much smaller than a bound for the absolute sum of its
+parts.
+
+To verify the hypotheses on the jet operators, the product of
+\(J_{U,j}\) with the evaluation of a jet of norm \(\le1\)
+is the integral of the jumping weight multiplied by that jet
+evaluated at the matrix coordinate in the chart. This uses
+constancy of the matrix coordinate through the passage.
+Its real and imaginary parts are exceptional total divisors
+since the label has two bounded derivatives. All the other
+factors are either \(z\) or cuts \(X_{U,b}\) equal on the patch
+to exact Hodge cuts with test \(f_*\) and index \(\bar b_U\).
+They have the required polynomial bounds by \eqref{sr:locals}.
+In \(\sigma'_U\) the extra \(z\) compensates for having one fewer
+cut. At \(k=1\) this operator is zero. Thus both operators on the
+unit ball are sums of terms \eqref{tr:explicitterm} of degree \(k\).
+
+For (ii) use \eqref{sr:Wagain}. The jets there have polynomial
+norm by Lemma~\ref{sr:spreadbound}, summation over the
+\(l^{2nk}\) finite cells and packing, applied to the separated
+tests. The preceding verification works on each sheet.
+For a polynomial summand the jump with its column test is an
+exceptional half divisor, and each remaining half divisor
+agrees with its exact cut on the patch of that sheet. One
+takes real and imaginary parts of column tests before forming
+these terms. The bounds are uniform by Lemma~\ref{sr:tensor},
+and the number of sheets is polynomial in \(l\).
+Every exceptional factor just used vanishes unless the chain
+meets a ball of polynomial height in a window of polynomial
+size. By the change of window bound this puts the chain in
+\(\Omega(R^C)\) at the indicated height \(R\), for one common
+\(C\). For (iii) all the heights in (ii) are \(\le R_0^2\),
+the number of terms is polynomial and the \(c_\rho\) are bounded.
+This also proves the required support assertion after the final
+truncation in Lemma~\ref{tr:allorders}.
+
+In the resulting space denote lifts by a tilde. The series
+\[
+      \widetilde Y_p=
+        \widetilde Y_p^0+
+                \sum_{h_\rho>R_0}c_\rho\widetilde X_{\rho,p}
+\]
+converges in norm and gives \(i\widetilde Y_p=Y_p\).
+The tail is negligible in \(R_0\) in the Banach norm since
+\(\|\widetilde X_{\rho,p}\|\) grows at most polynomially
+in \(h_\rho R_0\), the \(c_\rho\) decay to every order and
+\(h_\rho\) is counted. Its image is also negligible since
+\(\|ib\|\ll\|b\|_B^\alpha\) by continuity and homogeneity.
+Thus for some negligible \(\eta_p\ge0\),
+\[
+ \|\widetilde Y_p\|_B
+    \le R_0^{C_3}(\|Y_p\|+\eta_p)^\theta+\eta_p,
+                          \qquad \theta>0 .
+\]
+The infimum weights on residues are bounded by a polynomial
+in \(R_0\), by taking centred representatives. The last
+inequality therefore preserves the rapidity of
+Proposition~\ref{sr:rapidW}, with a possible change in its
+height exponent. This exponent may depend on the realization.
+
+All linear relations among the two types of probe values at
+all levels lift by injectivity of \(i\), including the
+compatibilities \eqref{sr:split}. For each basis element,
+the lifted values consequently define a linear functional
+on all finite tests with values in \(B\). Apply
+Lemma~\ref{sr:converse} along powers of \(M\). It produces a
+Schwartz function with the asserted estimates. The same
+function works at any level \(l\) divisible by \(M\).
+Indeed apply the lemma again using powers of \(l\).
+For a level \(M^a\) the corresponding probes are finite
+sums at level \(l^a\), so the second function agrees with
+the first by uniqueness on the powers of \(M\).
+This proves \eqref{sr:solvesformula} for all finite tests.
+Extend linearly on the chosen basis.
+\end{proof}
+
+For a \emph{single restricted polynomial} and a fixed chart
+one obtains \eqref{sr:solvesformula} in some Banach space
+without the all-orders assertion. Indeed in this case lift
+the \(Y_p\) directly. For clarity, in the proof of
+Lemma~\ref{tr:allorders} ignore the approximation requirement,
+use \(V=\srC,\ T_p(c)=cY_p\), and for \(\|Y_p\|\ne0\)
+divide each map by \((R_0^D\|Y_p\|)^{1/\alpha}\)
+with \(\sum_p R_0^{-D}<\infty\). The same quotient construction
+gives lifts with norms at most \((R_0^D\|Y_p\|)^{1/\alpha}\),
+hence with rapidity. The Poisson argument applies verbatim.
+
+
+\paragraph{The two families of ordinary tests.}
+Use the maps of Proposition~\ref{sr:solves} on the real slices
+at each finite argument. Define
+\begin{equation}\label{sr:FQ}
+  \begin{aligned}
+     F^0_{j,U}&=G_U\Pi_U\Psi,
+       &F_{j,U}&=\operatorname{st}_U F^0_{j,U},\\
+     Q^0_{j,U}&=L'_U S_U\Pi_U\Psi,
+       &Q_{j,U}&=\operatorname{st}_U Q^0_{j,U}.
+  \end{aligned}
+\end{equation}
+In the second line the operator on jets acts pointwise.
+The left tests have level dividing \(M\) and the right ones
+level dividing \(M_E M\). For the restricted case use just
+the first line. By a superscript on \(F^0,Q^0\) in this
+display we mean the functions before straightening.
+
+\begin{corollary}\label{sr:finite}
+For each pair \(j,U\), the image \(i\Theta_{F_{j,U}}(\gamma)\)
+equals \(\mathcal M_U(\Psi,\gamma)\) for finite \(\gamma\),
+also in the restricted case. In the jump case
+\begin{equation}\label{sr:Qlabel}
+  i\Theta_{Q_{j,U}}(\gamma)=
+       \mathcal N_U(\Psi,\gamma)/d
+       =d^{-1}Z[\lambda_U(\Psi,\gamma)J_{U,j}]p_{k-1}(U,j)
+\end{equation}
+for every \(\gamma\), and \eqref{tr:flux} holds for \(k=r\).
+\end{corollary}
+\begin{proof}
+The first assertion follows by \eqref{sr:stcommute} with
+\(S=G_U\), \eqref{sr:solvesformula} on the finitely many
+slices of the resulting test, and \eqref{sr:spinW}.
+For the second apply \(L'_U\) to the theta series of jets,
+using continuity to pass through the sum.
+
+We recall a useful uniqueness statement. Two continuous
+left \(\srGL_k(E)\)-invariant functions agreeing on the
+matrices with trivial component at infinity agree everywhere.
+Indeed \(\srGL_k(E)\) projects densely to the archimedean
+group by approximation of entries in an \(E/\srQ\) basis,
+and arbitrary finite components can be supplied by the second
+factor of \(\delta\gamma_f\). This applies to functions valued
+in \(A\). In particular the images just constructed are
+independent of all Banach space choices.
+
+For \eqref{tr:flux} let \(X,w,Y\) be as in that assertion.
+It suffices by uniqueness and \eqref{sr:finiteM} to show
+\(X\srV_V(\Xi)=0\) on every sheet \(V\) for all tests
+at its level. By continuity take a pure product and use
+the decomposition from the proof of Proposition~\ref{sr:refine},
+writing a summand as \([E_V]u-[F_V]x\).
+Both \(E_V,F_V\prec U\), as \(\tau_V\le\tau_U\).
+Thus after multiplication by \(X\) this becomes
+\[
+        YZ\big([w_U E_V]u-[w_U F_V]x\big).
+\]
+The labelled divisors are still supported by \(V\), by their
+tameness on \(U\) and the boundedness of \(w\).
+Use \eqref{sr:slant} with \(c=Z\) on \(V\).
+The slope product times \(E_V\) equals \(F_V\) on the
+sharp part. The resulting difference is killed by \(Z\),
+as claimed.
+\end{proof}
+
+Call \((j,U)\) active if some fixed chain meets the chart
+at a time when its chart weight and rise
+\(\chi_{j+1}-\chi_j\) are both nonzero. The same property
+on a sheet implies it on \(U\). Hence for an inactive pair
+all the jump divisors in \eqref{sr:Wagain} vanish.
+Injectivity and uniqueness in Lemma~\ref{sr:converse}
+then show \(G_U=0\), and \(L'_U=0\) is immediate.
+For active pairs both indices \(j,j+1\) are adapted, so
+\(q^{|j|}\) is polynomial in \(H_U\) at fixed level.
+The bounds for \eqref{sr:FQ}, before straightening, are
+therefore
+\begin{equation}\label{sr:decay}
+ \|\Xi_{j,U}(x,y)\|\ll_N H_U^{C_4} w_U^+(x)^{-N},
+ \qquad
+ \|\widehat\Xi_{j,U}(x,y)\|\ll_N H_U^{C_4} w_U^-(x)^{-N},
+\end{equation}
+where \(\Xi=F^0\) or \(Q^0\), \(y\) is finite and the exponent
+\(C_4\) is common to all orders in each realization.
+For \(Q^0\) use Lemma~\ref{sr:spreadbound}. For the Fourier
+bound in either case take the finite transform, a fixed
+finite sum of transformed archimedean slices.
+
+On an unclean chart we have the further identity
+\begin{equation}\label{sr:unclean}
+                 G_U\Phi=L_U S_U\Phi .
+\end{equation}
+Indeed in \eqref{sr:Wagain} there are no sheets. The right
+side of \eqref{sr:unclean} thus satisfies
+\eqref{sr:solvesformula}, and uniqueness again applies.

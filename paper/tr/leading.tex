@@ -1,0 +1,135 @@
+\subsection{Two tests with prescribed leading coefficients}\label{tr:leading}
+
+We next ensure that leading derivatives do not vanish identically
+after imposing the support conditions of
+Definition~\ref{tr:admissible}. Imposing a condition in the original
+and the Fourier variables at the same place is important. Two
+operations on opposite sides of the matrix commute, and one can
+compute the cost of both exactly.
+
+\begin{lemma}[Two local cuts]\label{tr:twocuts}
+Let \(F\) be a square test, with \(F,\widetilde F\) ordinary
+outside \(T\supset S\). Given any finite \(V\) disjoint from
+\(T\), there is a test \(F_V\) obtained by finite linear
+combinations of translates at \(V\), such that \(F_V\) and
+\(\widetilde{F_V}\) vanish on matrices singular at any member of
+\(V\), and
+\begin{equation}\label{tr:cutformula}
+  \trT_{F_V}(w) f =
+        Q(w)\trT_F(w)f,\qquad
+  Q(w)=\prod_{v\in V}
+         D_v(w,\alpha)D_v(r-w,\alpha^{-1}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At \(v\notin T\) use the lattices and coefficients of
+\eqref{tr:mobius}, viewed as local data supported at \(v\). Put
+\[
+  R_v F(X)=\sum_\Lambda c_\Lambda F(X h_\Lambda^{-t}),\qquad
+  C_v F(X)=\sum_\Lambda c_\Lambda v(h_\Lambda)^r F(h_\Lambda^t X).
+\]
+Here \(v(h_\Lambda)\) means the global determinant norm of the
+element supported at this place.
+By transposing \eqref{tr:mobius}, \(R_v F\) replaces the integral
+matrix indicator by the compact group indicator. Thus
+\(\trT_{R_vF}(w) f=D_v(w,\alpha)\trT_F(w)f\)
+by local factorization and continuation. By Fourier covariance,
+\[
+        \widetilde{C_v F}(Y)=
+                \sum_\Lambda c_\Lambda\widetilde F(h_\Lambda^{-1}Y),
+\]
+so \(C_v\) cuts the Fourier transform in the same way. By
+\eqref{tr:dualop} its multiplier is \(D_v(r-w,\alpha^{-1})\).
+The two operators commute on tests, and left translates preserve
+singularity in the direct variable, while the Fourier transforms
+of right translates preserve singularity in the dual variable.
+Hence \(C_v R_v F\) has both desired supports. Compute its operator
+by expanding \(C_v\) into left translates of \(R_v F\) and using
+\eqref{tr:slideop} to pull out their common multiplier
+\(D_v(w,\alpha)\). The remaining expression is the operator for
+\(C_v F\), which has the second multiplier. These operations do not
+change ordinariness at the remaining places of \(V\), so iteration
+proves the formula.
+\end{proof}
+
+\begin{proposition}\label{tr:twotests}
+Assume \eqref{tr:ram}. A zero \(z\) of \(\trL^S\) with
+\[
+                 r/2<\trre z<(r+1)/2
+\]
+gives two periods as in \eqref{tr:moment}, with the same parameter
+\(s\) in \eqref{tr:strip}, \(\trre s=r-\trre z\), and the same
+integer \(m\), the order of the zero. All ordinary square tests
+have vanishing moments of orders \(<m\) for both periods.
+For every two sufficiently large distinct rational primes one can
+choose admissible tests \(\Psi,\Psi'\) for which \(W(1)\ne0\) and
+\eqref{tr:duality} holds.
+\end{proposition}
+\begin{proof}
+By the central twist above we can assume \(f\) invariant by
+\(\rho\), writing \(z\) for the corresponding translated zero.
+Take \(s=r-z\). Right translation by a point of nonvanishing,
+enlargement of \(S\) to include its noncompact finite components,
+and smoothing give a rapidly decreasing \(f\) with \(f(1)\ne0\).
+The eigenvalues at the remaining places are unchanged by these
+operations, and \eqref{tr:enlarge} preserves \(m\). We continue
+to write \(S,f,\trL^S\) for the resulting data.
+Let \(f_*(g)=\overline{f(g^\vee)}\).
+Its eigenvalues are given by the same Satake multiset, since
+\(\overline{\alpha_{v,i}^{-1}}=\alpha_{v,i}\).
+Use \(f^\vee\) and \(f_*^\vee\) on the determinant-one quotient
+for the two measures. Lemma~\ref{tr:thetaop} and
+Proposition~\ref{tr:divisibility} prove the moment assertions.
+
+Take \(F\) real, nonnegative and narrow at one, as in the proof
+that \(B_S(F,z)f(1)\ne0\). At \(S\) take indicators of sufficiently
+small principal congruence subgroups. Choose another narrow test
+\(F_*\), also ordinary outside \(S\), with
+\[
+       F_*(x)=v(x)^{-z-\bar z}\overline{F(x^\vee)}
+                           \qquad(x\in G(S)).
+\]
+Indeed the chosen finite subgroups are stable by inverse transpose
+and have determinant norm one. At infinity the displayed rule gives
+a smooth compactly supported function inside the invertible locus,
+extending by zero. Changing \(x\) to \(x^\vee\) yields
+\begin{equation}\label{tr:badpartner}
+       B_S(F_*,z) f_*(g^\vee)
+                  =\overline{ B_S(F,z) f(g)} .
+\end{equation}
+
+Take \(T\supset S\) large enough that both tests and both Fourier
+transforms are ordinary outside \(T\). Choose \(V\) consisting of
+all places over the two primes in the assertion, disjoint from
+\(T\). In \eqref{tr:cutformula}, \(Q(z)\ne0\), since both \(z\)
+and \(r-z\) have real part \(>(r-1)/2\) and \eqref{tr:ram}
+holds. Set
+\[
+       c=\bigl((-1)^m (\trL^S)^{(m)}(z)Q(z)\bigr)^{-1},\qquad
+      \widetilde\Psi=cF_V,\qquad
+      \widetilde{\Psi'}=c(F_*)_V .
+\]
+The tests exist by Fourier inversion. Lemma~\ref{tr:twocuts}
+gives both finite support conditions. The archimedean supports
+of the transforms lie in compact subsets of the invertible
+matrices. There the columns times \(e_1,\ldots,e_d\) span
+\(\trR^n\) and compactness gives the uniform inequality in
+Definition~\ref{tr:admissible}.
+
+Finally, as entire functions of \(w\), we have
+\[
+  \trT_\Psi(w) f^\vee(h)=
+    c Q(r-w)\trL^S(r-w) B_S(F,r-w) f(h^\vee)
+\]
+by \eqref{tr:dualop}, \eqref{tr:cutformula} and narrowness.
+The \(m\)-th derivative at \(s\) is \(B_S(F,z)f(h^\vee)\). In
+the period defining \(W(g)\) the test is \(\Psi(g\,\cdot)\).
+By \eqref{tr:slideop} the derivative is therefore
+\[
+       W(g)=v(g)^{-s} B_S(F,z) f((g^{-1})^\vee),
+\]
+since all lower derivatives vanish. This is nonzero at one.
+The identical formula with \(F_*,f_*\), followed by
+\eqref{tr:badpartner}, gives
+\(W'(g^\vee)=v(g)^{s+\bar s}\overline{W(g)}\), as asserted.
+\end{proof}

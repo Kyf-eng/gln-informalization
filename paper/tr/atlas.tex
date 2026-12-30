@@ -1,0 +1,289 @@
+\section{Charts of marked lattices}\label{tr:atlas}
+
+We describe the coordinates used in \S\ref{tr:jump}, including
+the bounds needed for summation over charts. The main arithmetic
+point is that the rational action of \(E\) on a frame can be
+chosen once on a whole chart, including its more degenerate
+points. We use a congruence and a real estimate in combination.
+The congruence makes a difference of actions nilpotent. The real
+estimate controls its symmetric part and therefore the whole
+difference.
+
+\subsection{Frames and height}
+
+Write \(D,M\) for the denominator and modulus of a window as in
+the proof of Proposition~\ref{tr:recover}, \(L=DM\) and
+\(C=(\trZ/L\trZ)^n\). The cases \(D=M\) and \(D=1\) will be
+especially useful. A frame of rank \(j\) has the real coordinates
+\(x=(g,B,B')\) of Definition~\ref{tr:begins}(ii), now allowing
+\(B'=0\), and finite datum
+\[
+      T\subset C,\quad
+            c:(\trZ/L\trZ)^j\longrightarrow C/T
+\]
+with \(T\) a subgroup and \(c\) additive. Choose column lifts
+to write \(c\) as a matrix. A change \(\gamma\in\trG_j(\trZ)\)
+acts on the right by
+\begin{equation}\label{tr:turn}
+     (g,B,B',T,c)\gamma
+           =(g\gamma,\gamma^t B\gamma,B',T,c\gamma).
+\end{equation}
+A ball is a frame modulo these changes. At time \(t\in I_M\)
+a sharp chain gives the ball of its projected group, with
+\(B=B'=0\), real projection \(D^{-1}g\trZ^j\), torsion \(T\)
+and mark \(c\). A blurred chain gives the ball of its flow at \(t\),
+\(T=0\), with mark induced by \(l\bmod L\).
+For a test with real slices \(\phi_b\) on this window we have
+\begin{equation}\label{tr:ballsum}
+    m_{M,t}(\phi)=
+ \sum_{k\in\trZ^j}\sum_{a\in T} e^{-\pi B[k/D]}
+              \int\phi_{ck+a}(gk/D+u)\,d\gamma_{B'}(u).
+\end{equation}
+This follows from normalized Haar measure or \eqref{tr:flow}
+respectively. Write \(\mathfrak b_t\) for the ball and put
+\[
+       Q_x=B+g^t(1+B')^{-1}g,\qquad
+       \delta(\mathfrak b_t)=
+       \begin{cases}|T|(\det Q_x)^{-1/2}&j=n,\\
+                                 0&j<n.\end{cases}
+\]
+This is the density of the cuts. It agrees with
+\(\Delta_t\) of Lemma~\ref{tr:flipidentity} on sharp full
+intervals. In the blurred case \(Q_x\) decreases along the flow
+and the density increases. In the sharp case it increases by the
+index under full-rank inclusions.
+
+For \(R\ge1\) call a ball \(R\)-spaced if
+\(Q_x[k]\ge R^{-1}\) for every nonzero integral vector,
+and \(R\)-spanning if \(j=n\) and \(n\) independent integral
+vectors have \(Q_x[k]\le R\). Its blur is
+\(\|B'\|_{\rm op}\). For a full frame the shape bound \(R\)
+means
+\(R^{-1}1\le Q_x\le R1\). The height bound adds
+\(\|B'\|_{\rm op}\le R\). A ball satisfies such a bound if
+one frame does.
+
+\begin{lemma}\label{tr:heights}
+A shape bound \(R\) implies \(R\)-spacing and \(R\)-spanning.
+Conversely these two conditions imply the shape bound \(C_n R\).
+For full balls spacing gives \(\delta\ll_n L^n R^{n/2}\)
+and spanning gives \(\delta\ge R^{-n/2}\).
+On increasing the two window parameters to multiples
+\(D',M'\), the old and new shape bounds at corresponding times
+imply one another with losses polynomial in \(D'M'\), and
+the blur bound is unchanged.
+\end{lemma}
+\begin{proof}
+Use the successive minima \(\lambda_i\) for the norm
+\(Q_x^{1/2}\) on \(\trZ^n\). We have
+\[
+       \sqrt{\det Q_x}\le\prod_i\lambda_i
+                        \le C_n\sqrt{\det Q_x}.
+\]
+The first inequality follows from Hadamard's inequality applied
+to independent minimizing vectors and the second from Minkowski's
+second theorem. There is an integral basis \(b_i\) of lengths
+\(\ll_n\lambda_i\). Take a shortest primitive vector and pass to
+the orthogonal projection along it, where the \(i\)-th minimum
+is at most \(\lambda_{i+1}\). Lift a basis obtained inductively
+and reduce its components along the shortest vector to at most
+half its length. The rescaled vectors \(b_i/\lambda_i\) have
+bounded length and determinant bounded below in this metric.
+Thus for all \(u\in\trR^n\)
+\[
+          Q_x\left[\sum u_i b_i\right]\asymp_n
+                                     \sum \lambda_i^2 u_i^2 .
+\]
+This proves the shape assertions and the density bounds using
+\(1\le|T|\le L^n\).
+
+In the sharp case the real lattice of the old window is contained
+in the real lattice of the new, and multiplication by \(D'/D\)
+carries the latter into the former, by the definition of the
+finite support window. Multiplying these real lattices by \(D,D'\),
+respectively, gives the lattices for the shape bounds. This
+compares the minima with losses at most \(D'/D\) in length.
+For a blurred chain the same real frame works in both windows
+by Lemma~\ref{tr:clock}.
+\end{proof}
+
+Define \(\Omega_{D,M}(R)\) as the set of chains whose ball has
+height at most \(R\) at some time of \(I_M\). Define the stay
+\(E_{D,M}(R)\) as the length of the set of all such times.
+We use \(\Omega(R)\) when the window is fixed. For each chain
+these time sets are measurable by \eqref{tr:turn}, continuity
+in a blurred frame and piecewise constancy of the sharp full
+lattices. They have finite length. In the sharp case any full
+lattice persists throughout an interval of positive length once
+it appears. Indeed all subsequent groups up to a slightly later
+time have finite index over it, and use right continuity.
+The interval is of the form \([a,b)\subset I_M\), allowing
+\(b=\sup I_M\). The lower end is finite by the early exclusion
+of nonzero atoms in a bounded window, as in Lemma~\ref{tr:clock}.
+The upper end is finite, since otherwise all parameters would
+be atomic and the union of the groups would be dense in \(X\),
+by testing the upper-end limit of \(U_s\) with a bump on any
+open set. This is incompatible with a fixed full projected lattice.
+Only finitely many different full lattices can occur at bounded
+height by the index and density bounds. On a full blurred chain
+the bound on \(B'_t\) bounds time from above. Also
+\(\operatorname{tr}B_t\) may depend on the basis, but
+\(Q_t\ge B_t\) and \(B\ne0\) in any fixed frame. As \(t\) tends
+to \(-\infty\) the largest eigenvalue of \(Q_t\) tends to
+infinity, and the least stays bounded below by monotonicity.
+Hence the invariant determinant tends to infinity, excluding
+bounded height there.
+
+\subsection{A partition of unity over all bases}\label{tr:boxes}
+
+Real coordinates will be taken in the vector space of triples
+of real matrices, with symmetric form entries, and the maximum
+entry norm. We call them valid if \(B,B'\ge0\) and \(Q_x>0\).
+A box of height \(H\ge1\) consists of the valid coordinates
+within closed radius
+\[
+                      r_H=(3200(n+1)^2 H^3)^{-1}
+\]
+of a valid centre \(x_*\) satisfying the height bound \(H\).
+Write \(Q_*=Q_{x_*}\). Within twice the radius the matrices
+\(1+B'\) stay invertible and
+\begin{equation}\label{tr:boxest}
+ (1-\eta)Q_*\le Q_x\le(1+\eta)Q_*,
+        \qquad \eta=1/(100(n+1)H^2).
+\end{equation}
+Indeed for \(Q_*[v]=1\) we have \(|v|\le\sqrt H\) and
+\(\|(1+B'_*)^{-1/2}g_*v\|\le1\).
+Each matrix perturbation has operator norm at most \(e=2n r_H\).
+The contribution from \(B\) changes by at most \(eH\).
+In the other term, after conjugating by \((1+B'_*)^{-1/2}\)
+the vector changes by at most \(e\sqrt H\), and the inverse
+matrix differs from the identity by at most \(2e\).
+The sum of the resulting errors is at most \(10eH\le\eta\).
+In particular height is at most \(2H\) in the box and the
+density is within a factor \(101/100\) of its central value,
+by multiplying the eigenvalue bounds in \eqref{tr:boxest}.
+
+There is a countable system of boxes \(\mathfrak b_i\) of heights
+\(H_i\), with smooth nonnegative weights \(\omega_i\) supported
+within their radii, such that
+\begin{equation}\label{tr:atlaspartition}
+     \sum_{i}\sum_{\gamma\in\trG_n(\trZ)}
+                          \omega_i(x\gamma)=1
+\end{equation}
+on every valid frame of rank \(n\). The number with \(H_i\le R\)
+is polynomially bounded in \(R\) and every fixed derivative order
+of \(\omega_i\) is bounded polynomially in \(H_i\). If a frame
+of height at most \(R\) occurs anywhere in the orbit, then only
+\(H_i<2R\) contribute.
+
+To construct this system, for \(H=1,2,4,\ldots\) cover the set of
+valid frames of height at most \(H\) by boxes of half radius with
+centres in that set. This costs polynomially many boxes by a
+grid argument, since the entries of \(B,B'\) are bounded by \(H\)
+and \(\|g\|_{\rm op}\le\sqrt{H(1+H)}\). Take smooth bumps
+\(\beta_i\) equal to one on the half-radius sets, supported in
+the boxes of full radius. They are obtained by translation and
+dilation of fixed bumps. Let
+\[
+        S_H(x)=\sum_{i:H_i=H}\sum_\gamma \beta_i(x\gamma)
+\]
+and choose a smooth function \(u\) with values in \([0,1]\),
+zero near zero and one on \([1,\infty)\). Use
+\[
+   \omega_i(x)=\beta_i(x)
+      \frac{u(S_{H_i}(x))}{S_{H_i}(x)}
+               \prod_{H<H_i}(1-u(S_H(x)))
+\]
+with quotient zero near zero. The formula is smooth near the
+support of \(\beta_i\), and extended by zero elsewhere.
+Indeed on twice its radius, for all \(H\le H_i\) only integral
+matrices with entries \(\ll_n H_i\) can occur, comparing
+\(Q_x\) and \(\gamma^t Q_x\gamma\) by \eqref{tr:boxest}.
+All fixed derivatives are polynomially bounded there by the
+chain rule, including for the product since at fixed order at
+most that many factors are differentiated, and the other factors
+are bounded by one. The sums \(S_H\) are invariant under integral
+change of basis. Telescoping and \(S_H\ge1\) once an orbit point
+has height at most \(H\) prove \eqref{tr:atlaspartition} and
+the bound \(H_i<2R\), by taking the least dyadic height at
+least \(R\).
+
+A chart \(U\) of size \(L\ge3\) is a box together with finite
+datum \((T,c)\) in rank \(n\). Use each map to \(C/T\) exactly
+once. There are at most \(L^{2n^2}\) data, since every subgroup
+is generated by \(n\) elements, by lifting to a lattice containing
+\(L\trZ^n\). The weight \(\omega_U\) on balls sums \(\omega_i\)
+over all integral changes of basis giving this datum, and is
+zero in lower ranks. The sum is finite whenever nonzero by the
+same comparison of forms as above. It is invariant under change
+of the starting frame. Write \(\mathcal C_{D,M}(R)\) for the
+finite family of charts of height at most \(R\). Define
+\[
+     \tau_U(c_0)=\int_{I_M}\omega_U(\mathfrak b_t)\,dt
+\]
+for the time in the chart of a chain \(c_0\). These are
+\emph{weighted} times, while \(a_U,b_U\) of
+\S\ref{tr:transform} are endpoints in the clock itself.
+We obtain
+\begin{equation}\label{tr:coverproof}
+ E_{D,M}(R)\le
+           \sum_{U\in\mathcal C_{D,M}(2R)}\tau_U
+                      \le E_{D,M}(4R).
+\end{equation}
+Indeed at each full ball the sum over all charts is one,
+by \eqref{tr:atlaspartition}. A nonzero weight requires height
+at most twice the box height. Conversely the partition is
+already complete up to twice any admissible height.
+
+A chain meets a chart if one ball admits a frame in the box with
+the indicated datum, regardless of positivity of the weight.
+The set of such chains is its patch.
+\begin{lemma}\label{tr:unique}
+There is only one real coordinate in the box for any such ball
+on a chain. At all times of meeting the same chart, \(g\) in
+this coordinate is the same matrix \(g_U\). A sharp chain
+meets the chart on a single interval \([a_U,b_U)\) of positive
+finite length, if at all. In particular for any continuous
+function \(f\) on the box one may form the time integral
+\[
+       \mathcal E_U(f)=\int_{I_M}\omega_U(\mathfrak b_t) f(x_t)\,dt ,
+\]
+using the unique coordinate \(x_t\) on the patch where the
+weight contributes and zero for the integrand elsewhere. For
+\(f(x)=w(g)\) this equals \(\tau_U w(g_U)\).
+\end{lemma}
+\begin{proof}
+Two sharp occurrences give lattices of densities with ratio less
+than two, so they coincide by the index formula. Their real
+coordinates have the form \(g,g\gamma\) for some
+\(\gamma\in\trG_n(\trZ)\), and \(g\) is invertible with
+\(\|g^{-1}\|_{\rm op}\le\sqrt{2H}\). The bound
+\(\|g(\gamma-1)\|_{\rm op}\le2n r_H\) forces \(\gamma=1\).
+The assertion on intervals follows from the preceding discussion.
+
+A blurred chain meeting a chart has full rank, hence its datum
+is clean, since \(l\) is square with an integral left inverse.
+Take two occurrences in increasing order of time. The second
+coordinate is obtained from the first by flow and a basis change
+\(\gamma\) which preserves the finite datum. Thus
+\(\gamma\equiv 1\bmod L\). The form only decreases along
+the flow. Writing \(Q\) for the form at the second occurrence,
+\eqref{tr:boxest} gives
+\[
+             (\gamma^{-1})^t Q \gamma^{-1}\le(1+3\eta)Q.
+\]
+Put \(D_1=\gamma^{-1}-1\) and \(U_1=Q^{1/2}D_1 Q^{-1/2}\).
+We have \(\|U_1\|_{\rm op}<3\), whereas \(D_1/L\) is integral.
+This forces nilpotence. All eigenvalues of \(D_1/L\) have
+modulus less than one, so the product of the nonzero ones,
+which would be a nonzero integer, cannot exist.
+Now \(\operatorname{tr}U_1=0\), and taking traces in the displayed
+inequality after conjugation gives
+\(\|U_1\|_{\rm HS}^2\le3n\eta\). Thus
+\(\|D_1\|_{\rm op}\le2H\sqrt{3n\eta}<1\).
+The change of basis is the identity, proving uniqueness even at
+equal times and constancy of \(g\) throughout the passage.
+The time integrals are measurable by the flow and the sharp
+description. Their absolute convergence follows from the finite
+stay at bounded height.
+\end{proof}

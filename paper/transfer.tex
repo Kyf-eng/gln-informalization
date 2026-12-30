@@ -1,0 +1,99 @@
+\section{A zero and two middle-dimensional classes}\label{tr:intro}
+\begingroup
+\input{v02/macros.tex}
+\newcommand{\trinc}[1]{\IfFileExists{tr/#1.tex}{\input{tr/#1.tex}}{\input{paper/tr/#1.tex}}}
+
+Let \(E\) be a number field of degree \(d\), let \(r\ge2\), and put
+\(n=rd\). The two integers play different roles. Restriction of scalars
+gives \(n\) rational coordinates for a vector of \(E^r\). The relevant
+intersection number has degree \(2r\), independently of \(d\).
+
+We describe the argument of \emph{GaussianModel/AllRanks}. We work with
+the exponent \(s\) of the adelic determinant in a matrix zeta integral.
+The usual unitary variable is \(s-(r-1)/2\). After reflection, a
+hypothetical zero in the open strip to the right of the critical line
+would supply a point
+\begin{equation}\label{tr:strip}
+             (r-1)/2 < \trre s < r/2 .
+\end{equation}
+One attaches two families of periods to this point. Write \(m\ge1\)
+for the first order at which a derivative of the first family can be
+nonzero. Its \(m\)-th derivative gives a function \(W\) of a lattice,
+with a specified character under scalar dilation. Its derivative of
+order \(m-1\), applied to a different, infinite, class-valued series,
+gives a class \(\xi\). Although this derivative vanishes on the individual
+ordinary theta functions, it need not vanish on the series. Controlling
+this distinction is essential.
+
+There are two operations on classes, complex conjugation \(X\mapsto X^*\)
+and a linear reflection \(X\mapsto \mathcal R X\) coming from dual
+lattices. Write \(N\) for the intersection number. The analytic and
+geometric calculations are designed to give
+\begin{equation}\label{tr:pair}
+              N(\xi\xi^*)=0,\qquad N(\xi\,\mathcal R\xi')\ne0 .
+\end{equation}
+In the first calculation a shift in the logarithm of the covolume has
+a multiplier of modulus different from one. In the second, the change
+of weight under passage to the dual lattice cancels the multiplier.
+The surviving term measures a positive weighted square of \(W\).
+The contradiction uses a quantitative form of the Hodge sign
+inequality. Positivity on the entire middle degree would be a much
+stronger assertion and is unnecessary.
+
+We separate the algebra giving orthogonality, the analytic calculation
+giving \eqref{tr:pair}, and the constructions needed to connect them.
+Auxiliary results stated as inputs throughout this part are hypotheses
+until a proof or a reference is supplied. In particular neither the
+existence of a global Langlands group satisfying a Riemann hypothesis
+nor that hypothesis itself is used to produce \eqref{tr:pair}.
+\trinc{polarisation}
+\input{v02/scaling.tex}
+\input{v02/certificate.tex}
+\trinc{divisors}
+\trinc{frame}
+\trinc{reflection}
+\chapter{Moments and Euler products}\label{v:periods}
+\section{Two moments of the generating series}
+\trinc{pairing}
+\trinc{transform}
+\trinc{jump}
+\trinc{integral}
+\section{A zero of a partial product}
+\trinc{zeta}
+\trinc{whittaker}
+\trinc{leading}
+\trinc{faces}
+\trinc{partial}
+\chapter{From chains to a class algebra}\label{v:chains}
+\trinc{completion}
+\trinc{chains}
+\trinc{places}
+\trinc{recovery}
+\trinc{field}
+\chapter{Charts, cuts and positive degrees}\label{v:charts}
+\trinc{atlas}
+\trinc{lift}
+\trinc{dual}
+\trinc{cuts}
+\trinc{entry}
+\trinc{slope}
+\trinc{volume}
+\chapter{Uniform approximation}\label{v:approx}
+\trinc{approximation}
+\trinc{stopped}
+\trinc{probes}
+\trinc{record}
+\trinc{weightproof}
+\trinc{dictionary}
+\trinc{fixed}
+\endgroup
+\chapter{The generating series}\label{v:series}
+\modulefile{series.tex}
+\chapter{The boundary and the deduction}\label{v:end}
+\modulefile{edge.tex}
+\begingroup
+\input{v02/macros.tex}
+\section{Returning to the zero argument}
+\input{tr/assembly.tex}
+
+\endgroup

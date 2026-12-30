@@ -1,0 +1,321 @@
+\subsection{Products of cut divisors}\label{sr:local}
+
+We give the algebra of refinement before taking any infinite sums.
+For a chart \(U\) at level \(M\), we use the following notation for
+the chain integrals. Let \(B_t\) denote the atomic ball in this
+window at time \(t\in I\), with \(I\) the time interval for that
+level. Write \(m_B(\phi)\) for its mass on a real adelic column
+test, \(m_B^0(f)\) for the Gaussian mass of a real archimedean
+test at the zero atom, and \(0\) for the ball consisting of the
+origin. Thus \(m_0(\phi)=\phi(0)\) and \(m_0^0(f)=f(0)\).
+Put
+\begin{align}
+  \langle F\rangle
+   &=\int_{\srR}\big(\mathbf1_I(t) F(B_t)
+                        -\mathbf1_{t\le0}F(0)\big)\,dt ,
+                           \label{sr:regularized}\\
+  h(K,\phi)&=\langle K\,m(\phi)\rangle,\qquad
+  h^0(K,f)=\langle K\,m^0(f)\rangle .\nonumber
+\end{align}
+All these are functions of the place \(p\), with its given chain.
+The move \(B\mapsto B[a]\) changes the two quadratic coordinates
+\((B_1,B_2)\) of \eqref{sr:form} to
+\((e^{-2a}B_1,e^{2a}B_2)\). Along the chain it corresponds to
+translation of time by \(za\). It is the identity on sharp balls.
+Let \(\omega_U(B)\) denote the chart weight including the sum
+over frames and the atlas normalization. In particular
+\(\langle\omega_U\rangle=\tau_U\).
+
+Write \(j_U=\lfloor\log_q\delta_U(x_*)\rfloor\), and replace \(j\)
+locally by
+\[
+ \bar j_U=
+ \begin{cases}
+ j&\text{if \(j\) is adapted to \(U\)},\\
+ j_U-1&\text{otherwise if \(j<j_U\)},\\
+ j_U+2&\text{otherwise}.
+ \end{cases}
+\]
+All these indices are adapted. On the chart,
+\(\chi_{\bar j_U}(\delta)=\chi_j(\delta)\), by the bounds in
+\S\ref{tr:jump}. If the rise
+\(\chi_{j+1}(\delta)-\chi_j(\delta)\) is nonzero there, both
+\(j,j+1\) are adapted. The replacement is identical on every sheet
+since the central density is unchanged.
+
+Use the basic cutoff \(K(R,j,a)\) of the chart construction, which
+extends the function \(\chi_j(\delta(B[a]))\) from the chains
+meeting a prescribed bounded region. More precisely, put
+\(R^*=(\max(2,R)\max(2,M^2))^{n+1}\).
+For \(q^{|j|}, e^{2|a|}\le R^*\), equality holds on the entire chain
+if it contains a ball of height \(\le R^*\). This applies when the
+chain meets a chart of height \(\le R\) and \(j\) is adapted to that
+chart, provided the move is within the indicated range.
+The basic cutoff equals one at \(0\). Its difference at two indices
+is the difference of the exact cuts multiplied by a common
+plateau. We will use the latter feature in summing all jumps.
+Define
+\begin{align}
+ K_{U,j,a}(B)&=K(H_U,\bar j_U,a)(B),\nonumber\\
+ N_{U,j,a}(B)&=\omega_U(B[a])\big(\chi_{j+1}-\chi_j\big)
+                                  (\delta(B[a])),\nonumber\\
+ A_{U,j}(a,\phi)&=[h(K_{U,j,a},\phi)],&
+ D_{U,j}(\phi)&=h(N_{U,j,0},\phi),\label{sr:locals}\\
+ X_{U,j}&=h^0(K_{U,j,0},f_*),&
+ C_{U,j}&=[X_{U,j}],\qquad J_{U,j}=\langle N_{U,j,0}\rangle .
+ \nonumber
+\end{align}
+Here \(f_*\) is the fixed smooth function at the zero cell used for
+the origin, with \(f_*(0)=1\). We use \(D_{U,j}(\phi)\) with a
+test argument to distinguish this divisor from the divided
+difference \(D_{U,j}\) in Definition~\ref{tr:hasseries}.
+The time \(X_{U,j}\) agrees with \eqref{tr:cuttime} at an adapted
+index on the sharp part.
+
+For clarity, the regularity facts applied here from the chart and
+slope constructions are as follows. At polynomially bounded
+\(H_U,M,e^{2|a|}\), the \(K_{U,j,a}\) are basic weights and
+\(N_{U,j,a}\) are exceptional weights. Indeed, in the latter weight
+one may use the adapted replacements in the difference on the
+moved box. Each resulting exact cutoff there has polynomial
+derivative bounds since the forms have polynomially bounded shape
+and \(q^{|\bar j_U|}\) is polynomially bounded. These classes of
+weights give convergent integrals \eqref{sr:regularized} and tame
+divisors, uniformly for families of tests whose fixed seminorms are
+polynomially bounded. The claim for a test uses the hypothesis
+that its level divides \(M\). Furthermore \(J_{U,j}\prec U\)
+and \(D_{U,j}(\phi)\prec U\), the first with absolute value
+\(\le\tau_U\), the second with the additional factor
+\(\sup_{x\in\mathfrak b_U}|m_{B(x)}(\phi)|\), polynomially bounded
+by the mass estimate. The subscript \(B(x)\) denotes the ball with
+that coordinate and the given finite datum.
+
+\paragraph{The ideal of a patch.}
+A class is supported on a set of places if multiplying it by a
+finite product of divisor classes gives zero whenever the product
+of their representatives vanishes there. This use of support is
+compatible with exact locality. Define the ideal
+\[
+       \mathfrak a_U=
+       \{c\in A:\ c\text{ is supported on }
+               \{\tau_U=0\}\cup\{z=0\}\}.
+\]
+Thus \(Z\in\mathfrak a_U\) by \eqref{tr:primefibre}. If
+\(c\in\mathfrak a_U\) and \(D\prec U\), then \(c[D]Z=0\),
+and in \(c[D]\) we may replace \(D\) by any supported divisor
+agreeing on \(z=0\). If \(U\) is unclean then
+\(\mathfrak a_U=A\), since a positive-\(z\) chain meets only
+clean charts. For a sheet \(V\) of \(U\), one has
+\(\tau_V\le\tau_U\), whence
+\(\mathfrak a_U\subset\mathfrak a_V\).
+
+\begin{lemma}[Two local identities]\label{sr:slope}
+Abbreviate \(A_{U,j}(0,\phi),C_{U,j},s_U(\phi)\) by
+\(u,x,w\), respectively. For every \(D\prec U\),
+\begin{equation}\label{sr:slant}
+               c[D]u=c[wD]x
+\end{equation}
+whenever \(c\) is supported on a set on which \(D\ne0\)
+implies \(z=0\). If \(V\) is a sheet, write \(u',x'\) for the
+corresponding quantities there with the same old test. Then
+\begin{equation}\label{sr:shift}
+     x'-x\in\mathfrak a_V,\qquad
+     [D](u'-u)=[wD](x'-x)\quad(D\prec V).
+\end{equation}
+Both assertions hold for simultaneous products of any finite
+number of such triples \(u,x,w\), with arbitrary indices.
+\end{lemma}
+\begin{proof}
+For a single column \eqref{sr:slant} is the slope theorem applied
+to the cut integral. To see its hypotheses, on the sharp patch
+the integral is the accumulated mass up to the cut time, with
+the subtraction of \eqref{sr:regularized}. Changing the time
+within the passage interval has constant slope \(w\).
+Subtracting \(w X_{U,j}\) therefore leaves the accumulated mass
+up to entry minus \(w\) times entry, the locally trivial function
+in the slope theorem. This application is important. The constant
+term need not vanish pointwise.
+
+On the patch of \(V\) the differences of the two actual
+representatives of \(u\) and \(x\) vanish for \(z>0\) by level
+independence of the mass integrals on a blurred chain. For \(z=0\)
+both cut times lie in the old passage interval. The accumulated
+masses at entry of \(V\) agree in both windows by the clean
+change of level, and both slopes are \(w\). Thus the pointwise
+difference of the \(u\)-representatives equals \(w\) times the
+difference of the \(x\)-representatives on the patch. The latter
+difference is supported on \(z=0\) within the patch. This gives
+membership in \(\mathfrak a_V\), and the supported form of the
+slope theorem gives the product formula in \eqref{sr:shift}.
+This form permits a label to be moved from one divisor factor to
+another when the labelled factor vanishes on \(z>0\) in the patch.
+
+For products, \eqref{sr:slant} iterates because multiplication by a
+label preserves support and does not enlarge the nonzero locus.
+For \eqref{sr:shift} expand the difference of products into
+terms indexed by nonempty subsets, using primed minus unprimed
+factors on the subset and unprimed factors elsewhere. Apply
+\eqref{sr:shift} to each difference, with successive labels
+inserted in \(D\). At least one remaining factor belongs to
+\(\mathfrak a_V\), so \eqref{sr:slant} replaces all the other
+unprimed \(u\)'s. Collecting proves the assertion.
+\end{proof}
+\paragraph{Two polynomials.}
+In both constructions a polynomial is accompanied by
+\(D_U\prec U\) and two classes \(X_U,Y_U\).
+Set \(p_0=0\) and
+\[
+     p_k(U,j)=\sum_{i=1}^k
+              C_{U,j+1}^{\,i-1} C_{U,j}^{\,k-i} .
+\]
+For \(a=(a_i)\in\srR^k\) and real column tests
+\(\boldsymbol\phi=(\phi_i)_{i=1}^k\) of level \(M\) define the
+\emph{jump polynomial} of index \(j\) by
+\begin{equation}\label{sr:jump}
+ \begin{aligned}
+ \srP_U(a,\boldsymbol\phi)
+    &=\sum_{i=1}^k [h(N_{U,j,a_i},\phi_i)]
+          \prod_{\nu<i} A_{U,j+1}(a_\nu,\phi_\nu)
+          \prod_{\nu>i} A_{U,j}(a_\nu,\phi_\nu),\\
+       D_U&=J_{U,j},\qquad X_U=p_k(U,j),\qquad Y_U=p_{k-1}(U,j).
+ \end{aligned}
+\end{equation}
+For a fixed real tame divisor \(D\) and \(C\ge0\), the
+\emph{restricted polynomial} of index \(j\) is
+\begin{equation}\label{sr:restricted}
+ \begin{aligned}
+      \srP_U(a,\boldsymbol\phi)&=[D_U]\prod_{\nu=1}^k
+                                     A_{U,j}(a_\nu,\phi_\nu),\\
+   D_U&=\srclip_{C\tau_U}(D),\qquad X_U=C_{U,j}^{\,k},
+                           \qquad Y_U=C_{U,j}^{\,k-1} .
+ \end{aligned}
+\end{equation}
+Here clipping is symmetric about zero. This permits comparison
+across all charts even when \(D\) is known to be supported by
+only one chart.
+
+For \(\Psi=\bigotimes_\nu\phi_\nu\), abbreviate
+\(\srP_U(0,\boldsymbol\phi)\) to \(\srP_U(\Psi)\), and put
+\begin{equation}\label{sr:corrections}
+ \begin{aligned}
+   \srV_U(\Psi)&=\srP_U(\Psi)-[\lambda_U(\Psi)D_U]X_U,\\
+   \srZed_U(\Psi)&=Z[\lambda_U(\Psi)D_U]Y_U .
+ \end{aligned}
+\end{equation}
+We use the same notation with \(a\) for the moved polynomial.
+The identities below will justify extension from pure tensors.
+
+\begin{proposition}[Refinement]\label{sr:refine}
+Fix either polynomial. For \(\Psi\) as above the two expressions
+\(\srV_U(\Psi),\srZed_U(\Psi)\) are annihilated by
+\(\mathfrak a_U\), and in particular vanish on unclean charts.
+For any multiple \(M'\) of \(M\) they satisfy
+\begin{equation}\label{sr:sheets}
+         \srV_U(\Psi)=\sum_{V\mid U}\srV_V(\Psi),\qquad
+         \srZed_U(\Psi)=\sum_{V\mid U}\srZed_V(\Psi),
+\end{equation}
+where the sums run over the sheets of level \(M'\).
+\end{proposition}
+\begin{proof}
+For either polynomial \(Y_V-Y_U\in\mathfrak a_V\) by
+\eqref{sr:shift}. Moreover the following divisors, whenever used,
+agree on \(z>0\) with the sum over the sheets of the same divisors
+at level \(M'\),
+\[
+         J_{U,j},\quad D_{U,j}(\phi),\quad
+         \srclip_{C\tau_U}(D),\quad \lambda_U(\Psi)D_U .
+\]
+Indeed a positive-\(z\) chain in the patch is in exactly one of its
+sheets, with the same integrated weights, time and masses of the
+old tests. Off the patch all these divisors vanish, and labels
+agree on its sheets by Proposition~\ref{sr:thetalabel}.
+The discrepancy of the last divisor thus has class in
+\(\mathfrak a_U\), and after multiplication by \(Z\) it vanishes
+by locality since the discrepancy vanishes where \(z\ne0\).
+Also \(Z[\lambda_V(\Psi)D_V](Y_V-Y_U)=0\) by the ideal
+property above. These facts prove both assertions for \(\srZed\).
+
+Every term of \(\srV_U\) can be written
+\[
+                       [E_U]u-[F_U]x
+\]
+with \(u,x,w\) a product as in Lemma~\ref{sr:slope}.
+In the restricted case \(E_U=D_U,\ F_U=\lambda_U(\Psi)D_U\)
+and all columns are used. For the \(i\)-th term of the jump
+take \(E_U=D_{U,j}(\phi_i),\ F_U=\lambda_U(\Psi)J_{U,j}\)
+and all columns except \(i\), with indices as in \eqref{sr:jump}.
+In each case \(wE_U=F_U\) on \(z=0\), since on a sharp passage
+the mass of the jumping column is constant. Thus
+\eqref{sr:slant} gives annihilation by \(\mathfrak a_U\).
+For a sheet \(V\), applying \eqref{sr:shift} gives
+\[
+                [E_V]u'-[F_V]x'=[E_V]u-[F_V]x .
+\]
+Indeed \([wE_V-F_V](x'-x)=0\) by membership of the difference
+in \(\mathfrak a_V\). Subtract the sum from the old expression
+and write \(E=E_U-\sum E_V,\ F=F_U-\sum F_V\). Both vanish on
+\(z>0\) and \(F=wE\) on \(z=0\), hence everywhere. Apply
+\eqref{sr:slant} with \(c=1,D=E\).
+\end{proof}
+
+\begin{lemma}[Movement of a column]\label{sr:move}
+On an unclean chart \(\srP_U(a,\Psi)=\srP_U(\Psi)\) if
+\(e^{2|a_i|}\le M^2\) for all \(i\). On a clean chart let
+\(b\ge1\) divide \(M\), let \(\psi\) be the last column test
+and put \(\psi_b(x)=\psi(bx)\) at all places. Suppose all the
+tests involved have level dividing \(M\). Write \(\Psi_b\) for
+\(\Psi\) with \(\psi\) replaced by \(\psi_b\). Then
+\begin{equation}\label{sr:movecol}
+    \srP_U((0,\ldots,0,\log b),\Psi_b)
+             =\srP_U(\Psi)-(\log b)\srZed_U(\Psi).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On unclean charts a moved jump agrees with the unmoved one.
+At \(z=0\) the move fixes every ball. At \(z>0\) a moved
+ball on this chain still cannot meet an unclean chart. The other
+factors are multiplied by a divisor supported by \(U\), where
+their cutoffs are exact and the chains are sharp.
+
+On a clean chart \(s_U(\psi_b)=s_U(\psi)\) by a rational change
+of variable in the theta series with the lifted finite mark.
+A moved jump in the last column therefore gives the same divisor
+as the original jump on \(z=0\). On \(z>0\) the integrand for the
+moved jump is the original one at \(t+z\log b\), by the
+change-of-scale law for mass. There is no subtraction at the origin
+and the time interval is \(\srR\), so the integrals agree here too.
+
+For a nonjumping last factor the change-of-scale law for cut
+integrals on the clean patch gives
+\[
+ h(K_{U,j,\log b},\psi_b)-h(K_{U,j,0},\psi)
+     =\psi(0)\mathfrak g_b-s_U(\psi)f_b .
+\]
+Here \(\mathfrak g_b\) is the scale anomaly, a unit divisor,
+and \(f_b\) is the fibre weight, supported on \(z=0\), of class
+\((\log b)Z\). To recall the two terms, on \(z>0\) translating the
+integral in \eqref{sr:regularized} moves the subtraction endpoint
+by \(-z\log b=\mathfrak g_b\). On a sharp clean patch let \(\tau\) denote entry.
+The clean scaling formula identifies the \(\psi_b\)-mass at
+\(t\le\tau\) with the \(\psi\)-mass at \(t-f_b\).
+The latter test has constant mass \(s_U(\psi)\) on
+\([\tau-f_b,\tau]\), including the part before entry. Indeed
+every atom at entry contributing to \(\psi\) has finite residue
+divisible by \(b\), since \(\psi_b\) fits the window.
+Invertibility of the mark and absence of torsion make this atom
+a \(b\)-multiple of an atom at entry. By the group scaling law it
+is already present at \(\tau-f_b\). Monotonicity proves constancy.
+Thus the integral loses \(s_U(\psi)f_b\), while the subtraction
+changes by \(\psi(0)f_b\). Both tests have the same mass from entry
+up to the cut and \(\mathfrak g_b=f_b\). Thus the supported slope formula, as in
+\eqref{sr:shift}, gives for every \(E\prec U\)
+\[
+   [E]\big(A_{U,j}(\log b,\psi_b)-A_{U,j}(0,\psi)\big)
+                        =-(\log b)Z[s_U(\psi)E].
+\]
+Apply this to the restricted divisor or each earlier jumping
+divisor. The factor \(Z\) now permits replacing all remaining
+columns by their slopes and cuts, by \eqref{sr:slant}, and using
+the sharp value of the jump. The sum over the \(k-1\) earlier
+jumps gives \(p_{k-1}(U,j)\), which proves \eqref{sr:movecol}.
+\end{proof}

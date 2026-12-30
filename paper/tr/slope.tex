@@ -1,0 +1,427 @@
+\section{Localization on a sharp passage}\label{tr:labels}
+
+We prove the class identities used in
+\S\S\ref{tr:jump}--\ref{tr:computing} and for the cut polynomials.
+The argument uses only the sharp values of a number of functions
+which admit tame extensions by Theorem~\ref{tr:basicintegral}.
+It is useful to distinguish functions which vanish pointwise,
+those given by a single unit, and those which can be approximated
+by units after the frame has been specified to high precision.
+
+Fix a chart \(U\) and write \(S_U\) for its sharp patch in \(P\).
+The columns of \(g_U/D\), denoted by \(y(p)\), give a bounded
+map on \(S_U\) to the space of \(n\)-tuples of real vectors with
+the maximum column norm. For \(S\subset S_U\) call \(v\) on
+\(S\) \emph{locally trivial} if some \(C\) has the following
+property. For every \(a\in S\) and \(\delta>0\) there is a unit
+\(V\), with \(|V|_h\le C\), such that
+\begin{equation}\label{tr:trivial}
+    |v(p)-V(p)|\le C\delta h(p)\quad
+                   (p\in S,\ \|y(p)-y(a)\|\le\delta).
+\end{equation}
+Complex units are pairs of real ones. Such functions have
+\(|v|\le 2Ch\), and are closed under multiplication by bounded
+Lipschitz functions of the columns, by freezing such a function
+at \(y(a)\). Sums with summable constants are locally trivial.
+For an infinite sum, discard a tail whose constants sum to
+\(<\delta\), then add the finitely many approximating units.
+
+\subsection{Concave times and separation}
+
+Write \(\Lambda=\Lambda_U\) for the marked lattice at a sharp
+passage. Each \(\lambda=(k,b)\), with \(k\in\trZ^n\),
+\(b\in c_0k+T\), specifies a point
+\[
+                       x_\lambda=(g_U k/D,b)
+\]
+of \(\Lambda\). A nonzero such point has a first time \(t_\lambda\)
+as in \S\ref{tr:entry}. There is \(s_0>0\) such that for all
+sharp frames of this chart
+\[
+ |g_U v/D|\ge s_0|v|,\qquad
+        |(g_U-g'_U)v/D|\le (s_0/100)|v|_\infty
+        \quad(v\in\trR^n).
+\]
+Indeed take \(s_0=(D\sqrt{2H_U})^{-1}\) and use the box radius.
+Consequently two different lattice points with the same residue
+are at distance at least \(s_0\).
+
+\begin{lemma}\label{tr:arrival}
+Every \(t_\lambda\) is locally trivial on \(S_U\) with constant
+polynomial in \(1+|k|\) for fixed \(U\). On any set where the
+real coordinate of \(x_\lambda\) is within \(s_0/4\) of one fixed
+value in its range, \(-t_\lambda\) agrees with a convex function.
+This last statement holds throughout \(S_U\) for each of the
+chosen columns \(k=e_i,\ b=c_0e_i\). Also \(-b_U\), the negative
+of exit time, agrees with a convex function on \(S_U\).
+\end{lemma}
+\begin{proof}
+Put \(w=s_0/4\). On the sharp passage the probe
+\(e_{1,w}(x_\lambda)\) is exactly \(t_\lambda\). In fact
+before its appearance the translated bump has no mass and
+the centered bump has mass one. After appearance the difference
+integrates to zero by translation. Freeze its center at a
+reference frame to obtain the required unit. The translation
+bound after \eqref{tr:crudep} gives \eqref{tr:trivial} with the
+specified dependence.
+
+More generally take \(0<\delta\le w\), and let
+\(L_\lambda\) be the minimum of \(e_{1,\delta}\) over the closed
+address ball of radius \(\delta\) about a fixed \(x_\lambda^*\).
+Where \(\operatorname{dist}(x_\lambda,x_\lambda^*)\le w\),
+\begin{equation}\label{tr:concave}
+ \begin{aligned}
+ L_\lambda&\ge t_\lambda,\\
+ L_\lambda&=t_\lambda
+                 &&\text{if }\operatorname{dist}(x_\lambda,x_\lambda^*)
+                                      \le\delta,\\
+ L_\lambda&\ge b_U
+                 &&\text{if }\operatorname{dist}(x_\lambda,x_\lambda^*)
+                                      \ge3\delta .
+ \end{aligned}
+\end{equation}
+Indeed any point in \(\Lambda\) seen by one of these translates
+must be \(x_\lambda\), since \(2\delta+w<s_0\).
+Prior to the first possible hit, each probe is bounded below
+by the elapsed time in the normalized clock, by
+\eqref{tr:before} and Fourier positivity of its later increments.
+If the point lies in the ball use its own center for equality.
+The negative minimum is convex by compactness and the continuity
+after \eqref{tr:probe}. Take \(\delta=w\).
+
+To treat exit, the projection of \(H_{b_U}\) strictly contains
+\(\Lambda\). Inside \(I_M\) this follows from the definition of
+the end of the passage, and at the terminal time the core contains
+a real line by Lemma~\ref{tr:flipidentity}. A new point can be
+chosen with real part \(g_U v/D\), \(|v|_\infty\le1\), at
+distance at least \(s_0/8\) from \emph{every} sharp lattice of
+this chart. Start with any new point. If some coordinate of
+\(v\) is nonintegral, take an integral multiple having that
+coordinate at distance at least \(1/4\) from the integers.
+This is possible by taking successive multiples of its distance
+to the nearest integer up to the first reaching \(1/4\).
+Reduce all coordinates modulo one by subtracting lattice points.
+If \(v\) is integral, subtract the corresponding lattice point
+to leave a residue outside \(T\). In both cases distances to
+the original lattice are at least \(s_0/4\). To compare with
+another lattice, change the matrix of the new point first,
+at cost at most \(s_0/100\). The same coordinate or residue
+obstruction holds in the new matrix.
+
+Take the compact set of all addresses of bounded real norm,
+large enough to include these choices, at distance at least
+\(s_0/8\) from every sharp lattice of the chart. The minimum of
+the probes \(e_{1,s_0/16}\) there equals \(b_U\), since there
+can be no earlier hit and a new point at the end supplies the
+upper bound. This proves the last assertion. Empty patches
+require no construction.
+\end{proof}
+
+\begin{lemma}\label{tr:separator}
+There is a fixed tame function \(Y\) and, for sufficiently small
+\(\delta>0\) and each \(a\in S_U\), a convex function \(K_a\)
+with \(|K_a|_h\ll 1+|\log\delta|\), such that on \(S_U\)
+\[
+   K_a+Y=0\ \text{if }\|y-y(a)\|\le\delta,\qquad
+   K_a+Y\le-\tau_U\ \text{if }\|y-y(a)\|\ge3\delta .
+\]
+\end{lemma}
+\begin{proof}
+Let \(t_i\) be the first times of the column points, extended
+as negatives of convex functions by Lemma~\ref{tr:arrival}.
+Let \(b\) be the analogous extension of \(b_U\), and use
+\(L_i\) in \eqref{tr:concave} centered at the columns of \(a\).
+Take
+\[
+      Y=\sum_i t_i,\qquad K_a=\sum_i\max(-L_i,-b).
+\]
+The logarithmic size bound is Corollary~\ref{tr:loggap} for
+a fixed compact annulus of possible column positions. The
+lower bound comes from \(-b\). Each contribution to \(K_a+Y\)
+is nonpositive on \(S_U\). A column at distance at least
+\(3\delta\) gives a term at most
+\(a_U-b_U\le-\tau_U\), since the weight is at most one.
+\end{proof}
+
+\subsection{A localization theorem for classes}
+
+Say that a fixed class \(C_0\) is supported on \(Z_0\subset P\)
+if
+\[
+      C_0\prod_i [u_i]=0\quad\text{whenever}\quad
+                        \prod_i u_i=0\quad\text{on }Z_0
+\]
+for any nonempty finite list of tame functions. This property
+holds for \([u]\) on \(\{u\ne0\}\), by locality. It persists
+under multiplication by arbitrary classes. If uniformly tame
+families satisfy
+\(\sup_{p\in Z_0}\min_i |u_i(p)|/h(p)\) negligible, then
+\(C_0\prod_i[u_i]\simeq0\). Indeed subtract the clips as in
+Lemma~\ref{tr:locality} and use this exact support property.
+
+Call \(w\) a multiplier for \(U\) if \(w\tau_U\prec U\)
+and \(w\) is bounded Lipschitz in \(y\) on \(S_U\). Then
+\(wD_0\prec U\) whenever \(D_0\prec U\), by division by
+\(\tau_U\) in Lemma~\ref{tr:ops}. These conditions hold in
+particular for functions of \(g_U\) obtained by a \(C^2\)
+extension on the compact real coordinate box. They also hold
+for products and for complex conjugates.
+
+\begin{theorem}[Slope rule]\label{tr:sloperule}
+Let \(D_0\prec U\), let \(C_0\) be supported on \(Z_0\) and
+suppose \(Z_0\cap\{D_0\ne0\}\subset S\subset S_U\).
+\begin{enumerate}[label=(\roman*)]
+\item For finitely many tame \(u_i\) and multipliers \(w_i\),
+if \(\sum_i w_i u_i\) is locally trivial on \(S\), then
+\[
+                  \sum_i C_0[w_iD_0][u_i]=0 .
+\]
+\item For tame \(u_i\) and locally trivial functions \(v_i\) on
+\(S\), if at each point of \(S\) at least one equality
+\(u_i=v_i\) holds, then \(C_0[D_0]\prod_i[u_i]=0\).
+\end{enumerate}
+There is also the following variant of (i). Suppose
+\(\sum_i w_i u_i=0\) on \(\{\tau_U>0\}\), and each \(u_i\)
+vanishes there except on \(S_U\). Then
+\(\sum_i[w_iD_0][u_i]=0\), without any class \(C_0\).
+\end{theorem}
+
+\begin{proof}
+One cannot sum a pointwise error \(O(\delta)\) over arbitrary
+\(\delta\)-nets of frames. We use a bounded number of families
+of disjoint cells, gluing all the data of one family by a single
+maximum. The number of inputs of this maximum will not occur
+in the bound.
+
+We may first assume that
+\begin{equation}\label{tr:deep}
+             D_0(p)\ne0\ \Longrightarrow\ h(p)\le J\tau_U(p)
+\end{equation}
+with a fixed constant \(J\). Indeed subtract from \(D_0\) its
+clip at \(e^{-m}h\), separately on the real and imaginary parts.
+For fixed \(m\) the difference satisfies \eqref{tr:deep} and has
+no new nonzero points. The subtractions are uniformly tame in
+\(m\), still bounded by a constant times \(\tau_U\). Multiplication
+by each \(w_i\) retains these properties by Lemma~\ref{tr:ops}.
+The classes of all these errors tend to zero by
+Lemma~\ref{tr:locality}. We will let \(m\) tend to infinity only
+after proving the assertions at fixed \(J\).
+
+Work on \(S'=\{p\in S:h(p)\le J\tau_U(p)\}\).
+For a new index \(j\) use \(\delta=e^{-j}\) with \(j\) large.
+Choose a finite maximal \(\delta\)-separated set of centers in
+\(y(S')\), with representatives in \(S'\), and color them so that
+centers of a given color are at least \(12\delta\) apart.
+The number of colors is bounded independently of \(\delta\),
+by the packing bound for the graph joining centers within
+\(12\delta\) and greedy coloring.
+
+Here is the gluing operation. Within a color let real functions
+\(F_a\) be prescribed for its centers with
+\(|F_a|_h\le B\) and \(F_a+Bh\) convex. They may be glued
+to one uniformly tame function \(V_j\) agreeing with them on
+the respective \(3\delta\)-balls of \(S'\). To see this, use
+Lemma~\ref{tr:separator} at radius \(3\delta\), and form
+\[
+  V_j=\max\left(0,\ \max_a(F_a+Bh+2BJ K_a)+2BJY\right)-Bh .
+\]
+In the stated ball the term at \(a\) contributes \(F_a+Bh\ge0\).
+Every other term contributes at most zero, since its center is
+at distance at least \(9\delta\). The inner maximum is convex
+of size \(O_{B,J}(1+j)\). This proves uniform tameness even
+for exponentially many centers. Apply the construction componentwise
+for complex data. Also construct a function \(\psi\) for the color
+by taking the positive part of
+\[
+                \max_a(h+J K_a)+JY
+\]
+at radius \(\delta\), clipping from above at \(h\) and dividing
+by \(h\). Then \(\psi h\) is uniformly tame, \(\psi=1\)
+on the \(\delta\)-balls and \(\psi=0\) off the \(3\delta\)-balls
+in \(S'\). For an empty color use zero.
+
+Split \(D_0\) by multiplying it successively by
+\(\psi_\gamma\prod_{\gamma'<\gamma}(1-\psi_{\gamma'})\)
+for the colors in any order, keeping the remainder with all
+factors \(1-\psi_\gamma\). These functions and their products
+with \(w_i\) are uniformly tame by division by \(h\) in
+Lemma~\ref{tr:ops}. The remainder vanishes on \(Z_0\) and may
+be discarded. On \(Z_0\) each resulting \(D_j\) is nonzero
+only in the disjoint \(3\delta\)-balls of one color in \(S'\).
+Denote these cells by \(B_a\).
+
+Two exact observations for each fixed \(j\) are important.
+Suppose \(Wh\) is tame and \(W\) equals a constant \(w_a\)
+on each \(B_a\). Suppose \(V\) is tame and agrees with a unit
+\(V_a\) on each such cell. For any tame \(u\) one has
+\begin{equation}\label{tr:freeze}
+   C_0[W D_j][u]=C_0[D_j][W u],
+       \qquad C_0[D_j][V]=0 .
+\end{equation}
+To justify the split into individual cells, glue constants
+times \(h\) as above, taking the value \(h\) on one cell
+and zero on all others. Divide by \(h\) to get \(\psi_a\).
+Multiplication of \(D_j\) by these functions splits it exactly
+on \(Z_0\). On each piece replace \(W\) by \(w_a\) or \(V\)
+by \(V_a\) by support. Constants commute with the class map and
+units have zero class. The sum is finite and uses no error
+estimates.
+
+In case (i) glue the \(w_i(a)h\) and divide by \(h\), obtaining
+\(W_i\), and glue the approximating units of
+\eqref{tr:trivial} for \(\sum_i w_i u_i\) to a single \(V\).
+All \(W_i h,V\) are uniformly tame at scale \(j\).
+Each difference \((w_i-W_i)D_j\) is \(O(e^{-j}h)\) on
+\(Z_0\), since \(w_i\) is Lipschitz on the cells.
+Furthermore \(\sum_i W_i u_i-V=O(e^{-j}h)\)
+where \(D_j\ne0\) in \(Z_0\). Thus by support and
+\eqref{tr:freeze}
+\[
+     \sum_i C_0[w_i D_j][u_i]\simeq
+      C_0[D_j]\left[\sum_i W_i u_i-V\right]\simeq0 .
+\]
+In (ii) glue the approximating units for \(v_i\) to \(V_i\).
+By \eqref{tr:freeze} each \(u_i\) can be replaced in the
+product by \(u_i-V_i\). On \(Z_0\) at least one of \(D_j\)
+and the differences has size \(O(e^{-j}h)\), so this product
+is again negligible. The number of colors is bounded. The
+original expressions are independent of \(j\), proving
+both equalities by letting \(j\) tend to infinity.
+
+For the variant, under \eqref{tr:deep} clip each \(u_i\) to
+a \(v_i\prec U\) at a sufficiently large constant times
+\(J\tau_U\), so \(v_i=u_i\) wherever \(D_0\ne0\).
+Then \(\{v_i\ne0\}\subset S_U\) and (i), with \(C_0=1\)
+supported on all of \(P\) and with \(v_i\) in the place of
+\(D_0\), gives
+\[
+            [u_i][w_i D_0]=[v_i][w_i D_0]=[w_i v_i][D_0].
+\]
+The sum of the functions \(w_i v_i\) vanishes wherever
+\(D_0\ne0\). Use locality, then remove \eqref{tr:deep} as above.
+\end{proof}
+
+\subsection{Computing the slope}
+
+For a real column test fitting the window, its sharp mass
+\[
+                    s_U(\phi)=\sum_{\lambda\in\Lambda}
+                                                  \phi(x_\lambda)
+\]
+is a multiplier. In this notation the sum ranges over the
+indices \((k,b)\) of the marked lattice, including zero.
+On the set of sharp real frames it extends to a smooth function
+of \(g_U\), since on a compact neighbourhood of these matrices
+all derivatives of the summands decay faster than any power of
+\(1+|k|\). Multiply by a smooth cutoff away from singular
+matrices to apply Corollary~\ref{tr:chartintegrals}. The choice
+of extension on other frames is immaterial when multiplying
+a divisor supported on the sharp locus, or in products tested
+by a class supported there. For any \(T_0\in[a_U,b_U]\) one has
+\begin{equation}\label{tr:affine}
+     U_{t_M^{-1}(T_0)}(\phi)
+       =s_U(\phi)T_0-\sum_{\lambda\ne0}\phi(x_\lambda)t_\lambda ,
+\end{equation}
+with the left limit convention at the last atomic endpoint.
+Indeed this is \eqref{tr:age} on the passage, followed by
+continuity from the left. The sum on the right is locally trivial
+by Lemma~\ref{tr:arrival} and the derivative bounds just noted.
+At the cut time of an adapted index \eqref{tr:affine} computes
+\(h(\chi_j,\phi)\), by the step values before and after passage
+in \S\ref{tr:jump}. In particular for tame representatives
+\(u,x\) of this half and the cut time,
+\begin{equation}\label{tr:affineslope}
+                 C_0[D_0][u]=C_0[s_U(\phi)D_0][x]
+\end{equation}
+when \(C_0,D_0\) are as in Theorem~\ref{tr:sloperule}.
+The move parameter in this calculation can be arbitrary since
+sharp balls are fixed under moves. For two clean levels on a
+sheet, the accumulated mass of an old test agrees up to entry
+on the finer patch. This follows from \eqref{tr:before} and
+the speed one change there and at all earlier times by absence
+of finer torsion. The slopes are the same by reduction of the
+clean mark. Thus the difference of the two half integrals
+equals the slope times the difference of cut times on the sharp
+part of the finer patch, for indices adapted to the common box.
+On its blurred part both differences vanish by level independence.
+The variant in Theorem~\ref{tr:sloperule} permits transferring
+the slope in this difference with no factor \(C_0\). Taking
+\(C_0=Z\) in (i) with a zero difference also proves
+\eqref{tr:slope}.
+
+\begin{proposition}\label{tr:mirrorclasses}
+In symmetric windows of level \(M\ge2\), the two identities
+\eqref{tr:fibre} and \eqref{tr:cutslope} hold for all
+\(D_0\prec U\).
+\end{proposition}
+\begin{proof}
+On the patch \(z'=0\) is equivalent to \(z=0\) by
+Lemma~\ref{tr:flipidentity}. On unclean charts \(D_0\) can
+be nonzero only on the sharp part. Thus \(Z[D_0]=Z'[D_0]=0\)
+by pointwise support, also after multiplying \(D_0\) by a
+multiplier. On a chart without sharp points both products vanish
+by \eqref{tr:primefibre} and its reflection. Assume henceforth
+that the chart is clean with a sharp point. The positive
+function \(\delta_U=1/|\det g_U|\) on its sharp part extends
+to a multiplier.
+
+Here is a direct clock proof of the proportionality of the
+finite anomalies. On a sharp passage we claim that
+\begin{equation}\label{tr:anomalydual}
+                      z_M(c^\vee)=\delta_U z_M(c).
+\end{equation}
+Choose \(s\) inside the passage at which the projected
+annihilator statement of Lemma~\ref{tr:flipidentity} holds.
+At these full times the level-one and level-\(M\) clocks
+agree, on the original and on the mirror side, by cleanness
+and \eqref{tr:speed}. The dilation time on the mirror satisfies
+\(\sigma_M^\vee(-\sigma_M s)=-s\). To see it, substitute
+\(\phi(M\,\cdot)\) in \eqref{tr:green} for \(c^\vee\),
+use \eqref{tr:scaleU} on the other side with \(1/M\) and
+\eqref{tr:scaleG}. This gives
+\(U^\vee_{\sigma_M^\vee(-u)}=U^\vee_{-\sigma_{1/M}u}\).
+Strict increase on a nonnegative bump positive at the origin
+identifies the parameters.
+
+Put \(s'=\sigma_M s\le s\). Then
+\[
+     t_1(s')=t_M(s')=t_1(s)-z_M(c),\qquad
+     t_1^\vee(-s')=t_M^\vee(-s)+z_M(c^\vee)
+                     =t_1^\vee(-s)+z_M(c^\vee)
+\]
+by the same clock scaling as in Proposition~\ref{tr:probeest}.
+The level-one lattice at \(s\) is \(g_U\trZ^n\), since
+integrality of the finite part of a lifted vector of the
+level-\(M\) lattice is equivalent to divisibility of its index
+by \(M\). At \(s'\) the lattice is \emph{also} \(g_U\trZ^n\),
+since \(D_{s'}=M D_s\), and a vector in \(D_s\) gives an
+integral finite part after multiplication precisely when it
+belongs to the level-\(M\) window. Thus this level-one lattice
+is unchanged throughout \([s',s]\). The entire interval consists
+of full parameters since rational dilation preserves rank and
+earlier occurrence. Integration of the level-one Jacobian
+\eqref{tr:mpoisson} proves \eqref{tr:anomalydual}.
+
+On the blurred passage both finite weights \(z_M\) vanish.
+Apply the variant of Theorem~\ref{tr:sloperule} to
+\(z_M^R-\delta_U z_M\) and use
+\([z_M]=(\log M)Z\), \([z_M^R]=(\log M)Z'\).
+This gives \eqref{tr:fibre}.
+
+For \eqref{tr:cutslope}, choose a real bump \(\beta\) as in
+Lemma~\ref{tr:narrow}, with value one at zero, sufficiently
+narrow for the fixed sharp chart and adapted \(j\). On the
+mirror at the times of the cut the only point seen by
+\(\theta_{M,\beta}\) is the origin by the spacing bound.
+On the original passage \(s_U(F\theta_{M,\beta})=\delta_U\)
+by \eqref{tr:mpoisson}, decreasing the bump radius also to
+exclude every nonzero point of the mirror passage if necessary.
+Therefore the reflected cut time is
+\[
+       G_c(F\theta_{M,\beta})-h(\chi_j,F\theta_{M,\beta};c)
+\]
+by Lemma~\ref{tr:halves}. The sign twist \(J_E\) leaves the
+density and the clocks unchanged. The Green term is a unit
+and the last half has slope \(\delta_U\) by
+\eqref{tr:affineslope}. This proves \eqref{tr:cutslope}.
+\end{proof}

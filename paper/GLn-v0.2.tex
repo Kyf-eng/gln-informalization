@@ -1,0 +1,157 @@
+\input{preamble.tex}
+\hypersetup{pdftitle={Reading the Grand Riemann Hypothesis in Lean | Four polarizations and a conditional argument for partial products},
+pdfauthor={GLn Informalization Project},pdfsubject={Open research draft v0.2 based on constantterm/gln at 9924a353b78b}}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\small\sffamily\bfseries\color{ink}GL\textit{n} \enspace / \enspace INFORMALIZATION}
+\hfill{\small\sffamily\color{wine}OPEN DRAFT \quad v0.2}\par
+\noindent{\color{ink}\rule{\linewidth}{.8pt}}
+\vspace{16mm}
+
+{\fontsize{27}{32}\selectfont\bfseries\color{ink}\noindent
+Reading the Grand\\Riemann Hypothesis\\in Lean\par}
+\vspace{8mm}
+{\fontsize{16}{21}\selectfont\noindent
+Four polarizations and a conditional\\argument for partial products\par}
+\vspace{11mm}
+\noindent{\sffamily\color{ink}GLn Informalization Project}\par
+\vspace{8mm}
+\noindent An isotropic class has zero self-pairing. Why must
+its pairing with a second, less tightly controlled class vanish?
+Unequal steps in the choice of polarization give a short way to
+isolate this mixed term. We trace how the question arises from
+a possible zero of an Euler product.
+\par\vfill
+\noindent{\color{wine}\sffamily\bfseries Scope of this release}\par\smallskip
+\noindent The argument takes numerical data on chains and a
+Ramanujan bound as inputs. The full Grand Riemann Hypothesis
+remains outside the scope of this draft. The four-step calculation
+is also available as a separate review note.
+\par\medskip
+\noindent{\color{ink}\rule{\linewidth}{.5pt}}\\[2pt]
+{\footnotesize\sffamily\noindent 30 December 2026 \enspace / \enspace AI-assisted reconstruction
+\hfill Source \texttt{9924a353b78b}}
+\end{titlepage}
+\setcounter{page}{2}
+\chapter*{A guide for reviewers}
+\markboth{A guide for reviewers}{}
+A sign estimate for almost primitive classes can exclude a certain
+pair of intersection numbers. One calculation gives an isotropic
+class \(\xi\). Another gives a reflected class \(\zeta\) whose
+pairing with \(\xi\) must be nonzero. Our first question is how
+much control on the two classes is enough to make those two
+calculations incompatible.
+
+\paragraph{For a short, self-contained check.}
+Start with Definition~\ref{tr:sign} on p.~\pageref{tr:sign} and
+Theorem~\ref{tr:orthogonal} on p.~\pageref{tr:orthogonal}.
+One divisor controls the starting presentation. Four more control
+successive products. Watch the term with a growing coefficient
+in part (ii). Lemma~\ref{fs:unit} and the table following it
+give a second check that keeps every inner coefficient bounded
+by one. Proposition~\ref{fs:optimal} optimizes the margin for
+the three estimates used here. It makes no assertion about
+all possible orthogonality arguments.
+
+\paragraph{For the analytic implication.}
+Read Theorem~\ref{tr:partial} on p.~\pageref{tr:partial} first.
+In rank \(r\ge2\) its Euler product omits a finite set of
+places. The asserted conclusion is nonvanishing for
+\(\operatorname{Re} t>1/2\), with the usual unitary normalization.
+The determinant exponent in the integral is \(t+(r-1)/2\).
+Use the hypotheses on the eigenfunction in \S\ref{tr:operator},
+including \eqref{tr:ram}, and the numerical data in
+Definition~\ref{tr:shtukas}. We do not construct these data or
+prove that Ramanujan bound here. In particular a proof for all
+completed functions would also have to address their missing
+local factors. The rank-one assertion has its own assumptions in
+Corollary~\ref{hk:root}.
+
+\paragraph{How the long argument fits together.}
+Proposition~\ref{tr:twotests} gives two analytic tests.
+Proposition~\ref{tr:fullpairing} computes the pairings.
+Theorem~\ref{tr:nopair} excludes the outcome. The intermediate
+chapters construct the class algebra, the local descriptions,
+the necessary approximations and the generating series.
+Proposition~\ref{tr:assembly} at the end collects the hypotheses
+used in that deduction. For the edge of the strip, see
+Corollary~\ref{ed:edge}. The long derivation is an open research
+draft. Our focused checks of the short argument do not certify
+those chapters.
+
+\clearpage
+\paragraph{What carries over.}
+Chapters~\ref{ch:sign}--\ref{ch:hecke} retain the text of v0.1.
+The sign deduction uses a powers condition. Its geometric
+realization, including the slicing input of
+Hypothesis~\ref{nu:slow}, is a separate question. The criterion
+for Hecke zeros in Chapter~\ref{ch:hecke} takes prime estimates
+as inputs. Chapter~\ref{v:comments} adds two checks prompted by
+the public discussion of v0.1.
+
+\paragraph{Attribution.}
+The mathematical source is the Lean development of the anonymous
+contributors to \cite{gln}. Shunia \cite{shunia} gives a related
+account, including the five-step estimate. The four-step variation,
+its rescaling and the optimization of its margin are part of this
+AI-assisted exposition. They are proposed for checking. The
+verification materials in \cite{avs} concern the original formal
+development. The arguments written here have their own review
+requirements.
+
+\paragraph{Where to send a check.}
+A short calculation is useful by itself. Give a version, a theorem
+or page, the assumption you used and the first inference you
+verified or could not justify. Readers comparing with Lean can
+start from the
+\href{https://github.com/Kyf-eng/gln-informalization/tree/v0.2/index}{source concordance}.
+The
+\href{https://github.com/Kyf-eng/gln-informalization/tree/v0.2/review}{review list}
+includes the two comments behind Chapter~\ref{v:comments} and the
+new checks suggested below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{9.2cm}@{}}
+\toprule
+Check & First question\\
+\midrule
+R09 & Does the common scaling preserve both representations
+with the same count?\\[3pt]
+R10 & Can any unequal four increments beat the stated
+relative margin under the three cost bounds?\\[3pt]
+R11 & After enlarging the last polarization, which
+dominations must be checked again?\\[3pt]
+R12 & At what point is the Ramanujan assumption needed in
+the argument for a partial product?\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tableofcontents
+\mainmatter
+\chapter{A quantitative Hodge sign}\label{ch:sign}
+\modulefile{sign.tex}
+\chapter{Products and independent lines}\label{ch:powers}
+\modulefile{powers.tex}
+\chapter{Local vanishing and Hilbert tests}\label{ch:null}
+\modulefile{null.tex}
+\chapter{A one-sided route to Hecke zeros}\label{ch:hecke}
+\modulefile{hecke.tex}
+\modulefile{v02/feedback.tex}
+\chapter{The orthogonality argument}\label{v:start}
+\modulefile{transfer.tex}
+\backmatter
+\begin{thebibliography}{99}
+\input{refs.tex}
+\bibitem{std:MW}
+C.~M{\oe}glin and J.-L.~Waldspurger.
+\emph{Spectral Decomposition and Eisenstein Series}.
+Cambridge Tracts in Mathematics 113, Cambridge University Press, 1995.
+\bibitem{tr:JS}
+H.~Jacquet and J.~A.~Shalika.
+\href{https://doi.org/10.1007/BF01390166}{A non-vanishing theorem for zeta functions of \(\mathrm{GL}_n\)}.
+\emph{Invent. Math.} \textbf{38} (1976), 1--16.
+\end{thebibliography}
+\end{document}

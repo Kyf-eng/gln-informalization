@@ -1,0 +1,181 @@
+\subsection{From products to finite matrix variables}\label{sr:extension}
+
+The use of separated expansions in this argument deserves some
+care. A continuous map into the class algebra is not controlled by
+the usual argument for a projective tensor norm. Recall that the
+size on \(A\) is subadditive, with scalar homogeneity
+\(\alpha=1/e\). At fixed level put \(p_s^\infty(\Phi)\) equal
+to the maximum of the usual weighted Schwartz seminorm of order
+\(s\) over the finite slices, without any power of the level.
+
+\begin{lemma}[Separated expansion]\label{sr:tensor}
+At any fixed level \(M\) a real multilinear rule on \(k\)
+real column tests with a bound
+\[
+                C\prod_{\nu=1}^k p_s^\infty(\phi_\nu)^\alpha
+\]
+extends uniquely to a continuous complex linear rule on complex
+matrix tests, with a bound \(C C' M^{2nk}p_{s'}^\infty(\Psi)^\alpha\)
+for some \(s',C'\) independent of the level and the rule.
+Moreover a given matrix test admits an expansion
+\begin{equation}\label{sr:expansion}
+       \Psi=\sum_{\rho} c_\rho
+                     \bigotimes_{\nu=1}^k\phi_{\rho,\nu}
+\end{equation}
+where the index is counted with a height \(h_\rho\), the
+coefficients are negligible in \(h_\rho\), and every fixed seminorm
+of the real column tests is bounded uniformly in \(\rho\).
+The same statement holds for an archimedean test without the
+finite variables.
+\end{lemma}
+\begin{proof}
+We give a Hermite expansion in place of the separated Fourier
+expansion of the source. In each cell use the orthonormal Hermite
+basis, with a separate tensor factor for each column. For the
+multi-index \(\nu\) the normalized basis vector is an eigenfunction
+of the harmonic oscillator \(-\Delta+|X|_2^2\) with eigenvalue
+\(2|\nu|_1+nk\). Repeated integration by parts bounds each
+coefficient by
+\(C_N p_{s_N}^\infty(\Psi)(2+|\nu|_1)^{-N}\).
+Every fixed seminorm of each column factor grows polynomially
+in \(2+|\nu|_1\). Indeed multiplication by a coordinate and
+partial differentiation are linear combinations of the raising
+and lowering operators, whose coefficients are bounded by a
+constant times the square root of one plus the index. Apply
+Sobolev embedding to the resulting weighted derivatives.
+Thus the series converges in all seminorms, and agrees with the
+given function by completeness of the Hermite basis in \(L^2\).
+The finite cell indicators already separate into columns.
+
+Applying the rule to the basis tensors gives an absolutely
+summable series in the size on \(A\), by choosing \(N\) so large
+that the power \(\alpha N\) absorbs the polynomial bound and
+the lattice count. Summing over the \(M^{2nk}\) cells proves
+the estimate. On a pure product, finite rectangular sums are the
+rule on the partial column expansions, which converge to the
+original inputs. This proves extension and uniqueness. For
+\eqref{sr:expansion} omit zero coefficients and distribute
+\(|c|^{1/2}\) for each original coefficient \(c\) among the
+\(k\) real column factors, multiplying each by \(|c|^{1/(2k)}\).
+The new coefficient \(c/|c|^{1/2}\) is still negligible and all
+fixed seminorms of the new factors are uniformly bounded.
+\end{proof}
+
+At fixed chart and move, the rule \(\srP_U\) has this bound.
+In fact \(\phi\mapsto h(K,\phi)\) for any of our weights is
+linear by convergence, and the tame estimate for its class uses
+only finitely many seminorms of \(\phi\). Alternatively the
+uniform tame estimate on sets bounded in every seminorm gives
+continuity here directly. If continuity failed one could choose
+\(\phi_l\) with \(p_l^\infty(\phi_l)\le l^{-2}\) but images
+bounded away from zero. The tests \(l\phi_l\) would be bounded
+in every seminorm, contradicting boundedness of their images
+and scalar homogeneity. The bound for the polynomial follows
+by products and finite sums. Proposition~\ref{sr:thetalabel}
+treats the label terms. Henceforth \(\srP_U,\srV_U,\srZed_U\)
+denote the extensions, and Proposition~\ref{sr:refine} holds
+for all complex level \(M\) tests by continuity. The formulas
+are also valid for products of complex column tests by
+complexification.
+
+\paragraph{A compatible functional on all levels.}
+For a test \(\Phi\) in lattice coordinates of arbitrary level,
+choose \(l\) divisible by \(M\) and its level. Define
+\begin{equation}\label{sr:W}
+  \srW_U(\Phi)=
+        [(\theta_U^0(\Phi))_U D_U]X_U+
+                     \sum_{\substack{V\mid U\\\mathrm{level}\ l}}
+                                 \srV_V(I_V\Phi).
+\end{equation}
+Also put, in the original coordinates,
+\[
+       \srV_U^\infty(\Psi)=
+                 \sum_{\substack{V\mid U\\\mathrm{level}\ l}}
+                           \srV_V(\Psi)
+\]
+for any \(l\) divisible by both \(M\) and the level of \(\Psi\).
+Both definitions are independent of the multiple. Indeed finer
+sheets partition according to their reductions, and substitution
+by the inverse lifted mark on a fixed old test is unchanged in the
+finer sheet. Apply \eqref{sr:sheets} and pass to a common multiple.
+On level \(M\), \(\srV_U^\infty=\srV_U\).
+Every \(\srV_U^\infty(\Psi)\) is annihilated by \(\mathfrak a_U\).
+
+For a matrix \(\gamma\) with trivial archimedean part, write
+\[
+   R_{U,\gamma}=\operatorname{st}_U^{-1}R_\gamma
+                                   \operatorname{st}_U .
+\]
+It acts on the finite variables only. Define the following
+expressions for a test of level \(M\), now with \(M_E\mid M\),
+\begin{align}
+   \mathcal M_U(\Psi,\gamma)
+        &=[\lambda_U(\Psi,\gamma)D_U]X_U+
+                                \srV_U^\infty(R_\gamma\Psi),
+                                      \label{sr:finiteM}\\
+   \mathcal N_U(\Psi,\gamma)
+        &= Z[\lambda_U(\Psi,\gamma)D_U]Y_U,\nonumber\\
+   \mathcal E_U(\Psi,\gamma)
+        &=\mathcal M_U(\Psi,\gamma)-
+                   \frac{L(\gamma)}d\mathcal N_U(\Psi,\gamma).
+                                     \label{sr:finiteE}
+\end{align}
+In particular \(\mathcal E_U(\Psi,1)=\srP_U(\Psi)\).
+One can use the second formula for \emph{every} \(\gamma\).
+The missing archimedean extension of the first will come from
+Lemma~\ref{sr:converse}.
+
+\begin{lemma}[Finite changes of variables]\label{sr:spin}
+For finite \(\gamma\), and \(l\) divisible by \(M\) and the
+level of \(R_\gamma\Psi\),
+\begin{align}
+ \mathcal M_U(\Psi,\gamma)
+     &=\srW_U(R_{U,\gamma}\Pi_U\Psi),\label{sr:spinW}\\
+ \mathcal N_U(\Psi,\gamma)
+     &=\sum_{\substack{V\mid U\\\mathrm{level}\ l}}
+                                   \srZed_V(R_\gamma\Psi).
+                                     \label{sr:spinZ}
+\end{align}
+For \(\delta\in\srGL_k(E)\), with finite and infinite components
+denoted by \(\delta_f,\delta_\infty\), respectively,
+\begin{equation}\label{sr:labelglobal}
+  \lambda_U(R_{\delta_\infty}\Psi,\delta_f\gamma)D_U
+                         =\lambda_U(\Psi,\gamma)D_U .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any linear operation \(S\) on the real slices taking values
+in Banach space valued Schwartz functions,
+\begin{equation}\label{sr:stcommute}
+   \Theta_{\operatorname{st}_U S\Phi}(\gamma)
+                         =\Theta_{S R_{U,\gamma}\Phi}(1).
+\end{equation}
+Indeed \(R_{U,\gamma}\) commutes with the slice operation and
+one can reindex the sum at \(1\) by \(\alpha_U\).
+With \(S=S_U,\Phi=\Pi_U\Psi\) this identifies the first terms
+of \eqref{sr:spinW}. For any sufficiently fine sheet \(V\) met
+by a chain from \(P\), choose the lifted mark \(l'\) of
+property (iii) of the frame. Then
+\[
+                  R_{U,\gamma}\Pi_U\Psi=\Pi_V R_\gamma\Psi.
+\]
+At finite places this says
+\(l'\alpha_U((\alpha_U^{-1}X)\gamma)=(l'X)\gamma\), which
+holds by commutation with \(m(E)\). The archimedean component
+has not changed. Thus \eqref{sr:W} gives \eqref{sr:spinW},
+since the corrections vanish for a sheet with empty patch on
+\(P\). It also gives agreement of the label on \(V\) for the
+turned test with \(\lambda_U(\Psi,\gamma)\) on that patch.
+The proof for \(\srZed\) in Proposition~\ref{sr:refine}
+applies to any fixed jet in place of \(\srT_U(\Psi,1)\), giving
+\eqref{sr:spinZ} first for sufficiently fine \(l\) and then for
+the indicated \(l\) by refinement.
+
+Finally \(\Pi_U\) commutes with \(R_{\delta_\infty}\), and on
+the patch \(g_U\alpha_U\) commutes with the field action. After
+evaluation of the jet this puts \(\delta_\infty\) to the right
+of \(\delta_f\gamma\) in the theta argument. The cutoff in
+\eqref{sr:spread} is unchanged. As the two components commute,
+the argument is now \(\delta\gamma\). Left automorphy gives
+\eqref{sr:labelglobal}, including for unclean charts.
+\end{proof}

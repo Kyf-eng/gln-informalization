@@ -1,0 +1,187 @@
+\subsection{A place of the field singled out by a fixed chain}
+\label{tr:field}
+
+For a fixed chain let \(a\in E^\times\).
+By \eqref{tr:transport} and Proposition~\ref{tr:recover},
+\(ac\) and \(c\) have the same time intervals, normalized
+mass measures, groups and core. The original parameters are
+unchanged by transport. Passing from the time of \(c\) at a
+parameter to that of \(ac\) at this parameter gives an increasing
+bijection \(T_a:I_M\to I_M\). For brevity write
+\(V_t=U_{t_M^{-1}(t)}\). We have
+\begin{align}
+      aH_t&=H_{T_a t},\qquad aD_*=D_*,\nonumber\\
+      V_t(\phi(a\,\cdot))&= V_{T_a t}(\phi)+A_c(a)\phi(0).
+                         \label{tr:fieldshift}
+\end{align}
+Indeed the two \(U\)'s computed on transported measures differ
+by a constant in the original parameter. Taking limits on tests
+vanishing at zero and on \(o\) determines the constant as in
+\eqref{tr:scaleU}. The normalized primitive at \(T_at\) agrees
+with that for \(c\) by \eqref{tr:before}.
+The maps \(T_a\) act multiplicatively by \eqref{tr:fieldshift},
+since the \(V_t\)'s are pairwise distinct by positivity.
+They are conjugated to one another under change of modulus.
+In particular \(a\) transports each interval measure to the
+one on the corresponding time interval.
+
+\begin{proposition}\label{tr:place}
+For a sharp fixed chain there is a prime \(\mathfrak p\) of
+\(E\) over the exceptional prime \(p\) of Lemma~\ref{tr:clock}
+such that
+\[
+  a\in\mathcal O_{E,\mathfrak p}\quad\Longrightarrow\quad
+  aH_t\subset H_t,\qquad T_a t\le t\quad(a\ne0).
+\]
+Each purely finite member of \(H_t\), \(t\in I_M\), is supported at
+\(\mathfrak p\). For a blurred fixed chain there is an infinite
+place \(w\) of \(E\), with ordinary absolute value \(|\cdot|_w\).
+On the two types of chains the anomaly is respectively
+\begin{equation}\label{tr:placeanomaly}
+  A_c(a)=\frac{\operatorname{ord}_{\mathfrak p}(a)}
+                      {\operatorname{ord}_{\mathfrak p}(p)}\,z_p(c),
+       \qquad
+  A_c(a)=-z(c)\log|a|_w .
+\end{equation}
+On the blurred chain there is a rational action
+\(\varrho:E\to M_j(\trQ)\) with
+\begin{align}
+  g\varrho(a)&=m_\infty(a)g,\qquad
+               l\varrho(a)=m_f(a)l,\nonumber\\
+  \varrho(a)^t B\varrho(a)&=|a|_w^2 B,\qquad
+      m_\infty(a)B'm_\infty(a)^t=|a|_w^2B' .
+ \label{tr:fieldform}
+\end{align}
+Here \(m(a)\) is multiplication by \(a\) in the fixed rational
+basis of \(E^r\).
+\end{proposition}
+\begin{proof}
+For a sharp chain and an atomic time \(t\),
+\[
+                R_t=\{a\in E:aH_t\subset H_t\}
+\]
+is a valuation ring. It is a subring, and \(aH_t\) is comparable
+with \(H_t\) for every nonzero \(a\). Thus it contains the ring
+of integers \(\mathcal O_E\). Either \(R_t=E\), or
+\(R_t=\mathcal O_{E,\mathfrak p_t}\) for a prime over \(p\).
+Indeed a proper valuation ring has a nonzero centre here, since
+inverting all nonzero integers would already give the field.
+It contains the localization at its centre, which is a discrete
+valuation ring with no proper intermediate overring below \(E\).
+The prime lies above \(p\) by divisibility away from \(p\).
+
+We show that for \(a\in\mathcal O_E\setminus\{0\}\) the shift
+is nonpositive, with equality at \(t\) exactly when \(aH_t=H_t\).
+The group may remain constant over an interval, so this implication
+needs a separate argument. Give each interval of the clock the
+auxiliary length equal to the mass on
+\[
+                  W=\{0\}\times\widehat{\mathcal O}_E^{\,r}.
+\]
+These lengths are additive, strictly positive on nontrivial
+intervals and continuous in their endpoints, by the argument
+for \(K_M\). They change the clock by a bi-Lipschitz map, since
+the two compact open finite subgroups underlying \(W\) and
+\(K_M\) are commensurable and the normalized masses are Haar.
+In this auxiliary coordinate \(T_a\) never contracts intervals,
+since \(aW\subset W\) and the measures are transported by \(a\).
+Consequently its displacement is nondecreasing.
+
+If \(T_at>t\), forward iterates would go to \(+\infty\) in this
+coordinate with steps bounded below. But
+\(H_{T_a^k t}=a^k H_t\subset H_t\).
+This would force all future groups to equal \(H_t\). An unbounded
+clock above implies all original parameters are atomic, since the
+mass on the compact \(W\) up to a finite endpoint is finite.
+Thus \emph{all} forward interval measures would be supported on
+\(H_t\). A nonnegative bump with positive integral supported off
+this closed proper group contradicts the upper-end limit of \(U\).
+We conclude \(T_at\le t\).
+
+If \(aH_t=H_t\) and \(T_at<t\), the forward iterates go to
+\(-\infty\) by the same length argument. All have the same group,
+forcing \(H_t=0\) since the intersection of the groups is zero.
+But then all inverse iterates also have group zero. The intervals
+between successive inverse iterates carry positive multiples of
+the point mass at zero. Transport by \(a\) makes these multiples
+equal, again giving an unbounded clock above and the same
+contradiction. This proves the claim.
+
+If there are two proper valuation rings \(R_t,R_u\) for \(t<u\)
+with different centres, choose an integer of \(E\) in the latter
+prime and outside the former. Its shift fixes \(t\) and moves
+\(u\) strictly downwards, contrary to nondecreasing displacement.
+Take \(\mathfrak p\) to be the common centre, or any prime over
+\(p\) when every ring is \(E\). Then every integer outside
+\(\mathfrak p\) fixes every time. Taking quotients proves the
+asserted inequalities, including equality for the units of the
+localization.
+
+For \(x\in H_t\) purely finite, multiply by an integer to arrange
+\(x\in W\). Given a finite place \(v\ne\mathfrak p\), take
+\(a\in\mathcal O_E\) in its prime and outside \(\mathfrak p\).
+Every interval from \(t\) to a slightly later time gives equal
+positive finite mass to \(W\) and \(a^kW\) for each \(k\ge1\).
+Translation invariance by \(x\) forces \(x\in a^kW\), by the
+disjoint-copy argument of Lemma~\ref{tr:clock}. Hence \(x_v=0\).
+Finally at every unit \(a\) of the localization
+\eqref{tr:fieldshift} gives \(A_c(a)=0\) by taking the lower-end
+limit of \(V_t(o(a\,\cdot)-o)\). An additive homomorphism on
+\(E^\times\) vanishing on these units is a multiple of the discrete
+valuation. Evaluation on \(p\) gives the first formula of
+\eqref{tr:placeanomaly}.
+
+For a blurred fixed chain, transport by \(a\) preserves the length
+read from the zero finite slice. Hence
+\(T_at=t-A_c(a)\), the constant being determined by the limit in
+\eqref{tr:clockeq}. By continuity of the masses in time,
+\[
+        (x\mapsto ax)_*m_t=m_{t-A_c(a)} .
+\]
+The zero finite slice gives the last equation in
+\eqref{tr:fieldform} with the positive scalar
+\(\lambda(a)=e^{-A_c(a)/z}\) in place of \(|a|_w\).
+To identify it, take a common complex left eigenvector \(u\)
+of the matrices \(m_\infty(a)\) with \(uB'\overline u^{\,t}>0\).
+Such a vector exists by simultaneous diagonalization over all
+embeddings of \(E\) and \(B'\ne0\). The eigenvalues are the
+values of one embedding. Applying the covariance equation to
+this vector gives \(\lambda(a)=|a|_w\) for the corresponding
+infinite place \(w\).
+
+The finite coordinates with nonzero slices are permuted under the
+action. Thus \(l\trQ^j\) is an \(E\)-space, defining the rational
+action \(\varrho\) by injectivity of \(l\). Comparing means gives
+the first identity of \eqref{tr:fieldform} and comparing the
+positive total masses of the individual slices gives
+\(B[\varrho(a)v]=\lambda(a)^2B[v]\). This proves all claims.
+\end{proof}
+
+\begin{corollary}\label{tr:frames}
+The window frame \((g,B,B',T,c)\) of a fixed chain, of any
+rank \(j\), admits an \(E\)-action \(\varrho\) on \(\trQ^j\).
+In the sharp case set \(B=B'=0\) and in the blurred case take
+\(T=0,\ c=l\bmod M^2\). The real equations in
+\eqref{tr:fieldform} hold for this frame, with arbitrary \(w\)
+in the sharp case. If \(m(a)\) has integral entries, then
+\(\varrho(a)\) has integral entries, \(m(a)T\subset T\), and
+\begin{equation}\label{tr:framefinite}
+      m(a)c k-c\varrho(a)k\in T\qquad(k\in C_M^{(j)}),
+         \qquad C_M^{(j)}=(\trZ/M^2\trZ)^j .
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the sharp case an integral matrix \(m(a)\) implies integrality of
+\(a\) by Cayley--Hamilton. It preserves the group in the sense of
+inclusion by Proposition~\ref{tr:place}, and it preserves the
+finite window. Acting on the free part of the projected group
+defines the integral matrix \(\varrho(a)\), characterized by
+\(m(a)g=g\varrho(a)\) since \(g\) is injective. Clearing
+denominators extends this to the rational action, and the action
+on the finite part gives \eqref{tr:framefinite}. In the blurred
+case, \(l\varrho(a)=m_f(a)l\) and the integral retraction of \(l\)
+give the integrality of the rational entries at every prime. Reduce
+modulo \(M^2\). Changes of integral basis conjugate \(\varrho\)
+and preserve these identities, as do additions from \(T\) to the
+columns of \(c\).
+\end{proof}

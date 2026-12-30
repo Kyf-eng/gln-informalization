@@ -1,0 +1,664 @@
+\section{Adelic chains and their valuations}\label{tr:chains}
+
+Here we construct the places \(P\) of \S\ref{tr:completion}. A
+chain records two families of positive measures on the same
+adelic space. Their Fourier relation has two uses. It allows us
+to sum the measures after normalizing at zero and at infinity.
+It also turns the translation groups of the measures on one side
+into restrictions on the supports on the other. These two
+operations explain how the periods encountered earlier can be
+studied with the aid of numerical intersections.
+
+\subsection{Measures, Fourier duality and a finite part}
+
+Work first on \(X=\trA_{\trQ}^n\) with the ordinary dot pairing,
+the standard self-dual measure and real Schwartz--Bruhat tests
+\(\trS(X,\trR)\). Write \(F\phi=\trre\widehat\phi\).
+Thus \(F^2\) is projection onto the even tests. Tests at level
+\(M\in\trN_{>0}\) are supported in the finite window of
+\S\ref{tr:jump} and constant on its finite cells. Write \(M_\phi\)
+for the least such level, a divisor of any other, and put
+\begin{align}
+ p_k^\infty(\phi)&=\sup_{x\in X,\ 0\le i\le k}
+  (1+|x_\infty|)^k\|D_\infty^i\phi(x)\|,\qquad
+       b_k(\phi)=M_\phi^k p_k^\infty(\phi), \label{tr:gaugetest}\\
+ \mathcal X&=\{\phi\in\trS(X,\trR):\phi(0)=0,\ \textstyle\int\phi=0\}.
+ \label{tr:exponenttests}
+\end{align}
+The gauge \(b_k\) is the one-column version of the weighted \(p_k\) of \S\ref{tr:transform}.
+The assertion about levels follows prime by prime from support and
+translation invariance. Fix a real, even, compactly supported
+test \(o\), radial at infinity, of level one with \(o(0)=1\) and
+\(\int o=0\). For example use
+\(f(2x)+(f(2x)-f(x))/(2^n-1)\) at infinity, with \(f\)
+a radial bump equal to one near zero, and the indicator of
+\(\widehat{\trZ}^{\,n}\) at the finite places.
+
+We first describe the common data on either side of a chain.
+For \(a\le b\) in \(\trR\) there is a positive measure
+\(\mu[a,b]\) on \(X\), zero on degenerate intervals and additive
+under concatenation. Each integrates all tests, and the integral
+against each test is continuous in the upper endpoint.
+For every neighbourhood \(W\) of zero,
+\[
+    \mu[a,b](W)>0\quad(a<b),\qquad
+               \lim_{a\to-\infty}\mu[a,0](W)=+\infty .
+\]
+For \(k\in\trQ^\times\) there are increasing homeomorphisms
+\(\sigma_k\) of \(\trR\) acting multiplicatively and satisfying
+\[
+        (x\mapsto kx)_*\mu[a,b]=\mu[\sigma_k a,\sigma_k b].
+\]
+We impose temperateness at the lower end. At each fixed level
+there exist \(C,j\) such that
+\[
+    \sup_{a\le0}\int|\phi|\,d\mu[a,0]\le C p_j^\infty(\phi)
+                   \qquad(\phi(0)=0)
+\]
+for every test at that level. The increasing limit
+\(\mu(-\infty,b]\) thus integrates every test vanishing at zero.
+The further conditions on the possible beginnings of a side will
+be stated below.
+
+A chain \(c\) has a forward and a backward side with measures
+\(\mu,\mu^\vee\), such that
+\begin{equation}\label{tr:chaindual}
+      \mu[a,b](F\phi)=\mu^\vee[-b,-a](\phi),\qquad
+      \mu^\vee[-b,-a](F\phi)=\mu[a,b](\phi).
+\end{equation}
+Parentheses denote integration. In particular all these measures
+are even. Write \(c^\vee\) for their interchange. On each side
+define the two functionals
+\[
+ B_s(\phi)=\mu(-\infty,s](\phi-\phi(0)o),\qquad
+ U_s(\phi)=B_s(\phi)-\phi(0)B^\vee_{-s}(Fo).
+\]
+Their purpose is made explicit by the identities
+\begin{align}
+ U_b(\phi)-U_a(\phi)&=\mu[a,b](\phi)\quad(a\le b),\nonumber\\
+ G_c(\phi)&=U_s(\phi)+U^\vee_{-s}(F\phi),
+ \qquad G_c(o)=G_c(Fo)=0. \label{tr:green}
+\end{align}
+Indeed \(\mu^\vee[-b,-a](Fo)=\mu[a,b](o)\), which cancels the
+subtracted term in \(B_b-B_a\). The sum defining \(G_c\) is
+independent of \(s\) by \eqref{tr:chaindual}. Both \(U_s\) and
+\(G_c\) are even as distributions, and \(G_{c^\vee}=G_c\circ F\).
+Their restrictions at each fixed level are continuous. For
+\(G_c\) take \(s=0\), use temperateness and the continuity of the
+Fourier transform at that level. For \(U_s\) use in addition
+the continuity of integration against a positive measure
+integrating all Schwartz tests. To see this last fact, pointwise
+bounded truncations to compact sets are equicontinuous by uniform
+boundedness on the fixed-level Fr\'echet space.
+
+The map \(s\mapsto U_s(\phi)\) is continuous and satisfies
+\[
+ \lim_{s\to-\infty}U_s(\phi)=
+ \begin{cases}0&\phi(0)=0,\\-\infty&\phi(0)>0,\end{cases}
+ \quad
+ \lim_{s\to+\infty}U_s(\phi)=
+ \begin{cases}G_c(\phi)&\int\phi=0,\\+\infty&\int\phi>0.\end{cases}
+\]
+The first zero limit follows by absolute integrability. For
+positive value at zero subtract a multiple of a nonnegative bump
+equal to one there and use the infinite mass condition. Apply
+\eqref{tr:green} for the other two limits.
+
+The valuation is \(v_c=G_c|_{\mathcal X}\). It determines \(G_c\)
+by \(G_c(\phi)=v_c(P_0\phi)\), where
+\begin{equation}\label{tr:balanceprojection}
+  P_0\phi=\phi-\phi(0)o-\bigl(\textstyle\int\phi\bigr)Fo.
+\end{equation}
+For later use define the anomaly
+\(A_c(k)=G_c(o(k\,\cdot))\). For any \(k\in\trQ^\times\)
+\begin{align}
+ U_s(\phi(k\,\cdot))
+   &= U_{\sigma_k s}(\phi)+A_c(k)\phi(0),\label{tr:scaleU}\\
+ G_c(\phi(k\,\cdot))
+   &= G_c(\phi)+A_c(k)\phi(0)-A_{c^\vee}(k)\textstyle\int\phi .
+ \label{tr:scaleG}
+\end{align}
+Indeed the difference on the first line is constant in \(s\).
+Tests vanishing at zero determine it by the lower limit and \(o\)
+determines it by the upper limit. Applying the upper limit for
+tests of integral zero proves additivity of \(A_c\) on products.
+The remaining term in \eqref{tr:scaleG} follows by applying the
+dual formula to \(Fo\), using
+\(F(\phi(k\,\cdot))=(F\phi)(k^{-1}\,\cdot)\) by the product formula.
+
+\subsection{Translation groups and permitted beginnings}
+
+Write \(D_s\) for the group of translations preserving
+\(\mu[a,b]\) for every \(s\le a\le b\). These closed groups
+increase with \(s\) and \(D_s=\bigcap_{u>s}D_u\), by continuity.
+Their intersection over all \(s\) is zero. Indeed a common nonzero
+translation would make the mass of some neighbourhood of a nonzero
+point infinite in \(\mu(-\infty,0]\), in contradiction with
+temperateness applied to a bump away from zero. We shall often use
+\begin{equation}\label{tr:annihilator}
+    D_s\subset\operatorname{supp}\mu[s,b],\qquad
+    \operatorname{supp}\mu^\vee[-b,-s]\subset D_s^\perp
+                  \qquad(b>s).
+\end{equation}
+The first inclusion uses positive mass near zero, the second
+uses Fourier transformation of translation invariance.
+The annihilator here uses the standard additive character
+\(\psi\) and the dot pairing. Conversely support in the annihilator
+gives invariance. This follows in distributions since the two even
+measures in \eqref{tr:chaindual} are also ordinary Fourier
+transforms of one another.
+
+Call \(s\) \emph{atomic} if \(D_s\) contains no real line
+and for at least one rational prime \(p\) contains no
+\(\trQ_p\)-line. Each such line is supported at the indicated
+place. The atomic parameters form a nonempty open lower interval.
+In fact if the intersection of a nested family of closed subgroups
+contains no line at one place then some member already has no
+such line. The set of unit vectors generating lines contained
+in a closed subgroup is closed on the compact local unit sphere.
+Use this at the real place and at one prime, and apply the
+intersection identities for the groups \(D_s\). The intersection
+of the groups at non-atomic parameters is called the core,
+denoted \(D_*\), equal to \(X\) if all parameters are atomic.
+
+\begin{definition}\label{tr:begins}
+On each side of a chain impose one of the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item At every \(s\) either \(D_s\) contains a line at every
+finite prime or both of the following hold. All \(\mu[a,s]\)
+are supported on \(D_s\), and there is a prime \(p\) with
+\(\sigma_p s\le s\) and \(\sigma_d s=s\) for positive integers
+\(d\) prime to \(p\). We call this a sharp beginning.
+\item There are \(0\le j\le n\), a real \(n\)-by-\(j\) matrix
+\(g\), an \(n\)-by-\(j\) matrix \(l\) over \(\widehat{\trZ}\)
+with an integral left inverse, and symmetric forms \(B,B'\)
+of respective sizes \(j,n\) with
+\[
+      B,B'\ge0,\qquad B+g^tg>0,\qquad B'\ne0 .
+\]
+For a constant \(z_0>0\) and an increasing bijection \(\rho\)
+from \(\trR\) to a lower interval,
+\begin{align}
+ \mu[\rho(a),\rho(b)]&=\int_a^b m_t\,dt,\nonumber\\
+ m_t&=\sum_{v\in\trQ^j}
+ e^{-\pi e^{-2t/z_0} B[v]}\,
+    \bigl(u\mapsto(gv+u,lv)\bigr)_*\gamma_{e^{2t/z_0}B'} ,
+ \label{tr:flow}
+\end{align}
+where \(B[v]=v^t Bv\) and \(\gamma_C\) has Fourier transform
+\(e^{-\pi C[\xi]}\), also for singular \(C\).
+At all \(s\) beyond the range of \(\rho\), \(D_s\) carries all
+the interval measures in this formula. We call this a blurred
+beginning.
+\end{enumerate}
+\end{definition}
+
+The measures in \eqref{tr:flow} are well defined and continuous in
+\(t\) against tests. At level \(M\) only
+\(v\in M^{-1}\trZ^j\) occur by the integral retraction.
+On bounded time intervals the Gaussian moments are bounded.
+Use \(B[v]+|gv|^2\gg |v|^2\) and
+\(1+|gv|\le (1+|gv+u|)(1+|u|)\) to bound the terms by a rapidly
+decreasing sequence. In particular equality against tests in
+\eqref{tr:flow} is equivalent to equality of measures.
+
+\subsection{Anomalies and the choice of time}\label{tr:time}
+
+Define the following nonnegative functions, each a finite
+maximum of linear functions on valuations,
+\begin{equation}\label{tr:zzp}
+   z(c)=\frac{\max(0,-A_c(2))}{\log 2},\qquad
+   z_d(c)=\max(0,A_c(d))\quad(d=1,2,\ldots).
+\end{equation}
+Here and below a linear function of \(G_c\) given by a test is
+viewed as a function of \(v_c\) by \eqref{tr:balanceprojection}.
+For a window with positive integer modulus \(M\) set
+\[
+ K_M=\{(0,y):y\in M\widehat{\trZ}^{\,n}\},\qquad
+ Z_M=K_M\cup\{(u,0):u\in\trR^n\}.
+\]
+We need a time coordinate adapted to a window, measuring one unit
+of mass at its central atom per unit of time.
+
+\begin{lemma}\label{tr:clock}
+The following limit exists on the atomic interval, is continuous
+and strictly increasing there, and has open lower interval as
+its image \(I_M\),
+\begin{equation}\label{tr:clockeq}
+   t_M(s)=\lim_{a\to-\infty}\{U_a(o)+\mu[a,s](Z_M)\},
+            \qquad t_M(s)-U_s(o)\longrightarrow0
+                         \quad(s\to-\infty).
+\end{equation}
+For every integer \(d>0\),
+\begin{equation}\label{tr:productrelation}
+ A_c(d)=z_d(c)-z(c)\log d,\qquad z_d(c)z(c)=0.
+\end{equation}
+At a sharp beginning \(z=0\). One prime \(p\), independent of
+\(s\), can be chosen in Definition~\ref{tr:begins}(i) on the
+atomic interval, and \(A_c(d)=0\) for \(d\) prime to \(p\).
+All \(D_s\) on that interval are divisible by such \(d\), and
+their purely finite members are supported at \(p\).
+At a blurred beginning \(z=z_0\), \(I_M=\trR\), and one may take
+\(t_M(\rho(t))=t\) for every \(M\) after a common recentering of
+\eqref{tr:flow}.
+\end{lemma}
+\begin{proof}
+Suppose first the beginning is sharp. At any atomic \(b\) the
+real projections of \(D_b\) with finite part in a given compact
+open subgroup form a discrete subgroup. Indeed a sequence with
+nonzero real parts tending to zero has, after taking a subsequence,
+a limit with real part zero in \(D_b\). Subtract the limit, so
+the finite parts tend to zero. Integer multiples can now be taken
+to converge to every real multiple of a limiting direction of
+the normalized real parts, since integral multiplication preserves
+small finite subgroups. This would give a real line. Consequently
+\(\mu[a,b](K_M)>0\) when \(a<b\), by support on \(D_b\) and
+positive mass near zero.
+
+Suppose a prime \(q\) fixes \(b\) and some slightly larger atomic
+parameter \(b'\) under the scale action. For every positive
+rational \(L\) the mass of \(K_L\) under \(\mu[b,b']\) equals
+that of \(K_{qL}\), by scaling. These masses are positive and
+finite by the preceding argument. Thus every element of
+\(D_b\cap K_L\) lies in \(K_{qL}\). Otherwise its translate of
+\(K_{qL}\) would give a second disjoint copy in \(K_L\). Iteration
+shows that the \(q\)-component of every purely finite member of
+\(D_b\) is zero.
+
+There cannot be two different primes acting nontrivially on the
+atomic interval. Otherwise let \(q\) move \(a\), another prime
+move \(b\ge a\). The latter also moves a nearby \(b'>b\).
+The sharp condition gives \(\sigma_q a<a\) and \(\sigma_q b=b\),
+\(\sigma_q b'=b'\). Since the \(q\)-component vanishes as above,
+support on \(D_b\) gives
+\[
+  \mu[a,b](K_q)=\mu[a,b](K_1)=\mu[\sigma_q a,b](K_q),
+\]
+contradicting positivity on the intervening interval.
+Choose the one possible prime \(p\), or any prime if none moves
+any point. The conclusions on pure finite members follow.
+For \(d\) prime to \(p\), \(dD_s=D_{\sigma_d s}=D_s\), proving
+divisibility. In particular \(D_s\) contains no nonzero purely
+real member, by division by arbitrarily large \(d\) and
+discreteness of the projection.
+
+Hence \(Z_M\) in \eqref{tr:clockeq} can be replaced by \(K_M\).
+For all sufficiently early atomic \(a\), \(o\) agrees with
+\({\bf1}_{K_M}\) on \(D_a\). To see this fix an atomic \(b>a\).
+In \(D_b\), \(K_M\) contains a relative neighbourhood of zero
+on which \(o=1\). The decreasing groups \(D_a\) eventually avoid
+every compact set away from zero. Apply this to the part of
+\(\operatorname{supp}o\cup K_M\) outside that neighbourhood.
+It follows by additivity that the expression defining the limit is
+eventually constant, with
+\[
+      t_M(b)-t_M(a)=\mu[a,b](K_M)
+\]
+for any two atomic endpoints. This proves strict increase and
+continuity, the latter by majorizing the indicator by a test.
+It also proves the stated lower-end limit. Since
+\(\sigma_d s\le s\) for \(d>0\) on the atomic interval,
+\eqref{tr:scaleU} gives
+\[
+ A_c(d)=\lim_{s\to-\infty}\bigl(t_M(s)-t_M(\sigma_d s)\bigr)\ge0,
+\]
+equal to zero for \(d\) prime to \(p\), as required.
+
+For a blurred beginning the atomic interval is the image of
+\(\rho\). Beyond the image every \(D_s\) contains the nonzero
+real subspace \(\operatorname{im}B'\), by the support condition
+and the \(v=0\) term. Within the image, the slice of the measure
+on any following subinterval at finite coordinate zero is a
+nonzero finite Gaussian mixture. It cannot be invariant under a
+real line. A finite local line would give uncountably many finite
+coordinates with that same mass, whereas the measure is carried
+on countably many finite coordinates.
+
+Since \(B'\ne0\), its Gaussian has no point masses, and
+\(m_t(Z_M)=1\), the mass of the zero finite slice.
+Choose a level-one bump \(\beta\) equal to one near zero, with
+sufficiently small real support. Then
+\(m_t(\beta)-1\) is absolutely integrable for \(t\le0\).
+For the term \(v=0\) use Gaussian tails outside a fixed ball.
+For \(v\in\trZ^j\setminus\{0\}\), either \(B[v]\gg |v|^2\) or
+\(|gv|\gg |v|\). In the second case the displacement from the
+mean required to hit the bump is \(\gg |v|\). Thus in either
+case the term is \(O(\exp(-c e^{-2t/z_0}|v|^2))\) for some
+\(c>0\). Summation proves the assertion. Now
+\(U_{\rho(t)}(\beta)-t\) has a finite limit as \(t\to-\infty\),
+which is unchanged on replacing \(\beta\) by \(o\). Translate
+\(t\) to make that limit zero, absorbing the translation into
+the two forms of \eqref{tr:flow}. This gives the clock formula.
+
+Finally \(\sigma_k\) preserves the atomic interval by
+\(kD_s=D_{\sigma_k s}\). In the \(\rho\)-coordinate it must be a
+translation, since rational scaling preserves the zero finite slice
+and therefore the length of every interval in this coordinate.
+Comparing the covariances on this slice for arbitrary intervals
+gives the translation \(t\mapsto t+z_0\log|k|\). Here one can
+differentiate integrals of the continuous characteristic functions
+of the Gaussian measures to compare them pointwise, and
+\(B'\ne0\) determines the scalar. Formula \eqref{tr:scaleU}
+at the lower end gives \(A_c(k)=-z_0\log|k|\). This proves all
+claims and distinguishes the two permitted beginnings.
+\end{proof}
+
+For a rational prime \(p\), \(z_p\) is thus supported on sharp
+chains with exceptional prime \(p\). Since \(A_c(p)\) is the
+evaluation of one test, its class is zero. Formula
+\eqref{tr:productrelation} proves \eqref{tr:primefibre} with
+\(f_p=z_p\) and \(Z=[z]\), as soon as the class map is installed.
+
+\subsection{Atomic measures as a function of time}\label{tr:mass}
+
+At \(t=t_M(s)\) put \(H_t=D_s\), and let \(\Lambda_t\) denote
+its window image. Outside \(I_M\) put \(H_t=D_*\).
+For a sharp beginning and \(t\in I_M\) let \(m_{M,t}\) be Haar
+measure of \(H_t\) normalized to give \(K_M\) mass one.
+This normalization is possible by discreteness of the real
+projection with bounded finite coordinates. Thus for a test of
+level \(M\) the mass \(m_{M,t}(\phi)\) is its sum on \(\Lambda_t\).
+For a blurred beginning use \(m_t\) of \eqref{tr:flow} and, in
+both cases, set the mass to zero outside \(I_M\).
+
+\begin{lemma}\label{tr:massformula}
+For any atomic \(a<b\), as measures on \(X\),
+\begin{equation}\label{tr:massintegral}
+   \mu[a,b]=\int_{t_M(a)}^{t_M(b)}m_{M,t}\,dt.
+\end{equation}
+The integrand tested against each Schwartz function is right
+continuous on \(I_M\).
+If \(M\mid N\), the change from the finer time \(t_N\) to
+\(t_M\) is locally absolutely continuous with right derivative
+one on blurred chains and
+\begin{equation}\label{tr:speed}
+   [D_s\cap K_M:D_s\cap K_N]
+      \qquad(t=t_N(s))
+\end{equation}
+on sharp chains. The two times agree sufficiently far down the
+chain.
+\end{lemma}
+\begin{proof}
+For a blurred chain this was proved above. For a sharp chain
+work first in the level \(M\) window. The projected groups are
+right continuous in the sense of intersections, since a fixed
+window point has compact fibre and \(D_s=\bigcap_{u>s}D_u\).
+Fix the two endpoints and a point of the projected group at \(b\).
+Up to its first appearance in the projected group its fibre gets
+zero mass from intervals, by support on the terminal group. From
+then on the fibre has the same mass as \(K_M\), by translation by a
+lift in the initial group. The first appearance itself creates
+no extra mass, since the fibre is compact and can be dominated
+by a nonnegative test, whose interval integrals are continuous.
+Thus its contribution between \(a\) and \(b\) is the length in
+\(t_M\) of the portion where the point belongs to \(\Lambda_t\).
+All points at \(b\) together are countable and the sum of absolute
+values of a level \(M\) test on them converges by discreteness
+and lattice growth. Indeed the real projection is a lattice in
+its span, with at most \(M^{2n}\) points over a given vector.
+Summing proves the identity for tests of level \(M\), and dominated
+convergence gives right continuity.
+
+Now apply the same computation at level \(N\) to the fibres
+constituting \(K_M\). It gives \eqref{tr:speed}, an integer
+between \(1\) and \((N/M)^n\). In particular the change of time
+and its inverse are locally Lipschitz. The index is one for all
+sufficiently early \(s\), by avoidance of the compact set
+\(K_M\setminus K_N\). The difference of the times tends to zero,
+so is then zero. Haar measures at the two levels differ by
+exactly the factor in \eqref{tr:speed}. Changing time proves
+\eqref{tr:massintegral} and right continuity for all tests of
+level \(N\), hence for all tests by taking common multiples.
+\end{proof}
+
+The right continuity also identifies \(m_{M,t}\) as the right
+derivative of \(U_{t_M^{-1}(t)}\). In particular
+\(m_{M,t}(\phi)\ge0\) whenever \(F\phi\) is nonnegative on
+\(H_t^\perp\), by \eqref{tr:annihilator}.
+
+For \(\tau\in I_M\) we have the regularized primitive
+\begin{equation}\label{tr:before}
+ U_{t_M^{-1}(\tau)}(\phi)
+   =\tau\phi(0)+\int_{-\infty}^\tau
+                 (m_{M,t}(\phi)-\phi(0))\,dt .
+\end{equation}
+For \(\int\phi=0\) this also yields
+\begin{equation}\label{tr:whole}
+ G_c(\phi)=\int_{\trR}\!
+          (m_{M,t}(\phi)-{\bf1}_{t\le0}\phi(0))\,dt+L_c(\phi),
+\end{equation}
+where \(L_c=0\) if all parameters are atomic. Otherwise, with
+\(a_*\) the upper endpoint of the atomic parameters,
+\(L_c(\phi)=G_c(\phi)-U_{a_*}(\phi)\) for tests of integral zero.
+The integrals are absolutely convergent. At the lower end use
+\eqref{tr:massintegral} and temperateness on tests vanishing at
+zero, together with the integrable error for the bump in the proof
+of Lemma~\ref{tr:clock}. On a sharp chain the origin test itself
+has mass exactly one sufficiently early. At the upper end
+\(\mu[a,b](\phi)=\mu^\vee[-b,-a](F\phi)\), with
+\(F\phi(0)=0\). For fixed \(a\), the variation of the right side
+in \(b\) is bounded by \(\mu^\vee(-\infty,-a](|F\phi|)\),
+so the absolute integral of the density is finite. The formulas
+now follow by \eqref{tr:clockeq} and the limits in
+\eqref{tr:green}.
+
+By \eqref{tr:annihilator}, \(L_c(\phi)\ge0\) whenever \(\int\phi=0\)
+and \(F\phi\ge0\) on \(D_*^\perp\). For every \(x\in D_*\) and
+every test \(\phi\), \(L_c(\phi(\cdot-x)-\phi)=0\) by translation
+invariance. Also \(D_*\) is a rational subspace by
+\(kD_s=D_{\sigma_k s}\), which permutes atomic parameters.
+
+\subsection{The full-rank interval and its dual}\label{tr:flip}
+
+For a sharp beginning the rank at time \(t=t_M(s)\) is the real
+dimension of the span of the real projection of \(D_s\), independent
+of the window since an integral multiple puts any vector in the
+window. For a blurred beginning it is the number \(j\) in
+\eqref{tr:flow}. The \emph{full interval} \(J_M\subset I_M\)
+consists of times at which rank \(n\) has already been reached at
+some strictly earlier time. It is an open interval, possibly empty.
+A chain is \emph{in the tube} if \(J_M\) is nonempty, independent
+of \(M\).
+
+On a sharp full interval the lattice, torsion \(T\) and density
+\(\Delta_t=|T|/|\det g|\) are as in \S\ref{tr:jump}. The matrix
+\(g/M\) consists of a basis of the real projection. Lifting this
+basis gives the finite matrix \(c\) there, up to additions in
+\(T\). On a blurred full interval use the forms \(B_t,B'_t\) with
+the exponential scalings of \eqref{tr:flow} and put
+\[
+     A_t=\begin{pmatrix}B_t&g^t\\-g&B'_t\end{pmatrix},
+       \qquad \Delta_t=(\det A_t)^{-1/2}.
+\]
+Here a superscript \(t\) on a matrix denotes transpose.
+This last density is constant in time. It is the density for
+Fourier duality. The coordinate function
+\(\det(B_t+g^t(1+B'_t)^{-1}g)^{-1/2}\) in a chart has a
+different use and may vary.
+
+\begin{lemma}\label{tr:flipidentity}
+Duality carries \(J_M\) onto the corresponding full interval
+\(J_M^\vee\) by the decreasing homeomorphism
+\[
+             t=t_M(s)\longmapsto t^\vee=t_M^\vee(-s).
+\]
+On these intervals the two sides are either both sharp or both
+blurred. The following identities hold almost everywhere,
+with an absolutely continuous change of variables on compact
+subintervals,
+\begin{align}
+  -dt^\vee &=\Delta_t\,dt,\qquad
+       \Delta^\vee_{t^\vee}=\Delta_t^{-1}, \nonumber\\
+  m_{M,t}(F\phi)&=\Delta_t\,m^\vee_{M,t^\vee}(\phi)
+                        \quad\text{for every test }\phi .
+ \label{tr:mpoisson}
+\end{align}
+On a sharp full interval the two projected groups are annihilators
+under the window pairing almost everywhere. On a blurred full
+interval all these formulas hold everywhere,
+\(A^\vee_{t^\vee}=A_t^{-t}\), \(l^\vee=l^{-t}\) in suitable
+frames, and \(z(c^\vee)=\Delta_t z(c)\). In either case \(D_*\)
+contains a real line.
+\end{lemma}
+\begin{proof}
+Suppose first the chain is sharp. For an atomic \(a\) of full rank,
+\(D_a^\perp\) has no real line. It also has no \(\trQ_q\)-line at
+any prime \(q\) different from the exceptional prime. Indeed choose
+lifts of a basis of the real projection with integral finite parts.
+Their \(q\)-components are independent modulo \(q\). A linear
+dependence would give an integral combination with coefficients
+not all multiples of \(q\) divisible by \(q\) at the finite
+places. Division by \(q\) in \(D_a\) contradicts the basis
+property. These projections thus span \(\trQ_q^n\).
+
+Take \(a<s\) with \(s\) atomic. Every backward interval ending
+at or before \(-a\) is carried by \(D_a^\perp\) by Fourier
+duality. Hence the backward beginning is sharp, since any
+nontrivial interval in the blurred range would have a real line
+in its support. Also \(D^\vee_{-s}\) is contained in that same
+annihilator by \eqref{tr:annihilator}, so \(-s\) is atomic.
+Choose an atomic \(b>s\). Then \(-b\) is also atomic. The backward
+measures up to \(-b\) are carried by \(D^\vee_{-b}\), hence
+\(D_b\supset(D^\vee_{-b})^\perp\). As \(D_b\) contains no real
+line, \(D^\vee_{-b}\) has full rank. This proves the assertion on
+full intervals in this direction.
+
+The sharp core has a real line. Otherwise it has a discrete real
+projection with bounded finite coordinates, of full rank. It
+is rationally divisible, so the same reduction argument now
+applies at every prime. More explicitly, a lift in the core of
+a basis vector of the level-one real projection gives a residue
+modulo \(q\), and the \(n\) residues are independent even modulo
+the subgroup of residues of purely finite elements of the core.
+Indeed subtract such a finite element before dividing by \(q\).
+Hence the latter subgroup is zero. This rules out a line at any
+finite prime. But the core is either \(X\) or the group at the
+first non-atomic parameter, a contradiction.
+
+On compact subintervals of the full interval each of the two
+projected groups changes only finitely often. Successive strict
+inclusions multiply the density by an integer at least two.
+Between changes the two measures on level \(M\) tests are fixed
+lattice sums per unit of their respective times. Poisson
+summation on \(\trR^n\times C_M\) gives
+\[
+      \sum_{\Lambda_t}F\phi=\Delta_t
+                             \sum_{\Lambda_t^\perp}\phi.
+\]
+Indeed the window pairing is the restriction of the adelic pairing
+to \(M^{-1}\widehat{\trZ}^{\,n}\) modulo \(M\widehat{\trZ}^{\,n}\)
+at the finite places. Each residue has mass \(M^{-n}\), so
+the covolume is
+\((|\det g|/M^n)\cdot M^{2n}M^{-n}/|T|\).
+The formula follows also by ordinary lattice summation followed
+by finite character orthogonality. In \eqref{tr:chaindual}
+take a test supported sufficiently near the window origin with
+value one there to see that the two time lengths have ratio
+\(\Delta_t\). Allowing all tests identifies the dual group with
+the annihilator. This proves the change of variables, and the
+identity for arbitrary tests follows by
+\eqref{tr:massintegral} and differentiation. One exceptional
+countable set suffices. For every level divisible by \(M\), both
+projected groups and the two indices in \eqref{tr:speed} are
+locally constant outside finitely many points on compact
+subintervals. Take their union over the levels and an exhaustion
+by such intervals.
+
+It remains to prove the blurred assertion. Now \(j=n\).
+First, the atomic parameters fill \(\trR\). To see this, test
+against the standard Gaussian at infinity times the level-one
+indicator at finite places. The mass at \(t\), by Gaussian
+integration, is
+\[
+  \det(1+B'_t)^{-1/2}\sum_{v\in\trZ^n}
+        \exp\bigl(-\pi (B_t+g^t(1+B'_t)^{-1}g)[v]\bigr).
+\]
+Poisson summation bounds it below by
+\[
+ \det\begin{pmatrix}B_t&g^t\\-g&1+B'_t\end{pmatrix}^{-1/2}
+ =
+ \det\begin{pmatrix}B&g^t\\-g&e^{-2t/z}1+B'\end{pmatrix}^{-1/2}.
+\]
+The second determinant is bounded above for \(t\ge0\). Thus
+the integral in time up to \(+\infty\) is infinite and the
+original parameter cannot terminate at a finite value.
+In particular \(D_*=X\).
+
+Next \(A_t\) is invertible. A vector \((v,\xi)\) in the kernel
+has \(B_t[v]+B'_t[\xi]=0\), hence \(B_tv=B'_t\xi=0\) and
+\(gv=g^t\xi=0\). It follows that \(v=0\). All measures on the
+forward side would be supported in the real orthogonal complement
+of \(\xi\), forcing the real vector \(\xi\) to belong to every
+backward translation group. Thus \(\xi=0\).
+
+We give the Fourier calculation including singular forms.
+For \(B_t>0\) put \(C=B'_t+gB_t^{-1}g^t\), which is positive
+definite by invertibility. Poisson summation on \(\trQ^n\)
+in \eqref{tr:flow}, applied with test \(F\phi\), and integration
+of the Gaussian in the real summation variable give
+\begin{equation}\label{tr:gaussflip}
+ (\det B_t)^{-1/2}\sum_{w\in\trQ^n}
+    \int_{\trR^n}\!\phi(x,l^{-t}w)
+     e^{-\pi(B'_t[x]+B_t^{-1}[w-g^tx])}\,dx .
+\end{equation}
+Indeed the Gaussian displacement multiplies the real Fourier
+integrand by \(e^{-\pi B'_t[x]}\), the finite Fourier transform
+of the pulled-back finite transform evaluates at \(l^{-t}w\),
+and the real transform of \(e^{-\pi B_t[v]}\) gives the second
+term in the exponent, reversing the dual index if necessary.
+All are Schwartz operations. Completing the square gives
+\[
+  B'_t[x]+B_t^{-1}[w-g^tx]
+      = C[x-C^{-1}gB_t^{-1}w]
+       +(B_t^{-1}-B_t^{-1}g^t C^{-1}gB_t^{-1})[w].
+\]
+Thus \eqref{tr:gaussflip} is the mass with matrix \(A_t^{-t}\)
+and finite matrix \(l^{-t}\), multiplied by
+\((\det B_t\det C)^{-1/2}=\Delta_t\).
+For \(B_t\ge0\) take \(B_t+\epsilon 1\) and let \(\epsilon\)
+decrease to zero. The determinant has positive limit by
+invertibility. The inverse transpose has the required block
+symmetry and its diagonal blocks are positive semidefinite.
+The first block plus the Gram matrix of its displacement is
+positive definite, since a common null vector would contradict
+invertibility. The convergence argument after \eqref{tr:flow}
+therefore works uniformly on both sides, using continuity of the
+positive square root for the Gaussian.
+
+The lower diagonal block of \(A_t^{-t}\) cannot vanish. Block
+multiplication would give a left inverse to \(g^t\) annihilating
+\(B_t\), and so \(B_t=0\). In fact \(B[v]>0\) for every nonzero
+rational \(v\), since otherwise a nonnegative bump around
+\((gv,lv)\) away from zero would have infinite lower-end mass by
+\eqref{tr:flow}. The scaling relation is
+\(A_t=\operatorname{diag}(e^{-t/z}1,e^{t/z}1)
+ A_0\operatorname{diag}(e^{-t/z}1,e^{t/z}1)\). Thus the determinant
+is constant and inversion reverses this scaling. Integrating the
+transformed mass gives the blurred description of the backward
+side in time \(-\Delta_t t\), up to its additive recentering,
+with parameter \(\Delta_t z\). Lemma~\ref{tr:clock} identifies
+this parameter. The argument in either direction gives the
+bijection of full intervals and proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{tr:tubenonzero}
+Every chain in the tube has \(v_c\ne0\).
+\end{corollary}
+\begin{proof}
+A blurred chain has \(z>0\). On a sharp chain choose atomic
+\(a<b\) with \(0\ne x\in D_a\), and \(y\notin D_b\).
+Take a nonnegative real test \(h\) supported sufficiently near zero,
+positive at zero, with nonnegative Fourier transform. For example
+convolve a nonnegative compactly supported bump with its reflection.
+The test
+\[
+                      \phi=h(\cdot-x)-h(\cdot-y)
+\]
+lies in \(\mathcal X\), and the second term vanishes on \(D_b\)
+by the support choice. Thus \(U_b(\phi)>0\), since the whole
+earlier mass is supported on \(D_b\) and \(x\) belongs to the
+support of \(\mu[a,b]\). On \(D_b^\perp\) the function
+\(F\phi(\xi)=(1-\trre\psi(y\cdot\xi))\widehat h(\xi)\) is
+nonnegative. By \eqref{tr:annihilator}, \(U_s(\phi)\ge U_b(\phi)\)
+for \(s\ge b\), and \(G_c(\phi)>0\).
+\end{proof}

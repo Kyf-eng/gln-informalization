@@ -1,0 +1,276 @@
+\subsection{The real estimate and its complex form}\label{tr:pol}
+
+Fix an integer \(r\ge1\). A step means passing from a controlling
+polarization \(L_j\) to the next one \(L_{j+1}\). Thus four steps
+will use five divisors \(L_0,\ldots,L_4\).
+
+Consider a unital commutative complex algebra \(A\) with a conjugate-linear
+multiplicative involution \(X\mapsto X^*\) and a complex linear map
+\(N:A\to\trC\) respecting conjugation. We use a complete, subadditive,
+submultiplicative size \(\|\cdot\|\) with
+\[
+ \|X^*\|=\|X\|,\qquad
+ \|cX\|=|c|^{1/e}\|X\|,\qquad |N(X)|\le C\|X\|^e
+\]
+for a fixed positive integer \(e\). For example, continuity of \(N\) at zero
+implies the last inequality by scaling a nonzero vector to a fixed
+small size. The root in the size will allow certain
+completions which need not be normed vector spaces with the usual
+homogeneity.
+
+Let \(P\) be a nonempty set and \(\trV\) a real vector space of real functions on
+\(P\), called divisors, equipped with a cone \(\trNef\) of convex
+divisors, closed under addition and nonnegative real scaling.
+There is a linear class map \(D\mapsto[D]\) into the
+self-adjoint part of \(A\). We extend it complex linearly.
+Write \(H\succeq K\) when \(H-K\in\trNef\), and \(H\triangleright u\)
+when \(H\pm u\in\trNef\). This order is distinct from the pointwise
+order. Fix a positive convex majorant \(h\) and use the size
+\(|u|_h=\sup_{p\in P}|u(p)|/h(p)\), assumed finite. Assume that
+\(\|[H]\|\) is polynomially bounded in \(1+|H|_h\) for convex \(H\).
+For \(H\in\trNef\) set
+\[
+ \trB_H=\{[u]\mid H\triangleright u\},\qquad
+ d_H(D)=N([D][H]^{2r-1}).
+\]
+The degree is real. We assume that it is nonnegative for \(D\ge0\).
+The notation \(\trB_H^q\) means the set of products of \(q\)
+members, with \(\trB_H^0=\{1\}\).
+
+\begin{definition}[The sign estimate]\label{tr:sign}
+We say that the middle degree satisfies the quantitative sign estimate
+if there is an integer \(c\ge 1\) with the following property. Suppose
+\(2\le B\le M\), \(\gamma\ge M^{-1}\), \(H\in\trNef\) and
+\(|H|_h\le M\). Consider two sums, each of length at most \(B\),
+\[
+       x=\sum_b\beta_b V_b,\qquad
+       y=\sum_a\alpha_a[D_a] U_a,
+       \qquad V_b,U_a\in\trB_H^r .
+\]
+The coefficients are real of absolute value at most \(M\). Assume that
+each \(D_a\ge0\), \(H\triangleright D_a\), and
+\(\alpha_a^2 d_H(D_a)\le\gamma\). Then
+\begin{equation}\label{tr:signineq}
+ \|[H]x-y\|\le M^{-c}
+       \quad\Longrightarrow\quad
+       (-1)^r N(x^2)\ge -B^c\gamma .
+\end{equation}
+\end{definition}
+
+Two bounds enter asymmetrically. One can increase \(M\) to pay for a
+large polarization or a high accuracy. The loss in the conclusion
+depends on the number \(B\) of terms. Conflating the bounds would
+invalidate the argument below.
+
+Write \(i\ge2\) for an integer tending to infinity. A family is
+\emph{polynomially bounded} if its size is \(O(i^a)\) for some
+\(a\), and \emph{negligible} if it is \(O_k(i^{-k})\) for every
+positive integer \(k\). Use \(\simeq\) for equality up to a negligible
+family. Products of polynomially bounded families respect \(\simeq\).
+For sets \(S_i\subset A\), say that a polynomially bounded \(X_i\)
+is represented by \(S_i\) if
+\[
+    X_i\simeq\sum_{j=1}^{m_i}b_{ij}U_{ij},
+    \qquad U_{ij}\in S_i,\quad
+    m_i,\ |b_{ij}|\le B_i
+\]
+for a polynomially bounded \(B_i\). In this convention the
+error is negligible in the size on \(A\), while scalar coefficients
+are bounded in the ordinary absolute value. The coefficients can be complex.
+We sometimes keep the specific bound \(B_i\), which controls
+the \emph{outer} coefficients \(b_{ij}\). These representations
+can be added, multiplied, and summed over a polynomial number of
+indices with uniform estimates. For the product, expand the two
+sums and use boundedness of each sum modulo its error. This argument
+does not require a bound for the individual summands.
+
+\begin{lemma}\label{tr:sign-complex}
+Assume Definition~\ref{tr:sign}. For \(H\in\trNef\),
+\(\gamma>0,\ K\ge1\), let \(\trT_H(\gamma,K)\) consist of
+the classes \(a[D]U\) with
+\[
+ a\in\trR,\quad |a|\le K,\quad D\ge0,\quad
+ H\triangleright D,\quad U\in\trB_H^r,\quad a^2d_H(D)\le\gamma .
+\]
+Let \(X_i,H_i,\gamma_i^{-1},K_i\) be polynomially bounded, with
+\(K_i\ge1\),
+\(H_i\in\trNef\) and \(\gamma_i>0\). Suppose \(X_i\) and
+\([H_i]X_i\) are represented by \(\trB_{H_i}^r\) and
+\(\trT_{H_i}(\gamma_i,K_i)\) with the same polynomial bound \(B_i\ge2\).
+Then for all sufficiently large \(i\),
+\[
+       (-1)^r N(X_i X_i^*)\ \ge\
+                 -(B_i^{c+3}+1)\gamma_i .
+\]
+\end{lemma}
+\begin{proof}
+Denote the two approximating sums by \(x_i,y_i\).
+Then \([H_i]x_i-y_i\simeq0\). For \(\lambda=1,\sqrt{-1}\) use
+\(p_\lambda(x)=(\lambda x+\overline\lambda x^*)/2\).
+On any summand with real product of classes this replaces the complex
+outer coefficient \(b\) by \(\trre(\lambda b)\). In the second
+sum the actual coefficient is \(a\trre(\lambda b)\).
+It has absolute value at most \(K_iB_i\). Its cost satisfies
+\[
+ \bigl(a\trre(\lambda b)\bigr)^2d_{H_i}(D)
+ \le |b|^2 a^2 d_{H_i}(D)\le B_i^2\gamma_i .
+\]
+Thus \(K_i\) enters only in the required
+accuracy. Choose \(M_i\) to be the maximum of
+\(K_i B_i,|H_i|_h,\gamma_i^{-1}\).
+Then \(M_i\ge B_i\) and \(B_i^2\gamma_i\ge M_i^{-1}\).
+The fact that \([H_i]\) is self-adjoint gives
+\[
+ [H_i]p_\lambda(x_i)-p_\lambda(y_i)=p_\lambda([H_i]x_i-y_i).
+\]
+This has size at most \(2\|[H_i]x_i-y_i\|\) by subadditivity and
+the scaling rule. It is eventually at most \(M_i^{-c}\), since
+\(M_i\) is polynomially bounded. The two projections each retain
+the original number of terms. Apply \eqref{tr:signineq} twice with
+cost threshold \(B_i^2\gamma_i\) and count \(B_i\). Use
+\(p_1(x)^2+p_{\sqrt{-1}}(x)^2=xx^*\).
+The two losses sum to at most \(B_i^{c+3}\gamma_i\).
+The error in replacing \(N(x_ix_i^*)\) by \(N(X_iX_i^*)\)
+is negligible and therefore eventually at most \(\gamma_i\).
+\end{proof}
+
+\subsection{Four successive polarizations}\label{fs:ladder}
+
+Here is the precise weak primitivity property we need. Take a
+nonnegative \(z\in\trNef\) with \(Z=[z]\) and \(Z^2=0\).
+Let \(L_0,\ldots,L_k\) be families of convex divisors, polynomially
+bounded in \(|\cdot|_h\), with \(L_k\ge0\). Here \(k\) is fixed
+as \(i\to\infty\). We suppress \(i\) on the \(L_j\). For
+\(0\le j<k\) put
+\begin{align*}
+  \trU_j&=Z\,\trB_{L_{j+1}}\trB_{L_0}^{\,r-1},\\
+  \trW_j&=\{[D]U\mid 0\le D\le z,\
+                  L_{j+1}\triangleright D,\ U\in\trB_{L_0}^{\,r}\}.
+\end{align*}
+
+\begin{theorem}[Asymmetric orthogonality]\label{tr:orthogonal}
+Suppose \(k\ge4\) and the sign estimate holds. Let \(\xi,\zeta\in A\)
+be fixed classes with \(Z\xi=Z\zeta=0\). Assume that each is represented
+by \(\trB_{L_0}^r\), and that for \(0\le j<k\),
+\[
+    [L_j]\xi\text{ is represented by }\trU_j,\qquad
+    [L_j]\zeta\text{ is represented by }\trU_j\cup\trW_j .
+\]
+Then \(N(\xi\xi^*)=0\) implies \(N(\xi\zeta)=0\).
+\end{theorem}
+
+\begin{proof}
+Choose positive weights \(w,a\) and
+\(0=t_0<t_1<\cdots<t_k\). Write \(\Delta_j=t_{j+1}-t_j\).
+We will use
+\begin{equation}\label{tr:exponents}
+ \ell=\min\bigl\{a-2\max_j\Delta_j,\
+            2w+\min_j(t_j-\Delta_j),\ t_k-a\bigr\}>w .
+\end{equation}
+The choice
+\[
+           w=5,\qquad a=22,\qquad t_j=8j-4\quad(j\ge1)
+\]
+gives \(\ell=6\) for every \(k\ge4\). The formal source uses
+\(k=12,\ w=3,\ a=6,\ t_j=j\), which also satisfies
+\eqref{tr:exponents}. For \(|\lambda|=1\) and
+\(0<\varepsilon\le1\) consider
+\[
+ H=\varepsilon^{-a}z+\sum_{j=0}^k\varepsilon^{t_j} L_j,\qquad
+ X=\xi+\varepsilon^w\lambda\zeta^* .
+\]
+We will choose \(\varepsilon=\varepsilon_i\) with polynomially bounded
+inverse. As \(Z^2=0\), expansion of \([H]^{2r-1}\) gives
+\begin{equation}\label{tr:degrees}
+   d_H(z)\le D_i,\qquad
+   \varepsilon^a d_H(L_k)\le D_i
+\end{equation}
+for a polynomially bounded \(D_i\ge1\) independent of
+\(\varepsilon\). In the first bound all terms containing
+\(\varepsilon^{-a} Z\) vanish. In the second, at most one such
+factor survives. The finitely many remaining intersection numbers
+are polynomially bounded by the class estimates.
+
+The representation of \(X\) uses \(\trB_H^r\) since \(H\succeq L_0\).
+We give a representation of \([H]X\) with the same type of uniform
+bound, keeping track of the cost of each term. First choose all the presentations of \(\xi,\zeta\) and
+of \([L_j]\xi,[L_j]\zeta\) for \(j<k\). There are only \(2k+2\)
+families. Their combined lengths and maximum outer coefficient have
+a common polynomial bound \(B_i\ge2\), independent of \(\varepsilon\).
+A unit phase and conjugation do not increase this bound. The factors
+in each product are self-adjoint. Denote the extra weight on the
+two classes by \(b=0,w\), respectively.
+\begin{enumerate}[label=(\roman*)]
+\item A term \(\varepsilon^{t_j+b} Z[u]U\) from \(\trU_j\), with
+\(L_{j+1}\triangleright u\), becomes
+\[
+  \varepsilon^{a+b-\Delta_j}[\varepsilon^{-a}z]\,
+        [\varepsilon^{t_{j+1}}u]U .
+\]
+For instance \(H\pm\varepsilon^{t_{j+1}}u\) is a sum of convex
+divisors, one of which is \(\varepsilon^{t_{j+1}}(L_{j+1}\pm u)\).
+Similarly \(H\triangleright\varepsilon^{-a} z\) and
+\(H\succeq L_0\). The cost is at most \(D_i\varepsilon^{a+2b-2\Delta_j}\).
+\item A term from \(\trW_j\) occurs only for \(b=w\). Write it as
+\[
+  \varepsilon^{t_j+w}[D]U=
+           \varepsilon^{w-\Delta_j}[\varepsilon^{t_{j+1}}D]U .
+\]
+By \(0\le D\le z\) and degree monotonicity, its cost is at most
+\[
+   D_i\varepsilon^{2(w-\Delta_j)+t_{j+1}}
+                  =D_i\varepsilon^{2w+t_j-\Delta_j}.
+\]
+\item The last term uses the representation of the class itself.
+It has the form \(\varepsilon^b[\varepsilon^{t_k} L_k]U\) and costs
+at most \(D_i\varepsilon^{t_k-a}\) by \eqref{tr:degrees}.
+\end{enumerate}
+Thus we may take \(\gamma_i=D_i\varepsilon_i^\ell\) and
+\(K_i=\max(1,\max_j\varepsilon_i^{w-\Delta_j})\)
+in Lemma~\ref{tr:sign-complex}. For the four-step choice
+this allows the coefficient \(\varepsilon_i^{-3}\) in (ii).
+The bound \(B_i\) on numbers of summands and on their outer
+coefficients was fixed before \(\varepsilon_i\) was chosen. Products of
+the original negligible errors with the indicated weights remain
+negligible. The term \(\varepsilon^{-a}Z X\) is identically zero because
+\(Z\zeta^*=(Z\zeta)^*=0\) as well. The residuals in (i) and (ii)
+are just the original residuals times \(\varepsilon^{t_j+b}\)
+and unit phases. In (iii) the original residual is also multiplied
+by \([L_k]\), which has polynomial size. Thus in each case the
+error remains negligible, even though a scalar in a rewritten
+summand may grow.
+
+Take \(\varepsilon_i=i^{-q}\), choosing \(q\) so large that
+\(B_i^{c+3}D_i\varepsilon_i^{\ell-w}\to0\).
+Only now form \(H_i,K_i,\gamma_i\). They meet the polynomial
+requirements of Lemma~\ref{tr:sign-complex} because \(q\) is fixed
+and \(D_i\ge1\). For \(N(\xi\xi^*)=0\) the exact expansion gives
+\[
+ N(XX^*)=2\varepsilon_i^w\trre(\overline\lambda N(\xi\zeta))
+               +\varepsilon_i^{2w}N(\zeta^*\zeta).
+\]
+After division by \(\varepsilon_i^w\), the loss tends to zero by
+the choice of \(q\), and the last term tends to zero as well.
+We obtain
+\[
+        2(-1)^r\trre\bigl(\overline\lambda N(\xi\zeta)\bigr)\ge0 .
+\]
+Taking both signs of \(1\) and of \(\sqrt{-1}\) forces the real
+and imaginary parts of \(N(\xi\zeta)\) to vanish.
+\end{proof}
+
+\begin{remark}[Number of polarizations]\label{tr:four}
+Shunia \cite[Proposition 9.5]{shunia} obtains five steps from
+\(w=5,\ a=14,\ t_j=4j\) by keeping the full degree of the scaled
+effective divisor in (ii). Four steps in the proof above are a
+further variation in this reconstruction. The first increment can
+be smaller than all subsequent increments because the degree in
+(ii) gains the factor \(\varepsilon^{t_j}\). For equal increments
+\(d\), the strict inequalities force \(d<w\) and \(kd>2w+2d\),
+hence \(k>4\), as observed in \cite[following Prop.~9.5]{shunia}.
+The unequal increments avoid that restriction.
+For this unscaled \(X\) the displayed rewriting requires a
+growing \(K_i\) in Lemma~\ref{tr:sign-complex}. A common scaling
+removes this requirement, as we show next. Proposition~\ref{fs:optimal}
+determines the sharp margin for these estimates.
+\end{remark}

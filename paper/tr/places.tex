@@ -1,0 +1,267 @@
+\subsection{The numerical input and the places}\label{tr:places}
+
+If \(g\in\trG_n(\trA_{\trQ})\), transport the forward measures by
+\(g\), the backward ones by \(g^{-t}\) with a factor
+\(|\det g|^{-1}\). This defines a chain \(gc\). Indeed the
+factor ensures \eqref{tr:chaindual} by change of variables in
+the Fourier integral. At any fixed level substitution is a
+continuous map into another fixed level, so temperateness is
+preserved. The sharp condition is invariant. For
+\eqref{tr:flow}, the real means and Gaussians transform by the
+real factor. After applying the finite factor \(g_f\) use a
+rational basis of
+\[
+    \{v\in\trQ^j:g_f l v\in\widehat{\trZ}^{\,n}\}
+\]
+which is also an integral basis of this lattice. The lattice lies
+between \(N\trZ^j\) and \(N^{-1}\trZ^j\) for some integer \(N\),
+by bounds on denominators of \(g_f^{\pm1}\). In the new basis the
+finite matrix is integral with an integral left inverse. Indeed
+dependence of its columns modulo a prime would contradict the
+basis property by division by that prime. Thus local left inverses
+can be taken at every prime. A positive multiple \(w\) of the
+measure in \eqref{tr:flow} is absorbed by replacing \(z_0\)
+by \(w z_0\) and \(\rho(t)\) by \(\rho(t/w)\).
+In particular this construction also applies to the backward side.
+For \(\phi\in\mathcal X\) the two limits of \(U_s(\phi)\) give
+\begin{equation}\label{tr:transport}
+        v_{gc}(\phi)=v_c(\phi(g\,\cdot)).
+\end{equation}
+The anomaly is unchanged. In fact
+\(A_{gc}(k)=G_c(o(kg\,\cdot)-o(g\,\cdot))=A_c(k)\)
+by \eqref{tr:scaleG}. A positive rescaling of a side by \(w\)
+scales its anomaly by \(w\) when the dual side is also rescaled
+by \(w\).
+
+Return to \(E\) and the basis of \eqref{tr:basis}. With \(J_E\)
+as there, set
+\[
+     R c=J_E c^\vee,\qquad
+          F_E\phi(x)=F\phi(J_E x).
+\]
+Then \(R^2=1\), \(G_{R c}=G_c\circ F_E\), since \(J_E\) fixes
+\(o,Fo\). In particular \(z'=z\circ R=z(c^\vee)\) as a function
+of \(c\). A chain is \emph{fixed} if
+\[
+   v_c(\phi(a\,\cdot))=v_c(\phi)
+           \qquad(a\in E^\times,\ \phi\in\mathcal X),
+\]
+where \(a\) acts by multiplication on the \(r\) coordinates.
+This condition is preserved by \(G=\trG_r(\trA_E)\) and by \(R\),
+by commutation and \eqref{tr:fieldtranspose}. Notice that
+fixedness is imposed on the valuation. For a general test the
+exact identity, with \(A_c(a)=G_c(o(a\,\cdot))\), is
+\begin{equation}\label{tr:fieldanomaly}
+ G_c(\phi(a\,\cdot))=G_c(\phi)+A_c(a)\phi(0)
+                         -A_{R c}(a)\textstyle\int\phi .
+\end{equation}
+Indeed the difference is a linear combination of evaluation and
+integration by \eqref{tr:balanceprojection}. Evaluate on \(o\)
+and use \(F_E\) on the remaining test \(Fo\). Additivity of the
+anomaly on \(E^\times\), hence its sign under inversion, follows
+first by using only tests of integral zero. This calculation uses
+the product formula \(|\det a|=1\).
+
+\begin{definition}[Numerical data on chains]\label{tr:shtukas}
+The input called \emph{Shtukas} in the source consists of
+numerical data \(N_0\) on the toric algebra of \(\mathcal X\)
+in dimension \(2r\), with the signed inequality \eqref{sg:result},
+and the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item For \(g\in G\), replacing the argument \(v\) of every
+polytope function by \(v\circ(\phi\mapsto\phi(g\,\cdot))\)
+in a product of \(2r\) classes multiplies its degree by
+\(v(g)^{-r}\), where \(v(g)=|\det g|_{\trA_E}\).
+\item For some \(k_0\) and each sequence
+\(\psi_i\in\mathcal X\) with \(\sum b_{k_0}(\psi_i)<\infty\),
+consider the fixed chains \(c\) with
+\(m(c)=\sum_i |v_c(\psi_i)|<\infty\). Call them the tested
+chains for this sequence. There is \(C\) such that for all
+toric \(D\), all polytope functions \(L_i\) and all \(\epsilon>0\)
+\[
+   N_0\biggl([D]\prod_{i=1}^{2r-1}[L_i]\biggr)
+       \ge -C\epsilon
+\]
+whenever \(D(v_c)\ge-\epsilon m(c)\) and
+\(|L_i(v_c)|\le m(c)\) on all tested chains.
+\item With \(k_0\) increased if necessary, for every such sequence
+there is a tested chain \(c_0\) in the tube with the following
+property. Let \(e\) be nonnegative on chains and \(D_j\) toric,
+with
+\[
+      |e(c)-D_j(v_c)|\le \epsilon m(c)
+\]
+on all tested chains for all large \(j\), for each \(\epsilon>0\).
+If
+\begin{equation}\label{tr:detect}
+  \lim_j N_0\biggl([Z_0][D_j]\prod_{i=1}^{2r-2}[L_i]\biggr)=0
+\end{equation}
+for all polytope functions \(L_i,Z_0\) with \(Z_0(v_c)=a z(c)\)
+on \emph{every} chain for a constant \(a\), then \(e(c_0)=0\).
+\end{enumerate}
+\end{definition}
+
+The two testing conditions have distinct roles. The first gives
+continuity of degrees, and the second ensures that a suitably
+supported positive divisor makes a nonzero contribution. We pass
+from these conditions to estimates in two weighted sizes by an
+explicit expansion in Schwartz functions.
+
+Put
+\[
+     b_k^+(\phi)=\max\{b_k(\phi),b_k(F\phi)\},\qquad
+     \mathfrak m_k(c)=\sup_{b_k^+(\phi)\le1,\ \phi\in\mathcal X}v_c(\phi)
+                      \quad(0\le \mathfrak m_k(c)\le+\infty).
+\]
+For \(\mathfrak m_k(c)<\infty\) we have
+\(|v_c(\phi)|\le b_k^+(\phi)\mathfrak m_k(c)\), by homogeneity and
+symmetry. Three elementary test estimates will be useful.
+\begin{enumerate}[label=(\alph*)]
+\item For every fixed \(k\) there are \(j,C\) such that
+\(b_k^+(P_0\phi)\le C b_j(\phi)\) for all tests.
+\item \(b_k^+(\phi(g\,\cdot))\le C_{k,g}b_k^+(\phi)\) for fixed
+\(g\), and \(b_k^+(F_E\phi)\le b_k^+(\phi)\).
+\item For every \(k\) there are \(l\ge k\) and \(\psi_i\in\mathcal X\)
+such that \(\sum b_k^+(\psi_i)<\infty\) and, for each
+\(\phi\in\mathcal X\) with \(b_l^+(\phi)\le1\), there are real
+numbers \(|a_i|\le1\) for which
+\begin{equation}\label{tr:cube}
+                 v_c(\phi)=\sum_i a_i v_c(\psi_i)
+                        \qquad\text{for every chain }c .
+\end{equation}
+\end{enumerate}
+
+\begin{proof}
+The finite Fourier transform at level \(M\) is a matrix with
+\(M^{2n}\) entries per row, each of absolute value \(M^{-n}\).
+It preserves that level. Fourier continuity on \(\trR^n\)
+therefore gives \(p_k^\infty(F\phi)\le C M^n p_j^\infty(\phi)\) for a fixed
+larger \(j\), and similarly for the integral of \(\phi\).
+The projection \eqref{tr:balanceprojection} only adds level-one
+tests. Taking \(M=M_\phi\) and increasing \(j\) proves (a).
+For (b), substitution increases the minimal level by at most a
+fixed factor, using bounds on denominators of \(g_f^{\pm1}\).
+Use the chain rule, equivalence of real norms and the substitution
+formula for the Fourier transform. The sign matrix preserves
+the sizes. The even projection cannot increase \(b_k\), proving
+the assertion for \(F_E\).
+
+For (c), on each window expand the real slices in the real
+orthonormal Hermite functions \(h_\alpha\) of \(\trR^n\), with
+multi-index \(\alpha\). For clarity, at every fixed \(j\),
+\(p_j^\infty(h_\alpha)\ll_j (1+|\alpha|)^{C_j}\) in the real variables.
+Indeed each coordinate multiplication or differentiation sends
+a Hermite function to at most two neighbouring ones with coefficients
+\(O((1+|\alpha|)^{1/2})\). Apply Sobolev embedding to the finitely
+many weighted derivatives defining \(p_j^\infty\).
+Also the coefficients of a Schwartz function have, for every
+\(a\), the bound \(C_a(1+|\alpha|)^{-a}p_{j(a)}^\infty\). Apply the
+\(a\)-th power of \(1-\Delta+|x|^2\) by integration by parts,
+use its eigenvalue \(1+n+2|\alpha|\), and bound the resulting
+\(L^2\) norm. This proves absolute convergence in every seminorm,
+and the sum is the given function by \(L^2\)-completeness.
+
+Let \(u_{M,y,\alpha}\) be \(h_\alpha\) on one cell \(y\), zero
+elsewhere. By (a), \(b_k^+(P_0u_{M,y,\alpha})\ll
+M^j(1+|\alpha|)^b\) with fixed \(j,b\). Choose \(a>b+n\)
+and \(l\ge\max(k,j(a))\) with \(l>j+2n+1\).
+Use all the tests
+\[
+      C_a M^{-l}(1+|\alpha|)^{-a} P_0u_{M,y,\alpha},
+      \qquad M\ge1,\quad y\in C_M,\quad \alpha\in\trN^n .
+\]
+Their sizes have finite sum. For any \(\phi\) as in (c) only
+use the terms with \(M=M_\phi\), taking the other coefficients
+zero. The coefficient bound gives \(|a_i|\le1\). The projected
+sum is \(\phi\), with convergence in all seminorms at one fixed
+level. Continuity of \(G_c\) there proves \eqref{tr:cube}.
+\end{proof}
+
+Applying (c) a second time gives a useful approximation result.
+For the \(k,l\) of (c) and any \(\epsilon>0\), there is a
+polytope function \(L\) such that on \(\mathfrak m_k<\infty\)
+\begin{equation}\label{tr:happrox}
+                    |\mathfrak m_l(c)-L(v_c)|\le\epsilon \mathfrak m_k(c).
+\end{equation}
+Indeed the coefficient cube \(\prod[-1,1]\) is totally bounded
+for the pseudometric \(\sum b_k^+(\psi_i)|a_i-a'_i|\), by
+truncation. Choose an \(\epsilon\)-net within the subset of
+coefficient vectors actually representing members of the
+\(b_l^+\)-unit ball. Take the maximum of the evaluations of
+the corresponding finitely many tests. The estimate follows
+from \eqref{tr:cube}.
+
+\begin{proposition}\label{tr:setting}
+Given the data of Definition~\ref{tr:shtukas}, there are
+\(k_0\le k\le l\), a constant \(C>0\), and a space of places
+\[
+     P=\{c:\ c\text{ fixed},\ \mathfrak m_k(c)<\infty,\ v_c\ne0\},
+        \qquad h_0=C \mathfrak m_k,\qquad h=C \mathfrak m_l
+\]
+with the two indicated heights.
+All the hypotheses of that construction hold with valuations
+\(v_c\), units \(c\mapsto G_c(\phi)\) for arbitrary real tests,
+and the specified convex divisors. For some \(j\),
+\begin{equation}\label{tr:testbound}
+                     |G_c(\phi)|\le b_j(\phi) h(c).
+\end{equation}
+The maps \(c\mapsto gc\) for \(g\in G\) and \(R\) preserve
+\(P\), with bounded pullbacks on the class algebra \(A\), and
+\begin{equation}\label{tr:actiondegree}
+                    N(g^*X)=v(g)^{-r}N(X).
+\end{equation}
+Some \(c_0\in P\) in the tube has the property that for every
+nonnegative tame \(e\) with \(e(c_0)>0\) there is a finite maximum
+\(H\) of units such that
+\begin{equation}\label{tr:exceptional}
+                      N(Z[e][H]^{2r-2})\ne0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply (c) at \(k_0\) to obtain \(k\) and \(\psi_i\).
+Use \eqref{tr:happrox} at \(k\) to obtain \(l\), and (a) at
+\(l\) to choose \(C,j\). Use \(C\psi_i\) in
+Definition~\ref{tr:shtukas}. By \eqref{tr:cube}, every tested
+chain has \(C \mathfrak m_k(c)\le m(c)\).
+The tested chain \(c_0\) given by (iii) belongs to \(P\) by
+Corollary~\ref{tr:tubenonzero}. Both heights are positive on \(P\)
+by homogeneity and \(v_c\ne0\), and \(h\le h_0\).
+We have \eqref{tr:testbound} by (a) and
+\eqref{tr:balanceprojection}. The strong height is convex by
+\eqref{tr:happrox}, using positive rational approximations to \(C\).
+Indeed \(\mathfrak m_l\le \mathfrak m_k\), so the rescaling error is bounded in
+the weak height.
+
+Under the hypotheses of the one-sided bound following
+\eqref{tr:see}, the tests of Definition~\ref{tr:shtukas}(ii)
+are automatically satisfied. A tested chain with \(v_c\ne0\)
+belongs to \(P\), while all toric divisors vanish at the zero
+valuation. Thus \eqref{tr:see} holds, yielding the completion
+and sign inequality. The action statements follow from (b),
+\eqref{tr:transport}, Definition~\ref{tr:shtukas}(i) and
+Lemma~\ref{tr:pullback}, using inverses to preserve nonvanishing.
+For \(R\) use \(R^2=1\). Its pullback requires no numerical
+invariance assumption.
+
+Finally extend \(e\) by zero on the other chains and take
+the approximants \(D_j\) of \eqref{tr:near}. They approximate
+on tested chains as required, also at the zero valuation.
+If \eqref{tr:exceptional} failed, the limit in \eqref{tr:detect}
+would be
+\[
+                   a N\biggl(Z[e]\prod_i[L_i|_P]\biggr)=0.
+\]
+For the equality to zero expand the vanishing expression for
+\(H=\sum L_i|_P\), itself a finite maximum of units. Each mixed
+term is nonnegative by positivity with one effective and the
+other factors convex, so each is zero. This gives \(e(c_0)=0\)
+by (iii), a contradiction.
+\end{proof}
+
+In particular \(R\) supplies the operator \(\mathcal R\) used
+in \S\ref{tr:frame}. Formula \eqref{tr:productrelation} and
+locality give \(Z^2=0\) and, after reflection,
+\((Z')^2=0\). A product containing \(Z\) can be tested on any
+of the sharp loci with a prescribed exceptional prime. This
+proves precisely the freedom of choice used in
+Lemma~\ref{tr:rigid}.

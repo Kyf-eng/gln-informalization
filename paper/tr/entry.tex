@@ -1,0 +1,512 @@
+\section{Estimating the entry time of an atom}\label{tr:entry}
+
+We now begin the construction needed for
+Theorem~\ref{tr:basicintegral}. It will also give a precise
+local rule for multiplying classes. On a sharp chain a nonzero
+point first occurs at a particular time. On a blurred chain
+the analogous event is that its Gaussian damping passes a
+specified threshold. The data defining the convex cone are
+the \emph{integrated} evaluations \(G_c(\phi)\). The problem is
+to recover the times from those data, with estimates which
+survive sums over atoms and are uniform as the blur tends to
+zero. Throughout this section we use
+\begin{equation}\label{tr:unitbound}
+ |G_c(\phi)|\le C b_k(\phi)h(c),\qquad
+           0\le z(c)\le C h(c)
+\end{equation}
+for fixed \(C,k\), as in Proposition~\ref{tr:setting}. Constants
+in the estimates may depend on these data and \(n\).
+Write \(h=h(c)\) in bounds.
+
+\subsection{Addresses and probes}
+
+In a window \(N=(D,M)\), atoms form an abelian group. On a sharp
+chain take the union of the increasing projected groups over
+\(I_M\). Each nonzero point \(a\) has a finite first time
+\(t_a\in I_M\), by early exclusion and right continuity. Its
+address \((u_a,b_a)\in\trR^n\times(\trZ/DM\trZ)^n\) is the
+point itself. At a blurred beginning use \(a\in\trZ^j\) and put
+\[
+  (u_a,b_a)=(ga/D,la\bmod DM),\qquad
+   t_a=\tfrac z2\log B[a/D]\quad(a\ne0).
+\]
+The logarithm is defined in every rank by the temperateness
+argument at the end of Lemma~\ref{tr:flipidentity}. The address
+need not be injective in this case. At time \(t\), write
+\(b_t(a)=B_t[a/D]=e^{2(t_a-t)/z}\) for \(a\ne0\), and
+\(b_t(0)=0\). On a sharp chain set \(b_t(a)=0\) for present
+atoms, those with \(a=0\) or \(t_a\le t\), and disregard
+absent atoms. The spread is \(s(t)=\sqrt{\operatorname{tr}B'_t}\),
+zero on a sharp chain. For every positive \(w\) use the cap
+\[
+        c_w(t)=t-z\log^+(s(t)/w)
+\]
+with \(\log^+0=0\). On a blurred chain this is the last time
+\(\le t\) with spread at most \(w\).
+A distance to an address below means Euclidean distance at equal
+finite residue, and \(+\infty\) at different residues. Say that
+the closed \(w\)-ball at \(x\) is missed until \(t\) if every
+nonzero atom addressed there has \(t_a\ge t\).
+
+Choose a radial smooth nonnegative function \(\rho\) supported in
+the unit ball, with \(0\le\rho\le1\), \(\rho(0)=1\), and
+nonnegative Fourier transform, by taking a normalized
+autocorrelation. Write \(\rho_w(u)=\rho(u/w)\),
+\(b_{w,M}(u,y)=\rho_w(u){\bf1}_{M\widehat{\trZ}^{\,n}}(y)\).
+For an integer \(d_0\ge1\) and address \(x\) define the probe
+\begin{equation}\label{tr:probe}
+  e_{d_0,w}(x)=
+  \min_{\widetilde x\mapsto x}
+        G_c\big(b_{w,d_0M}-b_{w,d_0M}(\cdot-\widetilde x)\big).
+\end{equation}
+There are just \(d_0^n\) relevant lifts. For \(d_0=1\) this is a
+unit divisor. In general its negative is convex, also after
+taking an infimum of the probes over a compact set of addresses.
+Indeed real translation is continuous in the size \(|\cdot|_h\)
+by \eqref{tr:unitbound} and the mean value bound on derivatives.
+Approximate the compact set by finite nets. In particular
+\begin{equation}\label{tr:crudep}
+ |e_{d_0,w}(x)|\ll
+       (1+DMd_0+w+w^{-1}+|x_\infty|)^C h .
+\end{equation}
+The real Lipschitz constant on bounded address sets of a fixed
+residue satisfies the same type of bound.
+
+An address has \emph{entered by \(t\)} if it is the address of a
+nonzero atom with \(t_a\le t\), or, in the sharp case, belongs to
+the window projection of \(H_t\), or, in the blurred case, is of
+the form
+\[
+            ((B'_t)^{1/2}y,0),\qquad |y|\le\sqrt n .
+\]
+The second condition includes the core after the end of the
+atomic interval. The last condition permits a displacement in
+the directions of Gaussian spreading.
+
+\begin{proposition}\label{tr:probeest}
+Suppose \((-\infty,t)\subset I_M\) and that the \(2w\)-ball
+at zero is missed until \(t\).
+\begin{enumerate}[label=(\roman*)]
+\item If the \(2w\)-ball at \(x\) is also missed until \(t\)
+and the distance of \(x\) to zero exceeds \(2w\), then
+\[
+               c_w(t)-Cz\le e_{d_0,w}(x)+z_{d_0}.
+\]
+\item If \(x\) has entered by \(t\) and its distance to zero
+exceeds \(w\), then on a sharp chain \(e_{1,w}(x)\le t\).
+On a blurred chain, for \(w\le d_0 M\),
+\[
+   e_{d_0,w}(x)\le c_w(t)+Cz+
+        C\frac{w}{d_0 M}\big(1+\log^+(s(t)/w)\big)h.
+\]
+\end{enumerate}
+\end{proposition}
+
+On a sharp chain assertion (ii) was proved in the recovery
+argument. At the last endpoint use translation by a lift in
+\(D_*\), which kills the tail by \eqref{tr:whole}.
+For (i), before time \(t\) the fine bump sees only the origin
+and the translate sees no atoms. The Fourier transform of the
+difference has nonnegative real part. Thus for any atomic
+parameter \(s\) with \(t_M(s)<t\) its evaluation is at least
+\(t_{d_0M}(s)\), by \eqref{tr:before} and \eqref{tr:annihilator}.
+On sharp chains
+\[
+     t_{d_0M}(s)\ge t_{d_0M}(\sigma_{d_0}s)
+                        = t_M(s)-z_{d_0}.
+\]
+The equality follows by scaling \(K_M\) to \(K_{d_0 M}\) and
+using \eqref{tr:scaleU} in the clock normalization. Take the
+supremum over \(s\).
+
+\subsection{The blurred case. Packing and a mass bound}
+
+We need an estimate for times \emph{after} the first entry. A
+bound on the number of vectors at the first time gives no such
+estimate by itself. We derive one by comparing the mass with
+its value one multiplicative step earlier.
+
+Write \(m_u=m_{M,u}\) on a blurred chain, independent of \(M\).
+For an adelic bump at a lifted address and modulus \(M_1=d_0 M\),
+its summands are indexed by \(v\in\trQ^j\) with \(lv\) in the
+indicated coset modulo \(M_1\widehat{\trZ}^{\,n}\). If nonempty,
+this set of indices is a translate of \(M_1\trZ^j\), by the
+integral retraction. At a reference time \(t_0\) of spread at
+most \(w\), a useful Euclidean coordinate is
+\begin{equation}\label{tr:embedded}
+       \big(B_{t_0}^{1/2}v,\ (gv-x_\infty)/w\big).
+\end{equation}
+If the \(2w\)-ball at zero is missed until \(t_0\), different
+such points are at least \(d_0\) apart. Indeed divide their
+difference in index by \(d_0\) to obtain a nonzero vector of
+\(M\trZ^j\). Its first coordinate before multiplication has length
+at least one or its second length exceeds two.
+
+At \(u=t_0-az\), \(a\ge0\), the contribution for any real bump
+bounded by one and supported in radius \(w\) about \(x_\infty\)
+is at most
+\begin{equation}\label{tr:tailatom}
+ C\exp\left(-c_1 e^{2a}
+       \left(B_{t_0}[v]+(|gv-x_\infty|/w-1)_+^2\right)\right).
+\end{equation}
+Use \(B'_u=e^{-2a}B'_{t_0}\) and a Gaussian tail bound in
+\(\trR^n\). If every index being summed has either first coordinate
+of length at least one or second coordinate of length at least
+two, summation costs \(O(e^{-a})\), since balls of radius \(l\)
+in \eqref{tr:embedded} contain \(O((1+l)^{2n})\) points and the
+exponent controls their squared radii up to an absolute factor.
+If the alternative holds with lengths \(d_0\) or \(2d_0\),
+the bound improves to \(O_A(d_0^{-A}e^{-a})\) for any fixed
+\(A\). In particular this stronger alternative holds for the
+nonzero indices of a bump in the finite zero cell centered at
+the origin.
+
+Apply this estimate at \(t_0=c_w(t)\) under the hypotheses
+of (i). The centered sum is at least the zero contribution
+\(1-O(e^{-a})\), by the Lipschitz estimate for \(\rho\). The
+translated sum is \(O(e^{-a})\), including its possible
+zero index. Thus the accumulated mass of the difference up to
+\(t_0\) is at least \(t_0-Cz\). Its subsequent increments are
+nonnegative by the Fourier sign. This proves (i).
+
+For \(|f|\le1\), \(\trsupp f\subset\{|x|\le w\}\) and
+\(0<w\le M_1\), we now prove the uniform sparsity estimate
+\begin{equation}\label{tr:sparse}
+  \left|m_u\big(f\,{\bf1}_{M_1\widehat{\trZ}^{\,n}}\big)
+                 -\int f\,d\gamma_{B'_u}\right|
+       \le C\frac{w}{M_1}\frac{h}{z}.
+\end{equation}
+Its proof has a bootstrap step, which we include to keep the
+dependence on \(h/z\) explicit.
+
+\begin{lemma}\label{tr:sparseshift}
+Let \(S\ge1\) be any uniform bound for \(m_u(b_{1,1})\) over
+all times. Then \eqref{tr:sparse} holds with \(S\) in place
+of \(h/z\).
+\end{lemma}
+\begin{proof}
+At modulus one and for \(f(x)=e^{-\pi|x|^2}\) the full sum is
+\(\ll S\). Indeed every real translate of \(b_{1,1}\) has mass
+at most \(S\) by positivity of the Fourier transform of its
+translation difference. Cover \(\trR^n\) by translates of a small
+ball on which \(\rho\ge1/2\), and sum the Gaussian maxima on a
+regular grid. For this Gaussian the summand at \(v\in\trZ^j\)
+is
+\[
+          \det(1+B'_u)^{-1/2}e^{-\pi Q_u[v]}
+\]
+by ordinary Gaussian integration. It decreases along each
+integral ray.
+
+Put \(k_1=\lfloor M_1/w\rfloor\ge M_1/(2w)\) and
+\(u'=u+z\log(k_1/M_1)\). The absolute summand for \(f\) at
+\(v=M_1 l\) is at most \(e^\pi\) times the Gaussian summand
+at \(u'\) for \(k_1 l\). The damping agrees and the argument
+of the Gaussian has been multiplied by \(k_1/M_1\), bringing
+it into the unit ball wherever \(f\) contributes. The sum of
+the new terms for \(l\ne0\) is at most \(1/k_1\) times the
+full Gaussian sum. Group by primitive oriented rays and use
+monotonicity on blocks of length \(k_1\). This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{tr:upperprobe}
+Under the hypotheses of Proposition~\ref{tr:probeest}(ii)
+in the blurred case, its conclusion holds with \(S z\) in
+place of \(h\) for any \(S\) as in Lemma~\ref{tr:sparseshift}.
+\end{lemma}
+\begin{proof}
+Use a lift \(\widetilde x\) given by the actual atom
+\((gv,lv)\), or by the indicated Gaussian displacement with
+finite coordinate zero. In either case it is in \(D_*\), by
+the support condition of Definition~\ref{tr:begins}. For
+\(b=b_{w,M_1}\) put \(d_x=b-b(\cdot-\widetilde x)\). Then
+\begin{equation}\label{tr:steady}
+ 0\le m_u(d_x)\le
+          \min(1,\pi n e^{2(t-u)/z})m_u(b).
+\end{equation}
+The lower bound is Fourier positivity and the bound by \(m_u(b)\)
+is immediate. For an actual atom average the two translated
+sums by evenness. After relabelling, the translated weights at
+index \(v_0\) average to
+\[
+    \tfrac12\sum_\pm e^{-\pi B_u[v_0\pm v]}
+                     \ge e^{-\pi B_u[v_0]}e^{-\pi B_u[v]} .
+\]
+Use \(B_u[v]\le e^{2(t-u)/z}\). For the Gaussian displacement,
+represent the noise as \((B'_u)^{1/2}W\), with density
+\(e^{-\pi|W|^2}\) for \(W\). The corresponding shift in \(W\)
+has squared length at most \(n e^{2(t-u)/z}\), so the same
+averaging proves the bound.
+
+The tail in \eqref{tr:whole} vanishes on \(d_x\).
+Until \(t_0=c_w(t)\) the centered mass is at most
+\(1+C e^{(u-t_0)/z}\) by \eqref{tr:tailatom}. This bounds its
+regularized contribution, and hence that of \(d_x\), by
+\(t_0+Cz\). Subsequently bound \(m_u(b)\) by
+\[
+        \int \rho_w\,d\gamma_{B'_u}+C(w/M_1)S.
+\]
+The second term times the minimum in \eqref{tr:steady} integrates
+to \(O((w/M_1)S(t-t_0+z))\). The first costs \(O(z)\). Indeed
+if \(t_0=t\) use the exponential in the minimum. Otherwise the
+spread is \(w e^{(u-t_0)/z}\), and projection on a largest
+eigendirection bounds the probability of a ball of radius
+\(w\) by \(O_n(e^{-(u-t_0)/z})\).
+\end{proof}
+
+\begin{lemma}\label{tr:massbound}
+On every blurred chain, \(z\,m_u(b_{1,1})\ll h\) uniformly in \(u\).
+\end{lemma}
+\begin{proof}
+Let \(\tau\) be the first time when the spread reaches \(6\)
+or a nonzero integral vector \(v\) with \(|gv|\le6\) satisfies
+\(B_\tau[v]\le1\). This time exists and is finite, since the
+spread increases exponentially, and \(B+g^tg>0\) leaves only
+finitely many candidates up to any finite time. Work initially
+with
+\[
+             Y=h+z+(-\tau)_+,\qquad t_*=\tau-z\log2 .
+\]
+At \(t_*\) the spread is at most three and no nonzero integral
+vector with \(|gv|\le6\) has \(B_{t_*}[v]<1\).
+Consequently for fixed smooth \(f\) supported in the ball of
+radius three we have
+\begin{equation}\label{tr:earlymass}
+ m_u(f{\bf1}_{\widehat{\trZ}^{\,n}})
+      = f(0)+O_f(e^{(u-t_*)/z})\qquad(u\le t_*).
+\end{equation}
+Use \eqref{tr:tailatom} with \(w=3\) and the first moment of the
+noise for the zero term.
+
+Write \(m(u)=m_u(b_{1,1})\), \(\lambda=z\log2\), and put
+\[
+  f=\rho-\rho*\rho_2/\textstyle\int\rho_2,\qquad
+      g(u)=m_u(f{\bf1}_{\widehat{\trZ}^{\,n}}).
+\]
+Here \(f\) has integral zero, support of radius three and
+nonnegative Fourier transform
+\(\widehat\rho(1-\widehat\rho_2/\int\rho_2)\).
+By \eqref{tr:earlymass}, \eqref{tr:whole}, Fourier positivity
+of the tail, and \eqref{tr:unitbound},
+\[
+           g(u)\ge0,\qquad
+              \int_{t_*}^\infty g(u)\,du\ll h+z+(-t_*)_+\ll Y .
+\]
+Also
+\[
+                  m(u)-m(u-\lambda)\le g(u).
+\]
+In fact \(m_u(b_{2,2})=m(u-\lambda)\) by replacing the integral
+index \(v\) by \(2v\). The real Fourier transform of
+\(b_{2,2}+f{\bf1}_{\widehat{\trZ}^{\,n}}-b_{1,1}\) is nonnegative.
+For integral finite frequencies this reduces to
+\(\widehat\rho(2\xi)(1-\widehat\rho(\xi)/\int\rho)\ge0\),
+and elsewhere only the nonnegative first term can occur.
+
+Iterating the difference bound until the argument is \(\le t_*\)
+and integrating over an interval \([u_0,u_0+\lambda]\) yields
+\[
+          \int_{u_0}^{u_0+\lambda}m(u)\,du
+                      \ll \lambda+\int_{t_*}^\infty g(u)\,du .
+\]
+The contributing translates of this interval are disjoint up to
+endpoints, and \(m\) is bounded before \(t_*\).
+Throughout the interval \(m(u)\ge2^{-n}m(u_0)\), by monotonicity
+of the damping weights and comparison of the Gaussian densities
+in the subspace of the noise. Thus we have the preliminary
+bound \(m(u_0)\le C_0Y/z\) with \(C_0\ge1\).
+
+To remove \(\tau\), use the window \(D=6,M=1\). There is an
+entered address at \(\tau\) of real norm \(\le6\) and distance
+from zero \(>1\). If the spread reaches \(6\) use a vector of
+length \(6\) on the greatest axis of \(B'_\tau\), allowed since
+the greatest eigenvalue is at least \(36/n\). Otherwise take the
+integral vector \(v\) giving first entry. Divide it by the largest
+power of \(6\) dividing all its coordinates, and then by \(6\)
+once more. The new rational vector still satisfies both bounds
+and has nonzero finite residue by primitivity of \(l\). In
+this window the two-ball at zero is missed until \(\tau\).
+Evaluate \eqref{tr:probe} at \(w=1\) with \(d_0\) a large
+\emph{fixed} integer. By \eqref{tr:crudep} and
+Lemma~\ref{tr:upperprobe},
+\[
+       -C_{d_0}h\le e_{d_0,1}(x)
+             \le\tau+Cz+C(1+\log6)C_0Y/d_0 .
+\]
+Choose \(d_0\) so that the last coefficient is at most \(1/2\).
+Then \(Y\ll h+z\ll h\), proving the lemma.
+\end{proof}
+
+Together Lemmas~\ref{tr:sparseshift}--\ref{tr:massbound}
+prove \eqref{tr:sparse} and complete the proof of
+Proposition~\ref{tr:probeest}.
+
+\subsection{Stopping times and early bounds}
+
+For a positive radius \(w\), let \(T_w\) be the end of the
+interval of \(t\) such that \((-\infty,t)\subset I_M\),
+\(s(t)\le w\) and the \(w\)-ball at zero is missed until \(t\).
+The admissible set is \((-\infty,T_w]\) and is independent of the
+denominator \(D\). Indeed a zero residue means exactly membership
+in \(M\widehat{\trZ}^{\,n}\). In the blurred case it corresponds
+to an index \(v\in M\trZ^j\). The set is nonempty by early
+exclusion and Gaussian scaling. It is bounded above by spread
+growth in the blurred case. On an unbounded sharp time interval
+the union of the groups is dense by the upper-end limit of
+\(U_s\), which ensures a nonzero point of the zero cell in the
+real ball. In all cases the endpoint satisfies the conditions
+by passage from below.
+
+\begin{lemma}\label{tr:shell}
+When \(6\mid DM\), at time \(T_w\) some address in the shell
+\[
+ \mathfrak S_w=\{(u,0):w/2\le |u|\le w\}
+    \ \cup\
+     \{(u,b):\operatorname{ord}(b)=6,\ |u|\le w/6\}
+\]
+has entered. For any address in the shell, the ball of radius
+\(w/6\) there is missed until \(T_{2w}-2z\).
+\end{lemma}
+\begin{proof}
+At \(T_w\) either the spread reaches \(w\), or a nonzero atom
+of the \(w\)-ball at zero enters, or the sharp atomic interval
+ends. Otherwise the conditions persist slightly longer, by
+finiteness of relevant atoms up to a slightly later time.
+For the spread use a length \(w\) displacement on the greatest
+axis. For a sharp nonzero atom of residue zero, multiply by an
+integer to put the real norm in \([w/2,w]\). For a blurred
+atom there, its index is \(M v\), \(v\in\trZ^j\setminus\{0\}\)
+primitive in the sense that the gcd of its coordinates is one.
+Otherwise division by the gcd would give an earlier occurrence.
+Use the atom of index \(Mv/6\). Its real norm is at most \(w/6\)
+and its residue has order six by the integral retraction.
+If the sharp interval ends, the core contains a real line or a
+line at every finite prime. A real line gives the first type.
+In the other case take purely finite vectors on a \(2\)-line
+and a \(3\)-line of orders two and three modulo \(M\widehat{\trZ}^n\)
+inside the window and add. Such vectors exist by scaling a
+primitive local vector, since \(6\mid DM\).
+
+For a nonzero atom near the first type of address, the residue
+is zero and the real norm \(<2w\). For one near the second,
+multiplication by six gives a zero residue and real norm at most
+\(6(w/6+w/6)=2w\). If it is sharp and the multiple is zero,
+it would be a purely finite element whose order divides a power
+of a single prime, contradicting order six. In the blurred
+case its entry time increases by \(z\log6<2z\) under multiplication.
+In the sharp case the entry time of the multiple can only decrease.
+\end{proof}
+
+In particular, for \(0<12\delta\le w\), the shell minimum
+\(L_{d_0,\delta}(w)=\inf_{x\in\mathfrak S_w}e_{d_0,\delta}(x)\)
+satisfies
+\begin{align}
+  c_\delta(T_{2w})-Cz-z_{d_0}
+                            &\le L_{d_0,\delta}(w),\nonumber\\
+ L_{d_0,\delta}(w)
+    &\le c_\delta(T_w)+Cz+
+            C\frac{\delta}{d_0 M}(1+\log(w/\delta))h
+                    \label{tr:shelltime}
+\end{align}
+where for the second inequality we require \(6\mid DM\),
+\(d_0=1\) in the sharp case, and \(\delta\le d_0 M\)
+in the blurred case. On a sharp chain the last error term can
+be omitted. Use Proposition~\ref{tr:probeest} and the fact that
+the cap is increasing and 1-Lipschitz.
+
+\begin{proposition}\label{tr:early}
+Let \(R\ge \max(2,DM)\). There are fixed \(C,l\) with the
+following bounds.
+\begin{enumerate}[label=(\roman*)]
+\item \(T_1>-R^C h\), and \(t_a\ge-R^C h\) for every nonzero
+atom with \(|u_a|\le R\).
+\item If \(\tau\in I_M\) and its ball is moderate at radius
+\(R\), then \(\tau\le R^C h\).
+\item Under (ii), with \(A_\tau(a)=(\tau-t_a)_+\) for \(a\ne0\),
+\[
+    \sum_{a\ne0}(1+|u_a|)^{-l} A_\tau(a)\le R^C h .
+\]
+For a test \(\phi\) fitting the window, and
+\(\phi_a=\phi(u_a,b_a)\) in window notation, one has
+\begin{equation}\label{tr:age}
+ \left|U_{t_M^{-1}(\tau)}(\phi)-\tau\phi(0)
+                 -\sum_{a\ne0}\phi_a A_\tau(a)\right|
+                    \le R^C p_l^\infty(\phi)\,z .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (i) the denominator may be enlarged to \(6D\) for the bound
+on \(T_1\). Use \eqref{tr:shelltime} with \(w=d_0=1\),
+\(\delta=1/12\), and \eqref{tr:crudep}. Since \(z\ll h\),
+this gives the bound after increasing \(C\). A nonzero atom
+entering strictly earlier has address of distance greater than
+one from zero and spread at entry \(\le1\). Use
+Proposition~\ref{tr:probeest}(ii) with \(w=1/4\), \(d_0=1\),
+and \eqref{tr:crudep} again.
+
+For (ii) put \(t=\tau-z\log(2R)\). The zero cell has no
+nonzero atom of \(|u_a|\le3/(4R)\) entering before \(t\).
+Indeed its length at \(\tau\) would be \(<1/R\), by
+\(b_\tau(a)\le(2R)^{-2}\). An atom in the zero cell cannot be
+pure torsion. Set \(w=1/(8R)\) and take \(x\) of zero residue
+and real norm \(1/(2R)\). These choices satisfy (i) of
+Proposition~\ref{tr:probeest}. Its lower bound with \(d_0=1\),
+the spread bound \(s(t)\le R\) and \eqref{tr:crudep} give
+\(\tau\le R^C h\).
+
+For (iii) consider the configuration at \(\tau\). In a sharp
+ball the real projections are \(R^{-1}\)-separated, with
+multiplicity at most \((DM)^n\). In a blurred ball the vectors
+\((B_\tau^{1/2}a/D,u_a)\) are \(R^{-1}\)-separated by
+\eqref{tr:moderate}. In particular in both cases for fixed
+\(A>2n+1\),
+\begin{equation}\label{tr:earlypack}
+   \sum_{a\ {\rm present}}
+          e^{-b_\tau(a)}(1+|u_a|)^{-A}\ll_A R^{C_n},
+\end{equation}
+where all atoms count as present in the blurred case.
+Use disjoint balls in each unit shell. The atoms with positive
+age have \(b_\tau(a)\le1\), and by (i) and (ii)
+\(A_\tau(a)\le(R+|u_a|)^{C'}h\). This gives the first bound
+by taking \(l\) sufficiently large.
+
+In the sharp case \eqref{tr:age} is an equality with zero error
+by \eqref{tr:before} and summation over the first appearances.
+For the blurred case the noise at \(t\le\tau\) is
+\(Y_t=e^{(t-\tau)/z}(B'_\tau)^{1/2}W\) with \(W\) a standard
+Gaussian in our normalization. By the mean value theorem and
+\(1+|u_a|\le(1+|u_a+\lambda Y_t|)(1+|Y_t|)\) for \(0\le\lambda\le1\),
+\[
+  \mathbb E|\phi(u_a+Y_t,b_a)-\phi_a|
+       \ll_A p_{A+1}^\infty(\phi)
+                 (1+|u_a|)^{-A} R^{A+1}e^{(t-\tau)/z}.
+\]
+Since the damping at \(t\) is at most \(e^{-\pi b_\tau(a)}\),
+summation and integration give the stated error. Replacing the
+damping by an indicator of entry costs for each nonzero atom
+\[
+ \int_{-\infty}^\tau
+     |e^{-\pi b_t(a)}-{\bf1}_{t\ge t_a}|\,dt
+  =\frac z2\int_{b_\tau(a)}^\infty
+            |e^{-\pi y}-{\bf1}_{y\le1}|\,\frac{dy}{y}
+     \ll z e^{-b_\tau(a)}.
+\]
+Use \eqref{tr:earlypack} again and include the regularizing
+origin term of \eqref{tr:before}.
+\end{proof}
+
+\begin{corollary}\label{tr:loggap}
+For a fixed window and a compact set of addresses disjoint from
+zero we have, uniformly on that set for sufficiently small \(w>0\),
+\[
+                  e_{1,w}(x)\ge -C(1+|\log w|)h .
+\]
+\end{corollary}
+\begin{proof}
+Take a fixed sufficiently large \(R\) so that the relevant
+balls of radius \(2w\) lie within real radius \(R\).
+At \(t=-R^C h\) both miss conditions hold by
+Proposition~\ref{tr:early}, with \(s(t)\le1\).
+Apply Proposition~\ref{tr:probeest}(i) and \eqref{tr:unitbound}.
+\end{proof}

@@ -1,0 +1,415 @@
+\subsection{Reading the covariance by a slab}
+\label{tr:slab}
+
+The error \(O_{\rm pol}(z)\) of Lemma~\ref{tr:roughage}
+can be substantial. The next two steps recover the blur and
+the missing part of each age. In both steps, quantities
+\(D=O_{\rm pol}(z+\epsilon h)\) may be studied by means of
+labels on
+\[
+                          P_*=\{c:z\ge\epsilon h\}.
+\]
+In fact \(z_*={\bf1}_{P_*}z\in\mathcal D_0\) by small error,
+and \(D\in\mathcal D_0\) if and only if \(D/z\) is a label
+for \(z_*\). This follows by discarding the small error
+outside \(P_*\).
+
+\begin{lemma}\label{tr:covariance}
+The entries of \(B'_y\) are labels for \(z\), with
+\(B'_y=0\) on sharp chains.
+\end{lemma}
+\begin{proof}
+For a fixed unit vector \(\xi\) write
+\(d(t)=\sqrt{B'_t[\xi]}\) and \(d=d(y)\).
+Take \(\delta=\epsilon/(C_1 W)\) for a sufficiently large
+constant \(C_1\), so \(s(y)\le\delta^{-1}\).
+Use the anisotropic bump
+\[
+       f_\delta(u)=\rho\big(\delta^{-4}u+
+                            \delta^{-8}\langle \xi,u\rangle\xi\big),
+                \qquad b=f_\delta{\bf1}_{M\widehat{\trZ}^{\,n}} .
+\]
+It has nonnegative Fourier transform and support at infinity
+within \(|u|\le\delta^4,\ |\langle \xi,u\rangle|\le\delta^8\).
+Set
+\[
+       L_\delta=\inf_{|a|=1}G_c\big(b-b(\cdot-(a,0))\big).
+\]
+Its negative is convex. We shall prove
+\begin{align}
+        (y-L_\delta)_+&\ll z(1+|\log\delta|),
+                                           \label{tr:slablow}\\
+ d^2&=\delta^{16}e^{2T}
+            \exp\big(2(y-L_\delta)_+/z\big)+O_{\rm pol}(\epsilon)
+                         \quad(c\in P_*),\label{tr:slabinv}
+\end{align}
+where \(T\) is a constant. Thus the first positive part belongs
+to \(\mathcal D_0\), by the maximum rule in \(\mathcal U\)
+and \(e\ge z\). On \(P_*\) its ratio to \(z\) is a label
+for \(z_*\). The exponential including its prefactor has
+polynomially bounded first two derivatives on the interval
+of occurring values, by monotonicity and the second formula.
+Applying \eqref{tr:secondorder} gives \(z B'_y[\xi]\in
+\mathcal D_0\). Polarization in \(\xi\) proves the lemma.
+
+On sharp chains \(L_\delta\ge y\) by the miss at zero in
+radius \(w\). On blurred chains the mass of the zero atom
+against \(b\) equals
+\[
+        P(d(t)/\delta^8)+O(s(t)/\delta^4),\qquad
+        P(v)=\int_{\trR}\rho(v x\xi)e^{-\pi x^2}\,dx ,
+\]
+by the Lipschitz bound. Both the mass and the profile are
+at most \(\min(1,2\delta^8/d(t))\) for \(d(t)>0\), by the
+one-dimensional Gaussian marginal. Also \(P(v)=1+O(v)\)
+near zero. In particular
+\[
+             T=\int_{\trR}(P(e^a)-{\bf1}_{a\le0})\,da
+\]
+is finite and independent of \(\xi\) by radiality.
+
+Suppose \(d>0\). For times \(t\le y\) with
+\(s(t)\le\delta^4,\ d(t)\le\delta^8\), the accumulated
+difference against every unit translate up to \(t\) is at
+least \(t-O(z)\), by the zero term estimate above and
+\eqref{tr:tailatom} for the translated sum. To justify the
+packing here, all nonzero vectors in the finite zero cell
+with real norm \(\le2\) satisfy \(b_y(a)\ge1\), by the
+miss at zero. At \(t\) the other vectors have real norm
+greater than two, and every translate has center at distance
+one from zero. Thus the packing argument at radius \(\delta^4\)
+applies. Subsequent contributions are nonnegative.
+Taking
+\[
+ t=y+z\log\min\{1,\delta^4/s(y),\delta^8/d\}
+\]
+gives \eqref{tr:slablow}. It also gives
+\[
+    \delta^8\exp((y-L_\delta)_+/z)
+                     \ll \max(\delta^8,\delta^4s(y),d).
+\]
+The same proof omitting the last ratio covers \(d=0\).
+Thus \eqref{tr:slabinv} holds for \(d\le\delta\).
+
+Assume now \(c\in P_*\) and \(d\ge\delta\). We claim
+\begin{equation}\label{tr:slabprofile}
+        L_\delta=y+z\log(\delta^8/d)+zT+O(\delta z).
+\end{equation}
+The main term is the regularized integral of
+\(P(d(t)/\delta^8)\) by substitution. Split at
+\(t_1=y+6z\log\delta\), where
+\(s(t_1)\le\delta^5\) and \(d(t_1)\ge\delta^7\).
+Up to \(t_1\), the error in replacing the zero term by
+the profile is \(O(\delta e^{(t-t_1)/z})\).
+The same estimate holds for the other centered terms and
+the entire translated mass, uniformly on the sphere.
+Indeed at \(t_1\) any nonzero index in the zero cell either
+has damping length at least \(\delta^{-6}\), or its mean
+has norm greater than two. In the latter case its distance
+from the center or a unit translate, in units \(\delta^4\),
+is at least \(\delta^{-4}\). The translated zero term has
+this latter bound as well. Apply \eqref{tr:tailatom} and
+sum over the separated set, as after that formula.
+Beyond \(t_1\) the profile has integral \(O(\delta z)\).
+This proves the lower bound by Fourier positivity.
+
+For the upper bound choose a unit translate in a largest
+eigendirection at \(t_2=y-z\log\delta\). Since
+\(s(t_2)\ge1\), it is a Gaussian displacement of the type
+in Proposition~\ref{tr:probeest}(ii). Its tail in
+\eqref{tr:whole} vanishes, and \eqref{tr:steady} holds
+also for this bump, by the identical averaging argument.
+The integral of the zero term after \(t_1\) is at most
+\(2\delta z\) by its marginal bound. All other terms cost
+\[
+        O\left(\delta^4\frac hz(t_2-t_1+z)\right)
+                  =O(\delta z)
+\]
+by \eqref{tr:sparse} and \(h/z\le1/\epsilon\).
+This proves \eqref{tr:slabprofile}. With \(C_1\) sufficiently
+large, \(L_\delta\le y\) in this case, and exponentiation
+gives \eqref{tr:slabinv}, since \(d\le W\).
+\end{proof}
+
+\subsection{A single atom at several scales}
+\label{tr:singleatom}
+
+On a blurred chain define, for \(v>0\),
+\begin{align*}
+   \ell_0(s)&=1-\exp(-\pi e^{-2s}),\\
+   \mathfrak l(Q',v)&=\int_{\trR}
+       \left(\ell_0(s)\int\rho(e^s x/v)\,d\gamma_{Q'}(x)
+                                      -{\bf1}_{s\le0}\right)ds,\\
+   S_v(\tau)&=\tau+z\mathfrak l(B'_\tau,v).
+\end{align*}
+These integrals converge by the first moment bound at the
+lower end and \(\ell_0(s)\le\pi e^{-2s}\) at the upper end.
+In particular \(S_v(\tau)\le\tau+2z\). It is the regularized
+integral, in the clock variable \(t\), of
+\[
+       \ell_0((t-\tau)/z)\int \rho_v\,d\gamma_{B'_t}.
+\]
+So it measures the mass missing when the damping of one atom
+at time \(\tau\) is taken into account. The following elementary
+extrapolation estimates the undamped entry with arbitrary
+accuracy despite the long tail in the spread.
+
+\begin{lemma}\label{tr:richardson}
+There exist polynomially bounded scalars \(\alpha_j,\lambda_j,
+c_*\), with polynomially many indices,
+\(\lambda_j\ge1,\ \sum_j\alpha_j=1\), such that uniformly for
+\(s(\tau)\le W\) we have
+\[
+            \sum_j\alpha_j S_{\lambda_j W}(\tau)
+                       =\tau+c_* z+O(\epsilon z).
+\]
+Here \(\epsilon\) can be any tolerance in \((0,1]\) at least
+as large as a fixed \(O_{\rm rap}(1)\) function of \(R\).
+\end{lemma}
+\begin{proof}
+For a positive integer \(k\) take the interpolation coefficients
+\(a_{m,j}\), \(1\le j\le m+1\), for evaluation at zero
+of polynomials of degree at most \(m\) from their values on
+these nodes. They sum to one and kill the first \(m\) positive
+powers. Then
+\begin{equation}\label{tr:doubleextrap}
+ \sum_{i=1}^{k+1}\sum_{j=1}^{k+2}a_{k,i}a_{k+1,j}\,
+      \mathfrak l(Q',v/(ij))
+   = c_*+ O_k\big((\sqrt{\operatorname{tr}Q'}/v)^{k+1}\big),
+\end{equation}
+where \(c_*=\int(\ell_0(s)-{\bf1}_{s\le0})\,ds\).
+Indeed subtract \(c_*\) first and in each term shift the
+variable so that the bump is \(\rho(i e^s x/v)\). Summing
+over \(i\), the difference from one is
+\(O_k((e^s|x|/v)^{k+1})\) by Taylor's theorem.
+The other factor becomes
+\(\sum_j a_{k+1,j}\ell_0(s-\log j)\).
+This is bounded at \(-\infty\), and \(O_k(e^{-(k+2)s})\)
+at \(+\infty\) by applying Taylor's theorem to
+\(1-e^{-\pi x^2}\) at zero. Both ends are now integrable
+with the factor \(e^{(k+1)s}\). Gaussian moments give
+\eqref{tr:doubleextrap}. Without the second interpolation
+one could not integrate the first Taylor estimate at the upper
+end for large \(k\).
+
+Set \(v=R W\) and let \(k\) grow to infinity sufficiently
+slowly that the constants, coefficients, number of terms
+and \((k+1)(k+2)\) are bounded by \(R\) for all sufficiently
+large \(R\). For example take the largest \(k\le R\) satisfying
+these bounds for all orders up to \(k\), increasing the initial
+\(R\) if necessary. Use \(\lambda_j\) indexed by the pairs,
+with value \(R/(ij)\). The error bound divided by \(z\) is
+rapid. For the bounded initial range take one scale \(W\)
+and coefficient one, using the uniform \(O(1)\) bound on
+\(\mathfrak l(Q',W)\) when
+\(\sqrt{\operatorname{tr}Q'}\le W\). This proves the assertion.
+\end{proof}
+
+\begin{lemma}[Tilted probes]\label{tr:tilt}
+Let \(v_*\ge W\) be polynomially bounded and let a nonzero
+residue have selected point \(u\) with first time
+\(\tau\le y_1+(C+5)z\). Take \(W\le v\le v_*\),
+\(|u|+2v\le r_1\), \(2r_1+4v\le w\),
+\(|\xi|r_1\le1\). Choose a positive integer \(d_1\) sufficiently
+large that
+\[
+       d_1\ge8v_*,\qquad C_2 v_*/d_1\le\epsilon^2,\qquad
+       \log d_1=O_{\rm pol}(1)
+\]
+with a sufficiently large constant \(C_2\).
+For the fixed residue \(a\), set
+\[
+   L_{v,r_1}(\xi)=
+        \inf_{|x|\le r_1}
+           \{e_{d_1,v}(x,a)+z_{d_1}+z\langle\xi,x\rangle\}.
+\]
+On \(P_*\) we have
+\begin{align}
+  |L_{v,r_1}(0)-S_v(\tau)|&\le\epsilon z,\nonumber\\
+  |L_{v,r_1}(\xi)-L_{v,r_1}(-\xi)-2z\langle\xi,u\rangle|
+                              &\le\epsilon z.\label{tr:tiltvalue}
+\end{align}
+Also \(L_{v,r_1}(\xi)\le S_v(\tau)+z\langle\xi,u\rangle+
+\epsilon z\) if only \(|u|\le r_1\) is imposed in place
+of \(|u|+2v\le r_1\).
+\end{lemma}
+\begin{proof}
+In this proof \(c\in P_*\) is blurred, so \(z_{d_1}=0\).
+Use the actual lift \(A\in D_*\) of the selected atom and
+put \(f=b_{v,d_1M}\), \(f_b=f(\cdot-(b,0))\).
+For \(|b|\le2v\) write
+\[
+    g(b)=G_c\big(f-f_b(\cdot-A)\big),\qquad
+    J_b(t)=\int\rho_v(x-b)\,d\gamma_{B'_t}(x).
+\]
+We first prove, with \(E=O((v/d_1)h)\),
+\begin{equation}\label{tr:evenestimate}
+     |g(0)-S_v(\tau)|\le E,\quad
+       g(b)\ge S_v(\tau)-E,\quad |g(b)-g(-b)|\le E .
+\end{equation}
+Put \(s=(t-\tau)/z\). Upon reindexing by the selected
+atom, the difference
+\(m_t(f_b)-m_t(f_b(\cdot-A))\) has zero term
+\(\ell_0(s)J_b(t)\). The other terms in this difference
+are bounded in absolute sum by
+\begin{equation}\label{tr:firsterror}
+                     O\big((v/d_1)(h/z)e^{-|s|}\big).
+\end{equation}
+For \(s\le0\) use \eqref{tr:embedded} at \(\tau\) with radius
+\(v\). Here \(s(\tau)\le W\), where \(s(\cdot)\) denotes
+spread. A nonzero index of \(d_1M\trZ^j\) has damping length
+at least \(d_1\) or real norm at least \(d_1w\), by division
+by \(d_1\) and the miss at zero. Adding the selected atom in
+the damping changes that length by at most one at \(\tau\).
+The displacement \(b\) changes the real coordinate by at most
+\(2v\). Thus \eqref{tr:tailatom} and packing give
+\(O(d_1^{-1}e^s)\) for either sum without its zero term.
+Use \(z\ll h,\ v\ge1\).
+For \(s\ge0\), two paired lengths \(a_0,a'_0\) at \(t\)
+differ by at most \(e^{-s}\). The mean value theorem gives
+\[
+    |e^{-\pi a_0^2}-e^{-\pi(a'_0)^2}|
+                     \ll e^{-s}e^{-\pi(a_0/2)^2}.
+\]
+The last Gaussian is the damping at \(t+z\log 2\), while
+the expectation of a nonnegative bump at time \(t\) is
+bounded by \(2^n\) times its expectation at that later time.
+This follows by density comparison in the image of the
+covariance. Apply \eqref{tr:sparse} at radius \(3v\) to the
+remaining nonzero terms. This proves \eqref{tr:firsterror}.
+The same argument bounds
+\(\ell_0(s)(m_t(f_b)-J_b(t))\) by \eqref{tr:firsterror},
+using \(\ell_0(s)\ll e^{-s}\) for \(s\ge0\).
+
+By positive definiteness \(m_t(f)\ge m_t(f_b)\).
+Consequently
+\[
+ m_t(f)-m_t(f_b)+\ell_0(s)J_b(t)
+       \ge \ell_0(s)J_0(t)
+                     -\ell_0(s)(m_t(f_b)-J_b(t)).
+\]
+At \(b=0\) the left side is exactly \(\ell_0(s)J_0(t)\),
+and for every \(b\) it is even in \(b\).
+The terminal term of \eqref{tr:whole} for the gap equals
+that for \(f-f_b\) by translation by \(A\). It is nonnegative,
+even in \(b\), and zero at \(b=0\). The gap has value one
+at the origin because the residue is nonzero.
+Integrating \eqref{tr:firsterror} thus proves
+\eqref{tr:evenestimate}. Our choice of \(d_1\) permits
+\(E\le\epsilon z\) on \(P_*\), since \(\epsilon h\le z\).
+
+It remains to exclude the other lifts in the infimum.
+At \(t_*=y_1+(2C+14)z\), the spread is at most \(W\) and
+\(t_*+z<T_w\). For any \(|x|\le r_1\), a vector in that
+residue of real address within \(2v\) of \(x\) and damping
+length at most one at \(t_*\) must be the selected one,
+by \eqref{tr:first}. In particular if a chosen fine cell
+does not contain this vector, or if \(|x-u|>2v\), the
+individual probe there is at least \(t_*-Cz\), by the
+packing proof of Proposition~\ref{tr:probeest}(i) at the
+fine level. The zero cell satisfies the requisite miss.
+After the tilt this is at least \(y_1+(C+13)z\).
+The value at \(x=u\) in the actual cell is at most
+\(S_v(\tau)+z\langle\xi,u\rangle+\epsilon z
+\le y_1+(C+9)z\). Therefore the infimum is taken over
+the actual cell with \(x=u+b,\ |b|\le2v\).
+When the whole ball lies in the range, the substitution
+\(b\mapsto-b\) and \eqref{tr:evenestimate} prove
+\eqref{tr:tiltvalue}. Evaluation at its center gives the
+last assertion in all cases.
+\end{proof}
+
+\begin{proposition}[Precise age with its address]\label{tr:exactage}
+Given a polynomial radius \(r\ge1\), take \(v_*\) to be
+\(W\max_j\lambda_j\) from Lemma~\ref{tr:richardson}, increasing
+it if necessary to \(W\). Assume \(r_0\ge 2(r+6v_*)\)
+and use the choices after \eqref{tr:first}.
+Then for every nonzero residue \(a\) and every smooth \(\omega\)
+supported in the radius \(r\) disc with polynomial bounds
+through order two, \(Y_a\omega(u_a)\in\mathcal D\).
+\end{proposition}
+\begin{proof}
+Use \(d_1\) as above. Write \(Y=Y_a,\ X=X_a,\ u=u_a\),
+and let \(X_1=X\beta(u)\), with \(0\le\beta\le1\) a smooth
+disc cutoff equal to one up to \(r+6v_*\) and supported up to
+\(2(r+6v_*)\). Put
+\[
+ Z_1=y_1-X_1+(C+9)z,\qquad
+     Q_{v,b}(\xi)=\min(L_{v,b}(\xi)-Z_1,0)
+\]
+for \(W\le v\le v_*,\ 0\le b\le r_1=r+4v_*,\
+|\xi| b\le1\). We claim
+\begin{equation}\label{tr:verticalQ}
+    Q_{v,b}(\xi)\in\mathcal D_0,\qquad
+          |Q_{v,b}(\xi)|=O_{\rm pol}(z+\epsilon h).
+\end{equation}
+First \(-L_{v,b}(\xi)\in\mathcal U\) by compactness and
+convexity of the negative probes, correcting the bounded
+multiples of \(z\) as before. Hence \(-Q_{v,b}(\xi)\)
+is in \(\mathcal U\).
+The miss bound of Proposition~\ref{tr:probeest}(i) gives
+\begin{equation}\label{tr:lowerL}
+          L_{v,b}(\xi)\ge t-(C+1)z
+\end{equation}
+for any \(t\le y_1+(2C+14)z\) up to which no selected atom
+of the residue with \(|u|\le b+2v\) has entered strictly
+earlier. Every earlier hit in the range would satisfy
+\eqref{tr:first}, the cap costs nothing and the finite
+correction is included in \(L\). Take
+\(t=y_1-\beta(u)Y\), since \(\beta=1\) throughout this
+range of addresses. Now Lemma~\ref{tr:roughage} gives the
+size assertion, and hence membership in \(\mathcal D_0\).
+
+It suffices to show that
+\((Y-X)\omega(u)/z\) is a label for \(z_*\).
+On \(P_*\) call a residue present for this argument if there
+is a selected atom and
+\[
+                    |u|\le r+2W,\qquad \tau\le y_1+(C+5)z .
+\]
+On this set \(X_1=X\) and \(Z_1\ge\tau+4z\).
+In particular for range \(r_1\) no clipping has occurred in
+the definition of \(Q\), by the upper bound in
+Lemma~\ref{tr:tilt}. By \eqref{tr:tiltvalue} the labels
+\[
+       \frac{r_1}{2z}\big(Q_{W,r_1}(e_j/r_1)
+                             -Q_{W,r_1}(-e_j/r_1)\big)
+\]
+agree with the coordinates of \(u\) up to
+\(O_{\rm pol}(\epsilon)\) there. Here \eqref{tr:verticalQ}
+gives labels on all of \(P_*\). Likewise, form
+\[
+     T_1=(c_*-C-9)z-
+                  \sum_j\alpha_j Q_{\lambda_j W,r_1}(0).
+\]
+On the same set the substitution from
+Lemmas~\ref{tr:richardson} and \ref{tr:tilt} gives
+\(T_1=y_1-\tau-X+O_{\rm pol}(\epsilon z)\).
+Thus \(\max(T_1,-X_1)/z\) equals
+\((Y-X)/z+O_{\rm pol}(\epsilon)\) there. It too is a
+label on \(P_*\), since the numerator is in \(\mathcal U\)
+and bounded in absolute value by \(|T_1|\).
+Change these labels to their exact values on the specified
+set using the allowed \(O_{\rm pol}(\epsilon)\) perturbation.
+
+Finally a single smooth cutoff eliminates the complementary
+set. Use the label
+\[
+       J=\frac1z\left(-\big((C+5)z-X_1\big)_+
+                                      -Q_{W,r}(0)\right)_+
+\]
+on \(P_*\), whose numerator belongs to \(\mathcal D_0\)
+by the same maximum and size argument. If the residue is
+not present in the specified sense, \eqref{tr:lowerL} at
+\(t=y_1+(C+5)z\) gives \(J=0\). If \(\omega(u)(Y-X)\ne0\),
+then the residue is present, \(|u|\le r,\ \tau<y_1\), and
+\(L_{W,r}(0)\le\tau+3z\) by the last part of
+Lemma~\ref{tr:tilt}. Both
+\(Z_1-\tau\) and \(Z_1-\tau-((C+5)z-X_1)_+\)
+are at least \(4z\), so \(J\ge1\).
+Multiply the corrected time label by \(\omega\) of the
+corrected coordinates and a smooth function of \(J\)
+equal to zero at zero and one for \(J\ge1\).
+This gives exactly the required label. Adding back
+\(X\omega(u)\in\mathcal D\) proves the proposition.
+\end{proof}

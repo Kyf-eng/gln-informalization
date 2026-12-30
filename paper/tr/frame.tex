@@ -1,0 +1,167 @@
+\subsection{A criterion for producing the polarizations}\label{tr:frame}
+
+The next argument turns local formulas for the classes into the
+simultaneous choices required by Theorem~\ref{tr:orthogonal}.
+We state it with all scale dependences, since allowing a divisor
+chosen late in the construction to change the first polarization
+would lead to a circular argument.
+
+Let \(R:P\to P\) be an involution preserving convexity by pullback,
+with \(h\circ R\le C h\). Assume that pullback induces a bounded
+complex-linear algebra automorphism \(\mathcal R\) of \(A\).
+Write \(u^R=u\circ R,\ z'=z^R,\ Z'=[z']\).
+For each \(i\) let \(S_t=S_{t,i}\) be increasing subsets of \(P\),
+\(t\ge1\) an integer, and \(E_t=E_{t,i}\ge0\) increasing functions
+vanishing off \(S_t\). Assume that for every \(t\) there are an
+integer \(t'\) and a polynomial bound \(J_i\) such that
+\begin{equation}\label{tr:tubebounds}
+   z\le J_i z'\ \text{on } S_t,\qquad
+   E_t\le J_i(z+E_{t'}^R)\ \text{on }P .
+\end{equation}
+In particular \(z'\precsim_{R S_t}z\) and
+\begin{equation}\label{tr:min}
+                  \min(E_t,z+z')\precsim z .
+\end{equation}
+Indeed, on \(R S_{t'}\) use the first bound after reflection and
+elsewhere use the second. Set \(S=S_1,\ B=S\cup R S\).
+Call a family \(u\) \emph{tubular} at \(t\) if
+\(u\precsim_B z+E_t\). We omit the index when some \(t\) suffices.
+Call it \emph{weakly bounded on the tubes} if
+\(u\precsim_B z+z'+E_t\) for some \(t\). The latter condition is
+stable under reflection by \eqref{tr:tubebounds}.
+
+Fix \(\xi\) with \(Z\xi=Z'\xi=0\), and a real function \(x\) on \(P\).
+Call \(v\) null if it is uniformly tame,
+\(v\precsim z+z'\) on \(P\), and \([v]\xi\simeq0\).
+Take \(\trL_t\) to consist of all families
+\begin{equation}\label{tr:std}
+       c x+c'x^R+v+u,
+       \quad c,c'\ \text{polynomially bounded},\
+       v\ \text{null},\quad u\precsim_B z+E_t .
+\end{equation}
+They form increasing spaces as above. Both \(z,z'\) are polarizations
+in every \(\trL_t\), since \(z'\) is null. Put
+\(\trL_\infty=\bigcup_t\trL_t\). Any use of regularity in this union
+involves only one finite \(t\) for each family.
+
+\begin{definition}\label{tr:locform}
+A class \(X\) admits a \emph{local formula} of order \(k\)
+if for each \(t\) there exist \(t'\ge t\) and approximately regular
+families \(D,F_1,F_2\) relative to \(\trL_\infty\) satisfying
+\[
+       E_t\le D,\qquad D\precsim E_{t'},\qquad
+       |F_1|,|F_2|\le J D
+\]
+for a polynomially bounded \(J\). For every uniformly tame \(u,y\)
+such that \(|u|\le J' D\) for some polynomially bounded \(J'\)
+and \(y\simeq_{S_{t'}\cap\{z=0\}}x\), we require
+\begin{equation}\label{tr:local}
+     [u]X\simeq Z\left[\frac{u(F_1+\sqrt{-1}F_2)}{D}\right][y]^k .
+\end{equation}
+The zero convention for \(D=0\) remains in force.
+\end{definition}
+
+We use the following hypotheses on \(X=\xi,\zeta\).
+\begin{enumerate}[label=(\alph*)]
+\item\label{tr:xa} \(Z\zeta=0\). Both classes are in
+\(\trP_r(\trL_\infty)\) and have local formulas of order \(r-1\).
+For some fixed \(t_*\), for every \(t\) there exists \(y\) regular
+relative to \(\trL_{t_*}\) with
+\(y\simeq_{S_t\cap\{z=0\}}x\).
+\item\label{tr:xb} For every uniformly tame \(u\precsim_S z\),
+\([u]\xi\simeq0\). The class \(\zeta\) is supported on \(R S\).
+\item\label{tr:xc} For each \(X\), there are regular representatives
+\(a_X,b_X\) relative to \(\trL_\infty\), with
+\(a_X-x,\ b_X-x^R\) each a sum of a null and a tubular family.
+The products \([a_X]X,[b_X]X\) are, up to negligible error, sums of
+terms
+\begin{equation}\label{tr:regularterms}
+    ZY,\qquad
+    [D_0]Y_0\quad\text{(only for \(X=\zeta\))},
+\end{equation}
+where \(Y,Y_0\in\trP_r(\trL_\infty)\),
+\(0\le D_0\le z\), and \(D_0\) is regular relative to
+\(\trL_\infty\). Polynomially bounded scalar coefficients are allowed.
+Only finitely many families are used.
+\end{enumerate}
+
+\begin{proposition}\label{tr:frameprop}
+Under \ref{tr:xa}--\ref{tr:xc}, the sign estimate and \(Z^2=0\),
+one has \(N(\xi\xi^*)=0\Longrightarrow N(\xi\zeta)=0\).
+\end{proposition}
+
+\begin{proof}
+Fix a sufficiently large index \(t_0\ge t_*\) to contain all the
+polarizations that certify regularity and polynomial representations
+in \ref{tr:xa} and \ref{tr:xc}. We may require the initial polarization
+\(L_0\) in \(\trL_{t_0}\) to dominate any fixed finite list of
+polarizations there. We also require each later polarization to
+dominate \(L_0\). Thus \(ZY\) in \eqref{tr:regularterms} has a
+representation by \(\trU_j\), by putting one factor of a product
+of length \(r\) under the next polarization. The second kind of
+term has a representation by \(\trW_j\).
+
+For \(t\ge t_0\), choose the data of Definition~\ref{tr:locform}
+for both classes and corresponding \(y\)'s as in \ref{tr:xa}.
+Take a common \(t^+\ge t,t'\) large enough for the approximate
+regularity of all the \(D,F_1,F_2\). This choice is independent of
+a polarization \(H\) in \(\trL_t\). Fix \(k\ge4\) and, starting
+at \(t_0\), make \(k\) successive choices of \(t^+\).
+Enlarge the finite list imposed on
+\(L_0\) to include the polarizations dominating all the \(y\)'s,
+which belong to \(\trL_{t_*}\). We can now fix \(L_0\).
+
+Consider one step with \(H=L_j\) in \(\trL_t\).
+By \eqref{tr:std} and \ref{tr:xc} the difference
+\(h_0=H-ca_X-c'b_X\) is regular relative to \(\trL_t\) and is
+equal to \(v_0+u_0\) with \(v_0\) null and \(u_0\precsim_B z+E_t\).
+Take \(J\) polynomially bounded and large enough that
+\[
+       v=v_0-Jz'\text{ is null},\qquad v_+\precsim z .
+\]
+Indeed \(|v_0|\le J(z+z')+\delta h\) with negligible \(\delta\).
+Set \(w=h_0-Jz'\). Thus \(w_+\precsim_B z+E_t\),
+\(w-v=u_0\). Choose \(K\ge1\) polynomially bounded such that
+\((|w-v|-K E_t)_+\precsim_B z\). Put
+\[
+                 u=\trclip_{KD}(w),\qquad p=w-u .
+\]
+By Lemma~\ref{tr:regularcalc} these are approximately regular
+relative to \(\trL_{t^+}\). The lemma also applies to \(uF_j/D\).
+The local formula therefore represents \([u]X\) by \(\trU_j\)
+after enlarging the next polarization in \(\trL_{t^+}\).
+
+For the remainder,
+\[
+ p_+\le w_+,\qquad
+ |p-v|\le (|w-v|-KD)_+ +\min(2KD,|v|).
+\]
+For the second inequality write \(p-v\) as the sum of
+\((w-v)-\trclip_{KD}(w-v)\) and
+\(\trclip_{KD}(w-v)-\trclip_{KD}(w)\).
+Clipping is 1-Lipschitz and its range has diameter \(2KD\).
+Using \eqref{tr:min}, we get \(p-v\precsim_B z\).
+For the first class this gives \([p]\xi\simeq0\) by \ref{tr:xb}.
+The subtracted multiple of \(z'\) also annihilates \(\xi\).
+For the second class \(p\precsim_{R S}z\), since \(z'\precsim_{R S}z\).
+Choose a regular \(\widetilde p\simeq p\) in the weighted uniform
+size and clip it at \(K'z\) for a polynomially bounded \(K'\ge1\)
+so that the clipped function \(p_0\) agrees with \(p\) modulo
+negligible error on \(R S\). This clipping is regular by
+Lemma~\ref{tr:regularcalc}, since
+\(\widetilde p_+\precsim_B z+E_{t^+}\). Hence
+\([p]\zeta\simeq[p_0]\zeta\). Writing
+\[
+       p_0=2K'\frac{p_0/K'+z}{2}-K'z
+\]
+puts this contribution in the span of \(\trW_j\). Exactly the
+same argument applies to \(-z'\), whose positive part vanishes.
+
+Choose \(L_{j+1}\) to dominate \(L_0\) and all the polarizations
+just required for both classes. This proves the step without
+changing \(L_0\) or any earlier polarization. In the last step
+one may add \(|L_k|_h h\) to \(L_k\) to make it nonnegative.
+The last polarization is used only for domination, so this final
+enlargement need not belong to \(\trL_{t^+}\).
+Theorem~\ref{tr:orthogonal} now applies.
+\end{proof}

@@ -1,0 +1,77 @@
+\subsection{A proof with every inner coefficient bounded by one}\label{fs:scale}
+
+The intermediate complex estimate in \cite{gln} uses the bound
+\(|a|\le1\) in the definition of a single error term. The factor
+\(\varepsilon^{-3}\) therefore raises a genuine question about
+applicability. One can keep the original bound throughout. We record
+this second proof because it gives a short check independent of the
+extension to \(K_i>1\).
+
+\begin{lemma}[Common scaling]\label{fs:unit}
+The \(K_i=1\) case of Lemma~\ref{tr:sign-complex} implies the case of
+arbitrary polynomially bounded \(K_i\ge1\), with the same bound \(B_i\)
+and the same exponent in its conclusion.
+\end{lemma}
+\begin{proof}
+Put \(u_i=K_i^{-1}\). Apply the case with unit bound to
+\(Y_i=u_i X_i\) and \(\widehat\gamma_i=u_i^2\gamma_i\).
+In the presentation of \(Y_i\), multiply each outer coefficient by
+\(u_i\). In that of \([H_i]Y_i\), leave the outer coefficients alone
+and replace each inner \(a\) by \(u_i a\). Then
+\[
+ |u_i a|\le1,\qquad
+ (u_i a)^2 d_{H_i}(D)\le\widehat\gamma_i.
+\]
+The numbers of terms do not change. Both original residuals have
+been multiplied by \(u_i\le1\) and remain negligible by the size
+rule. Also \(\widehat\gamma_i^{-1}=K_i^2\gamma_i^{-1}\) is polynomially
+bounded. The asserted conclusion follows by dividing the resulting
+inequality by \(u_i^2\), since \(N(Y_iY_i^*)=u_i^2N(X_iX_i^*)\).
+\end{proof}
+
+For a direct check at four steps, use the single test class
+\[
+ Y=\varepsilon^3\xi+\varepsilon^8\lambda\zeta^*,
+ \qquad
+ H=\varepsilon^{-22}z+L_0+\varepsilon^4 L_1+
+    \varepsilon^{12}L_2+\varepsilon^{20}L_3+\varepsilon^{28}L_4 .
+\]
+Here are the exponents for the terms of \([H]Y\). In the last
+column \(D_i\) has been factored out. Each list is in order
+\(j=0,1,2,3\). The last two rows come from \(j=4\).
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Origin & Inner coefficient exponent & Cost exponent\\
+\midrule
+\(\trU_j\) from \(\xi\)       & \(21,17,17,17\) & \(20,12,12,12\)\\
+\(\trU_j\) from \(\zeta^*\)   & \(26,22,22,22\) & \(30,22,22,22\)\\
+\(\trW_j\) from \(\zeta^*\)   & \(4,0,0,0\) & \(12,12,20,28\)\\
+Last term from \(\xi\)        & \(3\) & \(12\)\\
+Last term from \(\zeta^*\)    & \(8\) & \(22\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, take \(j=1\) in the \(\trW_j\) row.
+Its input factor is \(\varepsilon^{4+8}[D]\),
+so the entire power goes into the divisor
+\([\varepsilon^{12}D]\). The inner coefficient is exactly one.
+The first two lists use
+\(2(22+b-\Delta_j)-22\) for the cost exponent with \(b=3,8\).
+The last two use \(2b+28-22\).
+
+All five rows now meet the unit bound and one can take
+\(\widehat\gamma_i=D_i\varepsilon_i^{12}\). Under the isotropy
+assumption, the exact identity becomes
+\[
+ N(YY^*)=
+ 2\varepsilon^{11}\trre(\overline\lambda N(\xi\zeta))
+ +\varepsilon^{16}N(\zeta^*\zeta).
+\]
+Divide the unit-bound estimate by \(\varepsilon_i^{11}\).
+The two errors are bounded by
+\((B_i^{c+3}+1)D_i\varepsilon_i\) and
+\(\varepsilon_i^5 |N(\zeta^*\zeta)|\). The same choice of \(q\)
+makes both tend to zero. The four phases give the conclusion of
+Theorem~\ref{tr:orthogonal}. This calculation uses only the
+unit-bound complex estimate for the rescaled family.

@@ -6,7 +6,7 @@ Everyone can participate. A review of one equation, a source correction or a sma
 
 1. Pick a question from the [review list](review/README.md). Click **Find the thread** and include closed discussions in your search.
 2. If there is a thread, reply there. Otherwise use **Start a review**. You can simply say which step you plan to check. No assignment or permission is required.
-3. Give the release, label and first step you checked. State the assumptions you used, your calculation, and anything you did not check. A page number or copy of a short formula is enough to locate it.
+3. Give the release, label and first step you checked. State the assumptions you used, your calculation, and anything you did not check. Identify the short note or the book, since their numbering differs. Add a short formula to locate the step.
 
 **Example of a useful report**
 
@@ -18,7 +18,7 @@ For anything else, [open an issue](https://github.com/Kyf-eng/gln-informalizatio
 
 - Link a Lean file at the pinned commit in the [source map](index/README.md). Identify the quantifier, normalization or inference being compared. If a proof takes a different route, explain why its hypotheses suffice.
 - Fork the project and edit the relevant file under `paper/` or `index/`. A small change through GitHub's file editor is fine. Preserve existing LaTeX labels when possible. Put a new argument in a separate paragraph or lemma and name its source.
-- To build locally, run `tectonic main.tex` from `paper/`. Mention any build warnings or say that you did not compile. Maintainers assemble release PDFs. You can leave the PDF untouched in a pull request.
+- To build locally, run `tectonic four-steps.tex` for the review note or `tectonic GLn-v0.2.tex` for the book from `paper/`. For scalar checks run `python checks/check.py` from the repository root. Mention any build warnings or say that you did not compile. Maintainers assemble release PDFs. You can leave the PDF untouched in a pull request.
 - Reference the review thread. State any use of AI in substantive mathematical work and which steps you personally checked. Please submit only material you can share under the [project license](LICENSE).
 
 ## Review and credit
