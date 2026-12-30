@@ -1,6 +1,10 @@
 # Reading the Grand Riemann Hypothesis in Lean
 
-**[Read the 8-page note](output/pdf/four-steps.pdf) · [Open the 258-page draft](output/pdf/GLn-v0.2.pdf) · [Check one argument](review/README.md) · [Find a Lean source](index/README.md)**
+**[简体中文](README.zh-CN.md) · [Write a proof with us](writing/README.md) · [8-page note](output/pdf/four-steps.pdf) · [258-page draft](output/pdf/GLn-v0.2.pdf) · [Review](review/README.md) · [Lean sources](index/README.md)**
+
+We are turning selected parts of the anonymous `constantterm/gln` Lean development into mathematical papers. **Help write the next section.** If you know linear algebra, start with [a square-zero operator and two subspaces](writing/W01.md). A proof in an issue comment is welcome, in Chinese or English. For a longer project, [write the section on the rank factor](writing/W04.md) or [propose a missing step](CONTRIBUTING.md#write-a-new-argument).
+
+## What is in v0.2
 
 Can an isotropic class pair nontrivially with a second class that satisfies a weaker condition? One argument in the anonymous [`constantterm/gln` proof](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) excludes this by changing the polarization twelve times. [J. M. Shunia, Proposition 9.5](https://hexagonmath.org/pdf/2612.11294v1#page=30) uses five equal steps. **v0.2 proposes four unequal steps** for this one orthogonality test.
 

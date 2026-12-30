@@ -1,8 +1,17 @@
-# Contribute one check
+# Contribute a proof or a check
 
-Everyone can participate. A review of one equation, a source correction or a small counterexample is a useful contribution.
+You can write in Chinese or English. A proof of one lemma, a first calculation, a source correction or a small counterexample is a useful contribution. [中文入口](README.zh-CN.md)
 
-## Without Git or Lean
+## Write a new argument
+
+1. Choose a [writing task](writing/README.md), or [propose one](https://github.com/Kyf-eng/gln-informalization/issues/new?template=writing.md) by linking the definition, target statement and first place the result is used. For a longer project, start with one lemma that someone else could use.
+2. Search the task ID in Issues, including closed threads. Reply there or use the link on the task page. Say which part you are taking. Anyone can continue a partial draft. If two people are interested, one can try an independent proof or check the passage to the source's setting.
+3. Post your proof in a comment or open a pull request with a short Markdown or LaTeX note under `writing/`. State the assumptions and conclusion. Separate the source argument from any new simplification. Name the first unresolved step and what someone else could do next. Include source links, credit and any substantive AI assistance.
+4. If you are the next reader, check the mathematics and compare the hypotheses with the pinned statement. Record the scope of each check in the thread. A finite-dimensional example, a general proof and a verified application may be three different contributions.
+
+Maintainers can link the discussion and draft in the task list, record what is still open, and integrate a checked argument with its source reference and credit. A submitted draft may still depend on other lemmas. Please only submit material that can be shared under the [project license](LICENSE).
+
+## Review without Git or Lean
 
 1. Pick a question from the [review list](review/README.md). Click **Find the thread** and include closed discussions in your search.
 2. If there is a thread, reply there. Otherwise use **Start a review**. You can simply say which step you plan to check. No assignment or permission is required.

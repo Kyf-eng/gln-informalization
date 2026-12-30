@@ -1,11 +1,15 @@
 ## Change and location
 
-<!-- Name the chapter, lemma or source entry. Link the issue if any. -->
+<!-- Name the writing task, chapter, lemma or source entry. Link the issue if any. -->
 
 ## Mathematical reason
 
-<!-- What was missing or incorrect? List any assumptions or changes of scope. -->
+<!-- State the assumptions and conclusion. Link the pinned source and distinguish any new argument. -->
 
 ## Checks and credit
 
 <!-- What did you check or compile? What still needs review? Credit sources, collaborators and substantive AI assistance. -->
+
+## Where can the next contributor pick up?
+
+<!-- For work in progress, name one remaining step or missing input. -->
